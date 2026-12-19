@@ -5,13 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy | Omap</title>
 <meta name="description" content="Privacy Policy for Omap: how the app and website handle information, donations, and third-party services.">
+<meta name="author" content="Selim Abdulsalam">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f3ef">
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');var ok=window.CSS&&CSS.supports&&CSS.supports('color','light-dark(#fff, #000)');if(!ok){d.classList.add('no-light-dark');return;}var t=null;try{t=localStorage.getItem('omap-theme');}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}d.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',t==='dark'?'#0c0c0e':'#f4f3ef');}})();
+</script>
 <link rel="canonical" href="https://omap.selimabdulsalam.com/privacy">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Omap">
 <meta property="og:title" content="Privacy Policy | Omap">
@@ -19,27 +26,52 @@
 <meta property="og:url" content="https://omap.selimabdulsalam.com/privacy">
 <meta property="og:image" content="https://omap.selimabdulsalam.com/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/legal.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
-  <div class="nav-in">
+
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.8 9.6v9.4a1 1 0 0 0 1 1h3.4v-5.6h3.6V20h3.4a1 1 0 0 0 1-1V9.6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.6C10.4 5.2 8.2 4.6 4.5 4.6v13.2c3.7 0 5.9.6 7.5 2 1.6-1.4 3.8-2 7.5-2V4.6c-3.7 0-5.9.6-7.5 2Z"/><path d="M12 6.6v13.2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7.5 10.6 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.8 2.5 5.2 5.7.75-4.2 4 1.05 5.65L12 16.65 6.95 19.4 8 13.75l-4.2-4 5.7-.75L12 3.8Z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20 4.9 13.2a4.55 4.55 0 0 1 0-6.55 4.75 4.75 0 0 1 6.65 0l.45.45.45-.45a4.75 4.75 0 0 1 6.65 0 4.55 4.55 0 0 1 0 6.55L12 20Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.9"/><path d="M12 3v2.1M12 18.9V21M3 12h2.1M18.9 12H21M5.6 5.6l1.5 1.5M16.9 16.9l1.5 1.5M18.4 5.6l-1.5 1.5M7.1 16.9l-1.5 1.5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.4A8.3 8.3 0 0 1 9.6 4 8.3 8.3 0 1 0 20 14.4Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.6 5.2 6.1v5.3c0 4.2 2.7 7.3 6.8 9 4.1-1.7 6.8-4.8 6.8-9V6.1L12 3.6Z"/><path d="m9.1 12 2.1 2.1 3.9-4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 3.8h7.1l4.4 4.4v10.6a1.4 1.4 0 0 1-1.4 1.4H6.5a1.4 1.4 0 0 1-1.4-1.4V5.2a1.4 1.4 0 0 1 1.4-1.4Z"/><path d="M13.5 3.8v4.6h4.5"/><path d="M8.6 12.4h6.8M8.6 15.8h4.8"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2.2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="m4.6 7.4 7.4 5.4 7.4-5.4"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap nav-in">
     <a class="brand" href="/" aria-label="Omap home">
-      <img src="/favicon.svg" width="24" height="24" alt="">
+      <img src="/favicon.svg" width="27" height="27" alt="">
       <span>Omap</span>
     </a>
-    <nav class="nav-side" aria-label="Main">
-      <a class="nav-link" href="/">Back to Omap</a>
-      <a class="nav-link" href="https://github.com/recluse-sage/omap" rel="noopener">GitHub</a>
+    <nav class="nav-menu" aria-label="Main">
+      <a class="nav-item nav-item--home" href="/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
+      <a class="nav-item nav-item--guides" href="/blog" aria-label="Guides"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg><span>Guides</span></a>
+      <a class="nav-item hide-md" href="/#features">Features</a>
+      <a class="nav-item hide-md" href="/#faq">FAQ</a>
+      <a class="nav-item nav-item--support" href="/#support">Support</a>
     </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <a class="key key--star key--sm nav-star" href="https://github.com/recluse-sage/omap" rel="noopener" aria-label="Star on GitHub">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><span class="nav-star-label">Star on GitHub</span>
+      </a>
+    </div>
   </div>
 </header>
 
-<main class="wrap legal" id="main">
-  <p class="eyebrow">Legal</p>
+<main class="wrap--narrow legal" id="main">
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: December 19, 2026</p>
+  <p class="updated"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg>Last updated: December 19, 2026</p>
 
   <p class="lede">How Omap handles information when you use the app or this website.</p>
 
@@ -61,20 +93,41 @@
   <h2>Changes</h2>
   <p>We may update this policy from time to time. The revised version will be posted on this page with a new date.</p>
 
-  <h2>Contact</h2>
-  <p>Questions about this policy? Email <a href="mailto:hello@selimabdulsalam.com">hello@selimabdulsalam.com</a>.</p>
+  <div class="legal-note">
+    <h2>Contact</h2>
+    <p>Questions about this policy? Email <a href="mailto:hello@selimabdulsalam.com">hello@selimabdulsalam.com</a>.</p>
+  </div>
 </main>
 
-<footer class="legal-footer">
-  <div class="legal-footer-in">
-    <span>© 2026 recluse-sage. Omap is released under the MIT License.</span>
-    <nav class="legal-links" aria-label="Footer">
-      <a href="/">Home</a>
-      <a href="/privacy" aria-current="page">Privacy</a>
-      <a href="/terms">Terms</a>
-      <a href="https://github.com/recluse-sage/omap/blob/main/LICENSE" rel="noopener">License</a>
-    </nav>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <a class="brand" href="/" aria-label="Omap home">
+          <img src="/favicon.svg" width="27" height="27" alt="">
+          <span>Omap</span>
+        </a>
+        <p>&copy; 2026 <a href="https://selimabdulsalam.com" rel="noopener">Selim Abdulsalam</a>. Built with Objective-C and AppKit. No cookies, no tracking.</p>
+      </div>
+      <nav class="footer-keys" aria-label="Footer actions">
+        <a class="key key--neutral key--sm" href="/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
+        <a class="key key--neutral key--sm" href="/blog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg><span>Guides</span></a>
+        <a class="key key--neutral key--sm" href="/Omap-1.0.0.dmg" download="Omap-1.0.0.dmg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg><span>Download</span></a>
+        <a class="key key--neutral key--sm" href="/#support"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg><span>Support</span></a>
+        <a class="key key--star key--sm" href="https://github.com/recluse-sage/omap" rel="noopener" aria-label="Star on GitHub"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><span>Star on GitHub</span></a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-facts"><span>macOS 10.11 or later</span><span>Intel + Apple silicon</span><span>1 MB download</span><span>MIT licence</span></p>
+      <nav class="footer-legal" aria-label="Legal and source">
+        <a href="https://github.com/recluse-sage/omap/blob/main/LICENSE" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"/></svg>License</a>
+        <a href="/privacy" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>Privacy</a>
+        <a href="/terms"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"/></svg>Terms</a>
+      </nav>
+    </div>
   </div>
 </footer>
+
+<script src="/site.js" defer></script>
 </body>
 </html>
