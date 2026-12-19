@@ -7,20 +7,24 @@ All notable changes to Omap are documented here. The format follows [Keep a Chan
 ### Added
 
 - Native AppKit disk usage viewer for macOS: source-list folder tree, sortable details table (`Name`, `Size`, `% of Parent`, `Items`), and a squarified colour-coded treemap in one window.
-- Background scanning on an 8-worker I/O pool with atomic live progress, cooperative **Stop**, Rescan, and folder selection via Open panel, **Home Folder**, drag & drop, or `open -a Omap.app <folder>`.
-- **Reveal in Finder** (⌘↩) and **Move to Trash** (⌘⌫) with a confirmation sheet; sizes and counts update immediately and the item stays in the Trash.
-- Accurate accounting: allocated bytes (`st_blocks × 512`), decimal Finder-style units, hidden files included, symlinks never followed, volumes not crossed, hard links counted once, unreadable folders reported.
-- Privacy-first scanning: Photos libraries, Contacts, Calendars, Reminders, Notes, Mail, Messages, Safari, iCloud Drive, app sandbox containers and Apple private group containers are skipped automatically so macOS never shows privacy permission prompts.
+- Background scanning on an 8-worker I/O pool with atomic live progress, cooperative **Stop**, Rescan, and folder selection via Open panel, **Home Folder**, drag and drop, or `open -a Omap.app <folder>`.
+- **Reveal in Finder** (Cmd+Return) and **Move to Trash** (Cmd+Delete) with a confirmation sheet; sizes and counts update immediately and the item stays in the Trash.
+- Accurate accounting: allocated bytes (`st_blocks` times 512), decimal Finder-style units, hidden files included, symlinks never followed, volumes not crossed, hard links counted once, unreadable folders reported.
+- Privacy-first scanning: Photos libraries, Contacts, Calendars, Reminders, Notes, Mail, Messages, Safari, iCloud Drive, app sandbox containers, and Apple private group containers are skipped automatically so macOS never shows privacy permission prompts during normal scans. Picking one of those folders explicitly as the scan root is allowed, and macOS may ask for access only then.
 - Universal macOS build: Intel `x86_64` for macOS 10.11 El Capitan and Apple silicon `arm64` for macOS 11 Big Sur and later; Dark Mode on 10.14+.
-- Generated app icon, native toolbar icons, welcome screen, status bar and About panel.
-- Self-test target covering scanner rollups, hard-link de-duplication, symlink skipping, protected paths, size/count formatters and treemap layout invariants.
-- Landing page for `omap.selimabdulsalam.com` served by a Cloudflare Worker, including an Objective-See-style donation popup and a Berry Blast Paystack checkout proxied to the existing `apex-contact` Worker (no payment secrets in this repo).
-- Documentation: README covering usage, privacy, architecture, build and release steps; MIT License.
+- Generated app icon, native toolbar icons, welcome screen, status bar, and About panel.
+- Direct DMG download (`Omap-1.0.0.dmg`, 978 KB) with an app bundle and Applications shortcut inside.
+- Self-test target covering scanner rollups, hard-link de-duplication, symlink skipping, protected paths, explicit protected-root scanning, size/count formatters, and treemap layout invariants.
+- Landing page for `omap.selimabdulsalam.com` served by a Cloudflare Worker: direct DMG download, FAQ, Privacy Policy, Terms of Use, robots.txt, sitemap.xml, security headers, Open Graph image, and SoftwareApplication/FAQPage structured data.
+- Donation modal priced in US dollars ($2 to $500, quick picks $2, $5, $10, $25) with plain wording. Clicking a download opens the "Enjoying Omap?" prompt as the download starts; Support buttons open the form directly.
+- Paystack integration accepts USD donations for Omap and keeps the existing Naira flow for `selimabdulsalam.com` working. If native USD is not enabled on the merchant account yet, it falls back to a Naira charge at the current exchange rate and tells the donor the converted amount. No payment secrets are stored in this repository.
+- Documentation: README covering usage, privacy, architecture, build, SEO, and release steps; MIT License.
 
 ### Known limitations
 
-- Ad-hoc signed only (not notarized), so macOS shows the standard unidentified-developer warning on first launch; right-click → Open.
+- Ad-hoc signed only (not notarized), so macOS shows the standard unidentified-developer warning on first launch; right-click and choose Open.
 - The `arm64` slice is compiled and linked here but was only exercised on an Intel Mac.
-- Scanning Home may still trigger macOS's standard Files-and-Folders prompt for `Desktop`, `Documents` or `Downloads`, since those contain the files you asked to measure.
+- Scanning Home may still trigger macOS's standard Files-and-Folders prompt for `Desktop`, `Documents`, or `Downloads`, since those contain the files you asked to measure.
+- Paystack USD charges depend on multi-currency being enabled for the merchant account. Until then, Omap donations fall back to a Naira charge for the converted amount.
 
 [1.0.0]: https://github.com/recluse-sage/omap/releases/tag/v1.0.0
