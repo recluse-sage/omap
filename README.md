@@ -100,10 +100,12 @@ Resources/
 tools/
   make-icon.swift       Draws the icon (vector to .iconset, then iconutil)
   make-og.swift         Draws the 1200x630 social preview image (og.jpg)
+  build_blog.py         Builds the guide pages, blog index, and sitemap.xml from tools/blog/*.html
+  blog/                 HTML body fragments for the ten guides
 tests/
   selftest.m            Scanner rollups, hard links, symlinks, privacy rules, formatters, squarify checks
-site/                   Landing page, legal pages, and Cloudflare Worker config
-  public/               index.html, privacy.html, terms.html, legal.css, robots.txt, sitemap.xml, _headers, icons, screenshot, og.jpg, Omap DMG
+site/                   Landing page, guides, legal pages, and Cloudflare Worker config
+  public/               index.html, blog.html, blog/*.html, blog.css, privacy.html, terms.html, legal.css, robots.txt, sitemap.xml, _headers, icons, screenshot, og.jpg, Omap DMG
   worker.js             Static assets plus /api/coffee/* proxy
   wrangler.jsonc        Worker name, assets, and custom domain
 Makefile                build / run / test / icon / dmg / release / clean
@@ -121,6 +123,8 @@ make run       # build and open the app
 make release   # build, test, DMG, zip, and SHA-256 files in dist/
 make icon      # regenerate Resources/AppIcon.icns from tools/make-icon.swift
 make clean     # remove build/ and dist/
+
+python3 tools/build_blog.py   # rebuild site/public/blog/*.html, blog.html, and sitemap.xml
 ```
 
 Verify the slices and minimum system versions:
@@ -131,12 +135,14 @@ otool -l -arch x86_64 build/Omap.app/Contents/MacOS/Omap | grep -A3 LC_VERSION_M
 otool -l -arch arm64  build/Omap.app/Contents/MacOS/Omap | grep -A3 LC_BUILD_VERSION
 ```
 
-## Landing page, SEO, and donations
+## Landing page, guides, SEO, and donations
 
 The landing page at **https://omap.selimabdulsalam.com** lives in [`site/`](site/):
 
-- `site/public/` is a static single-page site (`index.html`, `privacy.html`, `terms.html`, `legal.css`, icons, real app screenshot, and the `Omap-1.0.0.dmg` download). No frameworks, no external fonts, no analytics.
-- SEO basics are in place: descriptive title and meta description, canonical URLs, Open Graph and Twitter cards with a dedicated 1200x630 `og.jpg`, `SoftwareApplication` and `FAQPage` JSON-LD, an on-page FAQ, `robots.txt`, `sitemap.xml`, semantic headings, image dimensions and alt text, and security headers via `_headers`.
+- `site/public/` is a static site (`index.html`, `privacy.html`, `terms.html`, `legal.css`, icons, real app screenshot, and the `Omap-1.0.0.dmg` download). No frameworks, no external fonts, no analytics.
+- The landing page uses a flat, editorial layout: a left-aligned hero with the real app screenshot, hairline rules instead of card grids, monospace labels, and plain copy.
+- Ten guides live under `/blog`, built from HTML fragments in `tools/blog/` by `python3 tools/build_blog.py`. The script also generates the `/blog` index and `site/public/sitemap.xml` with 14 URLs. Each guide has Article and BreadcrumbList JSON-LD, a canonical URL, and a download call to action. Topic coverage includes where Mac storage goes, finding large files, free DaisyDisk alternatives, caches, System Data, small SSDs, the Library folder, and treemaps.
+- SEO is in place: descriptive title and meta description, canonical URLs, Open Graph and Twitter cards with a dedicated 1200x630 `og.jpg`, `SoftwareApplication` and `FAQPage` JSON-LD, an on-page FAQ, `robots.txt`, `sitemap.xml`, semantic headings, image dimensions and alt text, and security headers via `_headers`.
 - The **Download for macOS** button serves the DMG directly, so the download starts right away. When a download starts, the page opens a small "Enjoying Omap?" donation prompt (once per click). The Support links open the donation form directly.
 - Donations are optional and priced in **US dollars** ($2 minimum, $500 maximum, quick picks $2, $5, $10, $25). The form asks for an amount and an email address, then opens Paystack checkout.
 - `site/worker.js` serves the static assets and proxies `/api/coffee/*` to the existing `apex-contact.oasishub.workers.dev` Worker on the same Cloudflare account (personal profile). That Worker holds the Paystack keys as encrypted Cloudflare secrets; **no payment secrets live in this repository**.

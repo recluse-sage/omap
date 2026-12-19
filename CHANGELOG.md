@@ -2,6 +2,19 @@
 
 All notable changes to Omap are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [Unreleased]
+
+### Added
+
+- Ten macOS storage guides under `/blog`, plus a `/blog` index. Covers where Mac storage goes, finding large files, free DaisyDisk alternatives, caches, System Data, memory cleaners, small SSDs, the Library folder, and treemaps. Each guide has a download call to action and Article plus BreadcrumbList structured data.
+- `tools/build_blog.py` generates the guide pages and `site/public/sitemap.xml` (14 URLs) from HTML fragments in `tools/blog/`.
+
+### Changed
+
+- Landing page refreshed with a flatter editorial layout: left-aligned hero with the real app screenshot, hairline section rules, monospace labels, plain copy, a flat support panel, and links to the guides. Removed decorative glows, gradient headline text, centred section headings, and pill navigation.
+- "Star on GitHub" links and an IndexNow key file for Bing indexing.
+- Sitemap now lists the home page, guides index, all ten guides, privacy, and terms.
+
 ## [1.0.0] - 2026-12-19
 
 ### Added
