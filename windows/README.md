@@ -1,0 +1,79 @@
+# Omap for Windows
+
+A tiny native Windows disk space analyzer: a folder tree, a sortable details list, and a colour-coded treemap in one window. Rust and Win32 only. No Electron, no web view, no runtime to install.
+
+This is the native Windows port of [Omap](../../README.md) for macOS. It is a separate implementation built for Windows 10 and Windows 11 (x64).
+
+## Status
+
+Initial Windows port, version 1.0.0. Build and core logic are verified; first real Windows QA, installer packaging, code signing, winget, and ARM64 are still to come.
+
+## Features
+
+- Pick a folder, scan Home, scan Local Disk (C:), or drag a folder onto the window.
+- Background scan with live file/byte progress and a working Stop button.
+- Sidebar folder tree with sizes and lazy expansion.
+- Sortable table of direct folders and files: **Name**, **Size**, **% of Parent**, **Items**. Click a column header to sort; ties fall back to name ascending.
+- Squarified treemap of the selected folder: up to 48 tiles plus a "smaller items" aggregate; click a tile to select its row, double-click to open a folder or reveal a file.
+- **Reveal in Explorer** (`Ctrl+Enter`) and **Move to Recycle Bin** (`Delete`) with confirmation. After a successful recycle, the in-memory sizes update without a rescan. Drive roots, system folders, the user profile root, and known folders themselves are protected from the Recycle action.
+- Light and dark appearance follows Windows. Per-Monitor V2 DPI aware.
+- Keyboard shortcuts: `Ctrl+O` choose folder, `F5` / `Ctrl+R` rescan, `Esc` stop, `Ctrl+Enter` reveal, `Delete` recycle, `Tab` switch sidebar/table focus, arrows/Home/End/PageUp/PageDown navigate, `Enter` opens a folder.
+- Single portable executable with no installer or runtime requirements.
+
+## Requirements
+
+- Windows 10 (version 1809 or later), 64-bit, or Windows 11, 64-bit.
+- No runtime or redistributable. The only DLLs loaded are Windows components.
+
+## Build
+
+All commands run from this `windows/` directory.
+
+```sh
+cargo test
+cargo build --release
+```
+
+The executable is `target/release/Omap.exe` (Windows). For a static-CRT release build, the repository's `.cargo/config.toml` sets `+crt-static` for `x86_64-pc-windows-msvc`.
+
+Cross-compiling from macOS/Linux:
+
+```sh
+rustup target add x86_64-pc-windows-msvc
+cargo install cargo-xwin --locked
+cargo xwin build --release --target x86_64-pc-windows-msvc
+```
+
+The output is `target/x86_64-pc-windows-msvc/release/Omap.exe`. The GitHub Actions workflow `.github/workflows/windows.yml` runs the tests, builds the release exe on `windows-latest`, and uploads `Omap.exe` plus a zip artifact.
+
+## How sizes are counted
+
+- Sizes are allocated bytes on disk: ordinary files are rounded up to the volume's cluster size. Compressed and sparse files use `GetCompressedFileSizeW`.
+- Cloud placeholders (OneDrive Files On-Demand and similar) report 0 local bytes and are never opened or hydrated.
+- Directory symlinks, junctions, mount points, and other directory reparse points are not traversed. `System Volume Information`, `$WinREAgent`, and `Config.Msi` are skipped.
+- Hidden files are included. Unreadable folders are counted as errors and skipped.
+- Hard-link deduplication is deferred for this first release: each hard-linked name is charged its allocated size. This can overstate folders such as `C:\Windows\WinSxS`.
+- A fast NTFS MFT scan (which needs administrator rights) is intentionally not part of v1.
+
+There is no Windows equivalent of the macOS privacy prompt list. A normal user-level Win32 scan does not trigger consent dialogs; access-denied folders are simply skipped.
+
+## Layout
+
+- `src/core/` - platform-independent Rust: directory tree and parallel scanner engine, squarified treemap layout, table row building and sorting, formatters, and 49 unit tests.
+- `src/platform_win/` - Windows backend: wide-API filesystem scanner (`fs_win.rs`), shell integration (`shell.rs`: folder picker, Reveal in Explorer, Recycle Bin via `IFileOperation`, message boxes), system theme/title bar (`theme.rs`), window and controller (`app.rs`), and GDI layout/painting (`paint.rs`).
+- `assets/omap.ico` - embedded application icon.
+
+## Recycle Bin safety
+
+`Move to Recycle Bin` uses `IFileOperation` with `FOF_ALLOWUNDO` and `FOFX_RECYCLEONDELETE`; it never falls back to permanent deletion. Omap asks for confirmation first. If the Recycle Bin is unavailable, the item is too large for it, or Windows blocks the change through ACLs or Controlled Folder Access, Omap reports the error and leaves the file in place.
+
+## Known limitations
+
+- Real Windows visual and shell QA is still pending; the code is compile-verified with the Windows target and core-tested on macOS.
+- Hard links are counted per name; optional NTFS MFT scanning is not included.
+- Scrollbars are visual indicators only; use the mouse wheel, keyboard, or selection to scroll.
+- No installer, winget manifest, ARM64 build, or code signing yet. The portable exe is unsigned, so Windows SmartScreen may warn until a signed release is published.
+
+## License
+
+MIT. Omap is free and open source.
