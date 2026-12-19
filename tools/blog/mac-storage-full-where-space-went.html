@@ -1,0 +1,51 @@
+<p>Your Mac warns you that the startup disk is almost full. You open Storage settings and see a neat colour bar with no obvious villain. Maybe it says <strong>System Data</strong> is taking 90 GB, or the free space number keeps dropping while you have not downloaded anything new. So where did it all go?</p>
+
+<p>On most Macs the space is not hiding in one mysterious file. It is spread across a few ordinary folders: photo libraries, old phone backups, app caches, chat attachments, and large downloads you forgot about. Once you know where to look, the picture gets much clearer.</p>
+
+<h2>Start with the storage panel Apple already made</h2>
+
+<p>Click the Apple menu, open <strong>System Settings</strong> (or <strong>System Preferences</strong> on older macOS versions), then go to <strong>General &gt; Storage</strong>. Give it a minute to finish calculating. You will get categories such as Applications, Photos, Mail, Trash, and System Data.</p>
+
+<p>Those categories are a useful summary, not a precise report. System Data changes meaning between macOS releases, and it can include caches, logs, app support files, device backups, and more. It is a place to start asking questions, not an answer by itself. If one category looks huge, open it and see what it offers to manage or remove.</p>
+
+<h2>The usual places space disappears</h2>
+
+<p>These are the folders that show up again and again on full Macs:</p>
+
+<ul>
+  <li><strong>Photos Library.</strong> Your photos and videos live in <code>~/Pictures/Photos Library.photoslibrary</code>. Manage this from the Photos app rather than digging inside the package in Finder. Old screenshots, burst photos, and 4K video add up quickly.</li>
+  <li><strong>iPhone and iPad backups.</strong> Backups usually sit in <code>~/Library/Application Support/MobileSync/Backup</code>. You can see them in Finder when a device is connected or in the Manage Backups section of Finder and the old iTunes tools. Old backups from phones you no longer own are worth a look.</li>
+  <li><strong>Caches and app data.</strong> Apps keep working copies under <code>~/Library/Caches</code> and data under <code>~/Library/Application Support</code>. Browser caches and video or music caches are common offenders.</li>
+  <li><strong>Chat media.</strong> Apps such as Telegram and WhatsApp keep photos, videos, and voice notes inside group containers under <code>~/Library/Group Containers</code>. Their own storage settings are the safest place to clear old media.</li>
+  <li><strong>Videos and project files.</strong> Movies, screen recordings, Final Cut libraries, iMovie libraries, and raw camera files are large by design. Check <code>~/Movies</code>, <code>~/Desktop</code>, and <code>~/Downloads</code>.</li>
+  <li><strong>Developer leftovers.</strong> If you write code, Xcode DerivedData, old simulators, package caches, and virtual machines can swallow tens of gigabytes without showing up clearly anywhere.</li>
+  <li><strong>Downloads and disk images.</strong> That video export, installer DMG, or zip you needed once may still be sitting in <code>~/Downloads</code>.</li>
+</ul>
+
+<h2>See the actual sizes instead of guessing</h2>
+
+<p>Finder is fine for a few folders, but it is slow at answering "what is the biggest thing on this disk?" Terminal gives you one view:</p>
+
+<pre><code>du -sh ~/Downloads ~/Movies ~/Pictures ~/Library/Caches
+du -sh ~/Library/Application\ Support/* 2&gt;/dev/null | sort -h | tail -10</code></pre>
+
+<p><code>du</code> reports allocated disk space, so its numbers are close to what Finder and macOS count. It is less useful for browsing visually, though.</p>
+
+<p>If you want a live picture of the whole folder tree, <a href="/">Omap</a> is a free macOS app that scans a folder in the background and shows its contents three ways: a folder tree on the left, a sortable list of folders and files on the right, and a colour-coded treemap below. Blocks are sized by the space each item really uses on disk. Click a block to select its row, double-click to go inside a folder, and use Reveal in Finder or Move to Trash when you know what you are looking at. A normal scan skips private system folders such as Photos libraries, Contacts, and Calendars, so macOS does not ask for extra permissions.</p>
+
+<h2>What not to delete</h2>
+
+<p>Do not start deleting folders inside <code>/System</code> or <code>/Library</code>, and do not remove <code>~/Library/Application Support</code> folders whose names mean nothing to you. Those folders often hold app databases, licence files, and settings. Use an app's own uninstaller or settings when it has one. For caches, the article on <a href="/blog/is-it-safe-to-delete-caches-on-mac">whether it is safe to delete caches on a Mac</a> goes through the safe boundaries.</p>
+
+<h2>A cleanup order that works</h2>
+
+<ol>
+  <li>Empty the Trash and remove obvious large downloads you have already used.</li>
+  <li>Clear old photo and video duplicates from the Photos app.</li>
+  <li>Delete outdated iPhone backups you do not need.</li>
+  <li>Clear old media inside chat apps using their storage settings.</li>
+  <li>Remove apps you no longer open, and clear their leftovers if the uninstaller leaves any.</li>
+  <li>Repeat the storage check a day later. If free space is still shrinking, something is writing a lot of data, and a scan will show which folder is growing.</li>
+</ol>
+
+<p>If you want to see where your own Mac's space went before removing anything, the guide on <a href="/blog/how-to-see-whats-taking-up-space-on-mac">how to see what is taking up space on a Mac</a> walks through the built-in tools and one visual option step by step.</p>

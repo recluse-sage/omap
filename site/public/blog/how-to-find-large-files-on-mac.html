@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to find large files on a Mac without guessing | Omap Guides</title>
+<meta name="description" content="Three practical ways to find huge files and folders on a Mac, from Finder and Terminal to sorting a full disk map by size.">
+<meta name="author" content="recluse-sage">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://omap.selimabdulsalam.com/blog/how-to-find-large-files-on-mac">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Omap">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How to find large files on a Mac without guessing | Omap Guides">
+<meta property="og:description" content="Three practical ways to find huge files and folders on a Mac, from Finder and Terminal to sorting a full disk map by size.">
+<meta property="og:url" content="https://omap.selimabdulsalam.com/blog/how-to-find-large-files-on-mac">
+<meta property="og:image" content="https://omap.selimabdulsalam.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to find large files on a Mac without guessing | Omap Guides">
+<meta name="twitter:description" content="Three practical ways to find huge files and folders on a Mac, from Finder and Terminal to sorting a full disk map by size.">
+<meta name="twitter:image" content="https://omap.selimabdulsalam.com/og.jpg">
+<meta property="article:published_time" content="2026-12-19">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://omap.selimabdulsalam.com/blog/how-to-find-large-files-on-mac#article","headline":"How to find large files on a Mac without guessing","description":"Three practical ways to find huge files and folders on a Mac, from Finder and Terminal to sorting a full disk map by size.","datePublished":"2026-12-19","dateModified":"2026-12-19","inLanguage":"en","wordCount":717,"articleSection":"How to","author":{"@type":"Person","name":"recluse-sage","url":"https://github.com/recluse-sage"},"publisher":{"@type":"Organization","name":"Omap","logo":{"@type":"ImageObject","url":"https://omap.selimabdulsalam.com/apple-touch-icon.png"}},"image":"https://omap.selimabdulsalam.com/og.jpg","mainEntityOfPage":{"@type":"WebPage","@id":"https://omap.selimabdulsalam.com/blog/how-to-find-large-files-on-mac"},"isPartOf":{"@type":"Blog","@id":"https://omap.selimabdulsalam.com/blog#blog","name":"Omap Guides"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omap","item":"https://omap.selimabdulsalam.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://omap.selimabdulsalam.com/blog"},{"@type":"ListItem","position":3,"name":"How to find large files on a Mac without guessing","item":"https://omap.selimabdulsalam.com/blog/how-to-find-large-files-on-mac"}]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Omap home">
+      <img src="/favicon.svg" width="24" height="24" alt="">
+      <span>Omap</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="hide-sm" href="/blog">Guides</a>
+      <a class="hide-sm" href="/#features">Features</a>
+      <a class="nav-download" href="/Omap-1.0.0.dmg" download="Omap-1.0.0.dmg">Download</a>
+      <a href="https://github.com/recluse-sage/omap" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/blog">Guides</a><span>/</span><span>How to</span></nav>
+  <header class="post-head">
+    <p class="eyebrow">How to</p>
+    <h1>How to find large files on a Mac without guessing</h1>
+    <p class="post-dek">Three practical ways to find huge files and folders on a Mac, from Finder and Terminal to sorting a full disk map by size.</p>
+    <p class="post-meta">By recluse-sage &middot; December 19, 2026 &middot; 5 min read</p>
+  </header>
+  <article class="post-body">
+<p>A full Mac is usually not full because of a million tiny text files. A handful of large files and folders do most of the damage. Here are three practical ways to track them down on macOS, and a few checks to make before you remove anything.</p>
+
+<h2>Method 1: Finder search and list view</h2>
+
+<p>Finder can find large files without any extra software. Open a Finder window, press <strong>Command+F</strong>, and switch the search scope to <strong>This Mac</strong>. Click the plus button near the search field to add a filter. Choose <strong>Other</strong> in the first menu, then <strong>File size</strong>, and set a minimum such as 500 MB. Add another filter for <strong>Kind &gt; is &gt; Movie</strong> or <strong>Disk Image</strong> if you want to narrow things down.</p>
+
+<p>For browsing folders, switch to list view with <strong>Command+2</strong> and sort by the Size column. If folder sizes look blank, open <strong>View &gt; Show View Options</strong> and turn on <strong>Calculate all sizes</strong>. Get Info (<strong>Command+I</strong>) on a selected item gives both its logical size and the space it takes on disk.</p>
+
+<p>Finder is handy for one-off checks. It gets slow when you need to compare many folders, and Spotlight search may skip some locations or file types depending on your settings.</p>
+
+<h2>Method 2: Terminal</h2>
+
+<p>The <code>find</code> command is good at filtering by size. This example looks for files larger than 500 MB in a few common folders:</p>
+
+<pre><code>find ~/Downloads ~/Desktop ~/Movies ~/Documents -type f -size +500M -print 2&gt;/dev/null</code></pre>
+
+<p>To sort folders by how much room they use, try <code>du</code>:</p>
+
+<pre><code>du -sh ~/* 2&gt;/dev/null | sort -h | tail -15</code></pre>
+
+<p>Both commands work on the folder path you give them. <code>du</code> reads allocated blocks, which is the same measure Finder uses for "on disk" sizes. To look inside one big folder, add <code>/*</code> to its path and run the same command again. Terminal is fast and precise, but you have to type directory names yourself and scan the output for meaning.</p>
+
+<h2>Method 3: Scan with a visual disk map</h2>
+
+<p><a href="/">Omap</a> is a free native Mac app that turns a folder into three linked views. Scan a folder and you get its directory tree, a sortable table of folders and files, and a treemap whose block sizes match real disk usage.</p>
+
+<ol>
+  <li>Download <a href="/Omap-1.0.0.dmg" download="Omap-1.0.0.dmg">Omap-1.0.0.dmg</a>, open it, and drag Omap to Applications.</li>
+  <li>Open Omap and choose your home folder or whichever folder you want to inspect.</li>
+  <li>In the table, click the <strong>Size</strong> header to sort from biggest to smallest. Click <strong>Name</strong>, <strong>% of Parent</strong>, or <strong>Items</strong> to sort another way.</li>
+  <li>Look at the treemap below. The largest rectangle is the largest item in the current folder. Click it to highlight its row. Double-click a folder to step inside.</li>
+  <li>Select a file or folder and press <strong>Command+Return</strong> to reveal it in Finder, or <strong>Command+Delete</strong> to move it to the Trash. Omap asks for confirmation first, and sizes update in place afterward.</li>
+</ol>
+
+<p>One advantage over a plain list is the <strong>% of Parent</strong> column and the map together. A 4 GB folder matters little inside a 2 TB drive, but it is the whole story inside an 8 GB project folder. The map makes that proportion obvious before you read a single file name. The guide on <a href="/blog/visual-disk-usage-treemap-mac">how a disk usage treemap works</a> explains how to read it.</p>
+
+<h2>Large files to look for</h2>
+
+<ul>
+  <li>Screen recordings and edited video exports, often in <code>~/Movies</code> or <code>~/Desktop</code>.</li>
+  <li>Virtual machine disk images and game installs, which can be tens of gigabytes each.</li>
+  <li>Old installer packages, DMG files, and zip archives in <code>~/Downloads</code>.</li>
+  <li>Raw photo sets, camera backups, and exported photo or video libraries.</li>
+  <li>Project folders with build output, dependencies, or rendered media you can regenerate.</li>
+  <li>iPhone backups and chat app media, which live inside <code>~/Library</code>.</li>
+</ul>
+
+<h2>Check before you delete</h2>
+
+<p>Use Finder or Quick Look to confirm what a strange file is before moving it. Files in the Trash can be put back, so do not empty the Trash until you are sure. Avoid removing folders inside <code>/System</code>, <code>/Library</code>, or app support directories unless you know exactly what they belong to. If you are unsure why a folder in your home Library is large, see <a href="/blog/what-is-taking-up-space-in-library-folder-mac">what is taking up space in the Library folder on a Mac</a>.</p>
+  </article>
+  <section class="article-cta" aria-label="Download Omap">
+  <p class="eyebrow">Try Omap</p>
+  <h2>See what is actually using your disk.</h2>
+  <p>Omap is a tiny native macOS disk analyzer: a folder tree, a sortable list, and a colour-coded treemap in one window. Free, open source, and under a megabyte.</p>
+  <a class="btn" href="/Omap-1.0.0.dmg" download="Omap-1.0.0.dmg">Download for macOS</a>
+  <p class="cta-fine">macOS 10.11 or later &middot; Intel and Apple silicon &middot; MIT licence</p>
+</section>
+  <section class="related" aria-label="Related guides">
+    <h2>More guides</h2>
+    <ul>
+      <li><a href="/blog/what-is-other-storage-on-mac">What is Other or System Data storage on a Mac?</a></li>
+      <li><a href="/blog/is-it-safe-to-delete-caches-on-mac">Is it safe to delete caches on a Mac?</a></li>
+      <li><a href="/blog/visual-disk-usage-treemap-mac">How a disk usage treemap helps you clean up a Mac</a></li>
+    </ul>
+  </section>
+  <p class="backline"><a href="/blog">All guides</a> &middot; <a href="/">Omap home</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <span>&copy; 2026 recluse-sage. Omap is free under the MIT licence.</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/blog">Guides</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="https://github.com/recluse-sage/omap" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

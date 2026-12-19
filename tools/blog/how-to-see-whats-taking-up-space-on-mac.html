@@ -1,0 +1,48 @@
+<p>Before you delete anything from a full Mac, it helps to look first. A few folders usually explain most of the problem. The built-in tools will show you some of it, and a visual disk map shows the rest without making you read a list of a thousand file names.</p>
+
+<h2>1. Check the built-in storage view</h2>
+
+<p>Open the Apple menu and go to <strong>System Settings &gt; General &gt; Storage</strong>. On older versions of macOS this is inside <strong>System Preferences &gt; Storage</strong>. Wait for the bar and the category list to finish loading. You will see a rough breakdown of what is using space.</p>
+
+<p>It is a good first check because it needs nothing extra. It is also fairly blunt. The categories are estimated, System Data is a mixed bag, and clicking through each recommendation gets tedious. Use it as a map of the neighbourhood, then go look at the streets yourself.</p>
+
+<h2>2. Sort folders by size in Finder</h2>
+
+<p>Open Finder and switch to list view with <strong>Command+2</strong>. Click the <strong>Size</strong> column heading to sort. Folder sizes may be hidden until Finder calculates them; choose <strong>View &gt; Show View Options</strong> and turn on <strong>Calculate all sizes</strong> if needed.</p>
+
+<p>For a single folder, select it and press <strong>Command+I</strong> to open Get Info, which shows both the logical size and the space on disk. This works well for one or two suspects. It becomes slow and cramped when you want to compare many folders at once.</p>
+
+<h2>3. Use Terminal for a quick list</h2>
+
+<p>If you are comfortable with a command line, <code>du</code> answers "what is big here?" in one line:</p>
+
+<pre><code>du -sh ~/* 2&gt;/dev/null | sort -h | tail -15
+du -sh ~/Library/* 2&gt;/dev/null | sort -h | tail -15</code></pre>
+
+<p>The first command looks at the top level of your home folder. The second looks inside <code>~/Library</code>, where application caches and support files live. Add a path at the end of the first command, such as <code>du -sh ~/Downloads/* | sort -h</code>, to look one level deeper.</p>
+
+<p>Terminal is fast once you know the path. It is less good at helping you recognise what a folder belongs to or finding the one huge file inside a crowded directory.</p>
+
+<h2>4. Scan a folder with a visual map</h2>
+
+<p>A disk analyzer does the walking and drawing for you. <a href="/">Omap</a> is free, open source, and built for macOS. Here is the whole process:</p>
+
+<ol>
+  <li>Download the DMG from <a href="/Omap-1.0.0.dmg" download="Omap-1.0.0.dmg">omap.selimabdulsalam.com</a>, open it, and drag Omap to Applications.</li>
+  <li>Open Omap and choose a folder. You can start with your Home folder, Downloads, or Applications. Drag and drop works too.</li>
+  <li>Let the scan finish. You can keep using the window and press Stop at any time.</li>
+  <li>Read the result. The left side is the folder tree. The top right is a sortable list of the selected folder's contents with Name, Size, % of Parent, and Items. The bottom right is a treemap where every folder or file is a block sized by the space it really uses.</li>
+  <li>Click a block to select its matching row. Double-click a folder in the list or tree to open it. Select an item and press <strong>Command+Return</strong> to reveal it in Finder, or <strong>Command+Delete</strong> to move it to the Trash after a confirmation.</li>
+</ol>
+
+<p>Sizes are allocated bytes, the space items take on disk, with decimal units like Finder. Symlinks are ignored, hard links are counted once, and hidden files are included. During normal scans, Omap skips personal system folders such as Photos libraries, Contacts, Calendars, Reminders, Notes, Mail, Messages, Safari, and iCloud Drive so macOS does not pop up permission prompts. If you deliberately choose one of those folders, it will scan it and macOS may ask for access then.</p>
+
+<h2>How to read the treemap without overthinking it</h2>
+
+<p>Start with the largest block. Ask what that folder is and whether you need all of it. Open it by double-clicking, then look at the children. Repeat until you reach the file or subfolder that is actually taking up room. The percentages help you judge whether a folder is worth the trouble: deleting a dozen 20 MB files will not matter if your disk is full by 80 GB.</p>
+
+<p>Colour is just there to separate neighbours. Position does not mean anything special. The block area is the useful signal.</p>
+
+<h2>Before you remove something</h2>
+
+<p>Reveal the item in Finder and look at it there first. A folder named after an app might contain a project you still need. Check whether the files are backed up somewhere else. Moving something to the Trash is reversible until you empty the Trash, so use that pause. If you want a second opinion on a folder name before touching it, the guide to <a href="/blog/what-is-taking-up-space-in-library-folder-mac">what is taking up space in the Library folder</a> covers the main ones. For a wider comparison of tools, see <a href="/blog/free-daisydisk-alternatives-mac">free DaisyDisk alternatives for Mac</a>.</p>

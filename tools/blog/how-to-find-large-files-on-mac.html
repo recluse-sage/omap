@@ -1,0 +1,50 @@
+<p>A full Mac is usually not full because of a million tiny text files. A handful of large files and folders do most of the damage. Here are three practical ways to track them down on macOS, and a few checks to make before you remove anything.</p>
+
+<h2>Method 1: Finder search and list view</h2>
+
+<p>Finder can find large files without any extra software. Open a Finder window, press <strong>Command+F</strong>, and switch the search scope to <strong>This Mac</strong>. Click the plus button near the search field to add a filter. Choose <strong>Other</strong> in the first menu, then <strong>File size</strong>, and set a minimum such as 500 MB. Add another filter for <strong>Kind &gt; is &gt; Movie</strong> or <strong>Disk Image</strong> if you want to narrow things down.</p>
+
+<p>For browsing folders, switch to list view with <strong>Command+2</strong> and sort by the Size column. If folder sizes look blank, open <strong>View &gt; Show View Options</strong> and turn on <strong>Calculate all sizes</strong>. Get Info (<strong>Command+I</strong>) on a selected item gives both its logical size and the space it takes on disk.</p>
+
+<p>Finder is handy for one-off checks. It gets slow when you need to compare many folders, and Spotlight search may skip some locations or file types depending on your settings.</p>
+
+<h2>Method 2: Terminal</h2>
+
+<p>The <code>find</code> command is good at filtering by size. This example looks for files larger than 500 MB in a few common folders:</p>
+
+<pre><code>find ~/Downloads ~/Desktop ~/Movies ~/Documents -type f -size +500M -print 2&gt;/dev/null</code></pre>
+
+<p>To sort folders by how much room they use, try <code>du</code>:</p>
+
+<pre><code>du -sh ~/* 2&gt;/dev/null | sort -h | tail -15</code></pre>
+
+<p>Both commands work on the folder path you give them. <code>du</code> reads allocated blocks, which is the same measure Finder uses for "on disk" sizes. To look inside one big folder, add <code>/*</code> to its path and run the same command again. Terminal is fast and precise, but you have to type directory names yourself and scan the output for meaning.</p>
+
+<h2>Method 3: Scan with a visual disk map</h2>
+
+<p><a href="/">Omap</a> is a free native Mac app that turns a folder into three linked views. Scan a folder and you get its directory tree, a sortable table of folders and files, and a treemap whose block sizes match real disk usage.</p>
+
+<ol>
+  <li>Download <a href="/Omap-1.0.0.dmg" download="Omap-1.0.0.dmg">Omap-1.0.0.dmg</a>, open it, and drag Omap to Applications.</li>
+  <li>Open Omap and choose your home folder or whichever folder you want to inspect.</li>
+  <li>In the table, click the <strong>Size</strong> header to sort from biggest to smallest. Click <strong>Name</strong>, <strong>% of Parent</strong>, or <strong>Items</strong> to sort another way.</li>
+  <li>Look at the treemap below. The largest rectangle is the largest item in the current folder. Click it to highlight its row. Double-click a folder to step inside.</li>
+  <li>Select a file or folder and press <strong>Command+Return</strong> to reveal it in Finder, or <strong>Command+Delete</strong> to move it to the Trash. Omap asks for confirmation first, and sizes update in place afterward.</li>
+</ol>
+
+<p>One advantage over a plain list is the <strong>% of Parent</strong> column and the map together. A 4 GB folder matters little inside a 2 TB drive, but it is the whole story inside an 8 GB project folder. The map makes that proportion obvious before you read a single file name. The guide on <a href="/blog/visual-disk-usage-treemap-mac">how a disk usage treemap works</a> explains how to read it.</p>
+
+<h2>Large files to look for</h2>
+
+<ul>
+  <li>Screen recordings and edited video exports, often in <code>~/Movies</code> or <code>~/Desktop</code>.</li>
+  <li>Virtual machine disk images and game installs, which can be tens of gigabytes each.</li>
+  <li>Old installer packages, DMG files, and zip archives in <code>~/Downloads</code>.</li>
+  <li>Raw photo sets, camera backups, and exported photo or video libraries.</li>
+  <li>Project folders with build output, dependencies, or rendered media you can regenerate.</li>
+  <li>iPhone backups and chat app media, which live inside <code>~/Library</code>.</li>
+</ul>
+
+<h2>Check before you delete</h2>
+
+<p>Use Finder or Quick Look to confirm what a strange file is before moving it. Files in the Trash can be put back, so do not empty the Trash until you are sure. Avoid removing folders inside <code>/System</code>, <code>/Library</code>, or app support directories unless you know exactly what they belong to. If you are unsure why a folder in your home Library is large, see <a href="/blog/what-is-taking-up-space-in-library-folder-mac">what is taking up space in the Library folder on a Mac</a>.</p>

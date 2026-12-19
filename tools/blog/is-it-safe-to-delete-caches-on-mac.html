@@ -1,0 +1,51 @@
+<p>Short answer: usually yes, with a few rules. A cache is a copy of something an app or the system saved so it does not have to download or rebuild it every time. Delete it and the app can usually create it again. But "cache" is not a magic word that makes every file inside a cache folder disposable in any situation.</p>
+
+<h2>Where caches live on a Mac</h2>
+
+<ul>
+  <li><code>~/Library/Caches</code> holds per-user caches for apps you run. This is the one you can reasonably inspect.</li>
+  <li><code>/Library/Caches</code> holds caches shared by all users on the Mac.</li>
+  <li><code>/System/Library/Caches</code> is managed by macOS. Leave it alone.</li>
+  <li>Individual apps also keep caches inside their own data folders. Browser cache, for example, is usually inside the browser's profile folder under Application Support, not only in the top-level Caches folder.</li>
+</ul>
+
+<p>There is a difference between a cache and real data. The photos you saved, the notes you typed, and your login cookies are not caches. Clearing browser cookies signs you out of sites; clearing cookies is not the same as clearing cache. Be careful with folders whose names you do not recognise.</p>
+
+<h2>The safe way to clear user caches</h2>
+
+<ol>
+  <li>Quit the app whose cache you want to clear. Deleting files while an app is running can confuse it or leave temporary errors.</li>
+  <li>Open Finder, press <strong>Command+Shift+G</strong>, and go to <code>~/Library/Caches</code>.</li>
+  <li>Optionally sort by Size. To see sizes, open <strong>View &gt; Show View Options</strong> and enable size calculation, or use the Terminal command below.</li>
+  <li>Select the cache folder for the specific app, not the whole Caches directory. Open it and move its contents to the Trash. Leaving the empty folder structure is fine.</li>
+  <li>Empty the Trash when you are confident. Reopen the app. The first launch may take a little longer while it rebuilds what it needs.</li>
+</ol>
+
+<p>To see which caches are biggest, use Terminal:</p>
+
+<pre><code>du -sh ~/Library/Caches/* 2&gt;/dev/null | sort -h | tail -15</code></pre>
+
+<p><a href="/">Omap</a> can also scan <code>~/Library/Caches</code> and show each cache folder as a block. Select one, check its name, and reveal it in Finder if you want to remove it there. Caches are not part of the private folders Omap skips during normal scans, so this folder is visible to it.</p>
+
+<h2>What clearing cache will and will not do</h2>
+
+<p>Clearing a large cache will free that space right away. Safari and Chrome will rebuild caches as you browse, so the space may grow back. A music or video app may re-download cover art or previews. A development tool may rebuild compiled files on its next run.</p>
+
+<p>It will not fix a slow Mac on its own unless the disk was nearly full. Caches are meant to speed things up, and deleting them repeatedly for no reason can make apps slower on the next launch. Clear a cache when it is large, stale, or causing a problem, not as a daily habit.</p>
+
+<h2>When to use the app's own cleanup instead</h2>
+
+<p>Some apps store downloaded media in folders that are not named Cache, and their settings screens know how to remove it safely. Chat apps are the classic case: their media sits in group containers and may include messages or files you want to keep. Use the app's Storage and Data settings instead of hunting through <code>~/Library</code>. Browsers also let you clear cached images and files from their privacy or history settings without touching anything else.</p>
+
+<h2>Files you should not delete</h2>
+
+<ul>
+  <li>Anything inside <code>/System/Library</code>.</li>
+  <li><code>~/Library/Preferences</code>, Keychains, Containers, and Group Containers unless you know exactly what owns them.</li>
+  <li>Application Support folders for apps you still use, especially if they contain project files or local databases.</li>
+  <li>Unknown folders in Caches that clearly do not look like cache data. When in doubt, leave it and check the app's settings.</li>
+</ul>
+
+<h2>A sensible limit</h2>
+
+<p>If a single cache folder is several gigabytes, it is worth closing the app and clearing it once. Smaller ones can wait. Aim for enough free disk space for macOS and your apps to work comfortably, usually at least 10 to 15 percent of the drive. Our guides to <a href="/blog/what-is-other-storage-on-mac">System Data storage</a> and <a href="/blog/free-space-on-small-ssd-mac">freeing space on a small SSD Mac</a> cover the next steps if caches are not the whole story.</p>

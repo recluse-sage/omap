@@ -7,6 +7,72 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://omap.selimabdulsalam.com/blog</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://omap.selimabdulsalam.com/blog/mac-storage-full-where-space-went</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://omap.selimabdulsalam.com/blog/how-to-see-whats-taking-up-space-on-mac</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://omap.selimabdulsalam.com/blog/free-daisydisk-alternatives-mac</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://omap.selimabdulsalam.com/blog/how-to-find-large-files-on-mac</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://omap.selimabdulsalam.com/blog/what-is-other-storage-on-mac</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://omap.selimabdulsalam.com/blog/is-it-safe-to-delete-caches-on-mac</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://omap.selimabdulsalam.com/blog/mac-memory-cleaner-vs-disk-space</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://omap.selimabdulsalam.com/blog/free-space-on-small-ssd-mac</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://omap.selimabdulsalam.com/blog/what-is-taking-up-space-in-library-folder-mac</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://omap.selimabdulsalam.com/blog/visual-disk-usage-treemap-mac</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://omap.selimabdulsalam.com/privacy</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>yearly</changefreq>

@@ -1,0 +1,51 @@
+<p>You open Storage settings and see a bar labelled <strong>System Data</strong>, or on older Macs, <strong>Other</strong>. It is huge. Maybe it grew overnight. There is no folder on your desktop with that name, so where is it?</p>
+
+<p>Other and System Data are labels macOS uses for everything that does not fit neatly into categories such as Apps, Photos, or Documents. They are not one location. They are a grouping of system files, app data, caches, logs, backups, and other items spread across several folders. The exact mix changes between macOS versions.</p>
+
+<h2>What usually ends up in System Data</h2>
+
+<ul>
+  <li>Application support files, preferences, and saved state for apps you use.</li>
+  <li>Caches and logs created by apps and by macOS itself.</li>
+  <li>iPhone and iPad backups stored on the Mac.</li>
+  <li>Virtual memory swap files used when RAM is under pressure.</li>
+  <li>Local Time Machine snapshots kept on the startup disk between backups.</li>
+  <li>System files, fonts, extensions, and other operating system components.</li>
+  <li>Archive files, disk images, and other items macOS does not classify in a friendly category.</li>
+</ul>
+
+<p>Some of that is completely normal. A Mac with 40 GB of System Data is not necessarily broken. A number that climbs steadily week after week is more worth investigating.</p>
+
+<h2>Why it keeps growing</h2>
+
+<p>There are a few common reasons. Apps accumulate caches and logs over time. A chat app downloads years of media. You plug in a new iPhone and keep several old backups. Time Machine stores local snapshots when your backup drive is not connected. Or free space is simply low, so macOS holds on to data differently.</p>
+
+<p>Low storage can also be part of the problem. When the startup disk is nearly full, swap files and temporary files compete for the same small gap. The machine can feel sluggish and System Data may appear to balloon because the categories do not update cleanly.</p>
+
+<h2>How to see what is actually inside</h2>
+
+<p>Storage settings will not show you a folder list for System Data. You have to look at the folders yourself. Start with your home Library, which is where most user-level app data lives.</p>
+
+<pre><code>du -sh ~/Library/* 2&gt;/dev/null | sort -h | tail -15
+du -sh ~/Library/Application\ Support/* 2&gt;/dev/null | sort -h | tail -15</code></pre>
+
+<p>The largest entries usually explain most of the number. Common big ones include Application Support, Caches, Group Containers, Containers, and MobileSync if you have device backups.</p>
+
+<p>If you prefer a visual view, <a href="/">Omap</a> can scan <code>~/Library</code> and show the largest folders as a tree, a sortable list, and a block map. Normal scans skip private data folders such as Contacts, Calendars, Reminders, Notes, Safari, and Photos libraries so macOS does not ask for extra permissions. You can still choose one of those folders directly if you need to inspect it. Use the map to find which folder is actually large before deciding what to do.</p>
+
+<h2>Safe ways to shrink it</h2>
+
+<ol>
+  <li><strong>Empty the Trash.</strong> Deleted items still count until the Trash is emptied.</li>
+  <li><strong>Check device backups.</strong> Open Finder, select your device, and manage backups. Remove old backups for phones you no longer use.</li>
+  <li><strong>Clear caches inside apps.</strong> Browsers, chat apps, and creative apps usually have a storage or cache setting. That is safer than deleting random folders underneath them.</li>
+  <li><strong>Restart the Mac.</strong> A restart clears temporary files and swap and lets macOS recalculate storage. Some System Data will return, but a bloated temporary number often drops.</li>
+  <li><strong>Let Time Machine finish.</strong> Local snapshots are normally thinned automatically. If you have a backup drive, connect it and let a backup complete. Only remove snapshots manually if you understand the command and have a backup.</li>
+  <li><strong>Install pending macOS updates.</strong> Apple occasionally fixes storage accounting and cleanup behaviour in updates.</li>
+</ol>
+
+<h2>What not to do</h2>
+
+<p>Do not delete folders inside <code>/System</code> or <code>/Library</code>, and do not remove unknown folders from <code>~/Library/Application Support</code> just because their names are not obvious. That is how apps lose settings or stop working. Also ignore apps that offer to "clean System Data" with one click and no explanation. If a cleaner cannot tell you what it is removing, it is not helping you understand your disk.</p>
+
+<p>For more detail on safe cache removal, read <a href="/blog/is-it-safe-to-delete-caches-on-mac">is it safe to delete caches on a Mac</a>. To look through the Library folder folder by folder, see <a href="/blog/what-is-taking-up-space-in-library-folder-mac">what is taking up space in the Library folder on a Mac</a>.</p>

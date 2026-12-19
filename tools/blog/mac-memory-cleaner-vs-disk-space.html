@@ -1,0 +1,49 @@
+<p>When a Mac gets slow, people often say it needs "more memory" or "a memory clean". Sometimes they mean RAM. Sometimes they mean disk space. Those are two different things, and treating one as the other leads to wasted effort.</p>
+
+<p>RAM is your Mac's short-term workspace. It holds open apps and files while you use them. Disk space is the storage on your SSD where files stay when apps are closed. A memory cleaner app frees RAM. It does not remove files from your disk or create storage.</p>
+
+<h2>What memory cleaner apps actually do</h2>
+
+<p>macOS manages memory on its own. It compresses inactive memory, caches recently used data, and uses swap when physical RAM runs short. A memory cleaner asks the system to purge inactive memory or release cached pages. The number that says "free memory" goes up for a while. Then macOS fills it again with the things it was caching, because that is how it keeps the machine responsive.</p>
+
+<p>Purging memory can even slow things down in the short term: apps and files that were sitting ready in RAM now have to be loaded again from disk. Apple has included memory management since OS X, and a third-party button does not improve the kernel's decisions.</p>
+
+<h2>Why a Mac feels slow for real</h2>
+
+<p>Look in <strong>Activity Monitor</strong> under the <strong>Memory</strong> tab. The useful signal is the <strong>Memory Pressure</strong> graph, not the giant "Memory Used" number. Green pressure means macOS is handling the load fine. Yellow or red pressure means apps are waiting on memory, and the Mac may be swapping heavily.</p>
+
+<p>Common causes of memory pressure are:</p>
+
+<ul>
+  <li>Too many browser tabs open at once, especially with large web apps.</li>
+  <li>Electron desktop apps that each carry a browser engine with them.</li>
+  <li>Video editing, virtual machines, or development builds running together.</li>
+  <li>A single runaway process with a memory leak.</li>
+</ul>
+
+<p>If pressure is red, close what you are not using, quit runaway apps, and restart. Switching from a browser with dozens of tabs to a lighter session helps more than any cleaner app.</p>
+
+<h2>How disk space gets mixed up with memory</h2>
+
+<p>When RAM is full, macOS uses swap. Swap files live on your startup disk, usually under <code>/private/var/vm</code>. If the disk is almost full, swap has less room to work and everything can slow down because the disk is busy reading and writing pages. On an older Mac with a nearly full SSD, a "slow memory" feeling can actually be a storage problem.</p>
+
+<p>You can check with Terminal:</p>
+
+<pre><code>sysctl vm.swapusage</code></pre>
+
+<p>Large swap use combined with low free disk space is a sign that you need to make room, not install a memory booster. Clearing disk space also helps swap and caches. Use a disk analyzer such as <a href="/">Omap</a> to find large folders, move old media to an external drive, and keep a healthy chunk of the drive free.</p>
+
+<h2>What actually helps a slow Mac</h2>
+
+<ol>
+  <li><strong>Check memory pressure.</strong> If it is green, RAM is probably not your bottleneck.</li>
+  <li><strong>Close heavy apps and tabs</strong> when you are done with them.</li>
+  <li><strong>Restart the Mac</strong> occasionally. It clears memory fragmentation and temporary files.</li>
+  <li><strong>Update macOS and apps</strong> to pick up bug fixes and leaks.</li>
+  <li><strong>Free disk space</strong> if Storage shows less than about 10 to 15 percent free. A full SSD slows swap and file operations.</li>
+  <li><strong>Check Login Items</strong> under System Settings and remove helpers you do not need starting at boot.</li>
+</ol>
+
+<h2>When a memory cleaner seems to help</h2>
+
+<p>It often gives the same feeling as restarting an app: the number changes, something reloads, and the Mac feels quick for a few minutes. That is a temporary effect, not a repair. If the sluggishness keeps coming back, find the actual cause: a heavy app, too little RAM for your workflow, or a disk that needs space. For the storage side, start with <a href="/blog/mac-storage-full-where-space-went">where your Mac's space went</a> and the <a href="/blog/free-space-on-small-ssd-mac">routine for small SSD Macs</a>.</p>

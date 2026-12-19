@@ -1,0 +1,35 @@
+<p>Most disk cleanup starts with a long list of files sorted by size. Lists work, but you have to read them. A treemap shows the same information as a picture: every file and folder becomes a rectangle, and the area of the rectangle matches the space it uses. Large blocks are the things eating your disk.</p>
+
+<h2>What a treemap is, briefly</h2>
+
+<p>A treemap packs rectangles into a bigger rectangle. Each item gets a share of the area equal to its share of the total size. A folder with half the space gets about half the picture. Within a folder, its children are packed the same way, recursively, until everything is drawn.</p>
+
+<p>In <a href="/">Omap</a>, the map at the bottom of the window shows the direct contents of whichever folder you have selected. The biggest folder or file gets a large tile, smaller items share the remaining space, and very small items are grouped into a "smaller items" tile so the map stays readable. Colours simply separate neighbours. They do not mean "danger" or "safe".</p>
+
+<h2>Why a visual map is useful on a full Mac</h2>
+
+<p>Reading a list tells you exact sizes one row at a time. A treemap tells you proportion at a glance. You notice that one folder takes two thirds of a directory before you read its name. You see that ten tiny files add up to nothing while one movie takes a quarter of the drive.</p>
+
+<p>Combined with a sortable table, the two views cover each other's weak spots. The map answers "where is the bulk?" The table answers "what is the exact name, size, percentage, and item count?" Click a block to highlight its row, or click a row to outline the matching block. Double-click a block to go into that folder and redraw the map for its contents.</p>
+
+<h2>How to read one without getting lost</h2>
+
+<ol>
+  <li>Start with the largest block in the current folder. That is your first lead.</li>
+  <li>Read its label. If the label is cut off, hover it for the full path or look at the selected row in the table.</li>
+  <li>Ask whether you actually need that item. A 40 GB folder of exported video you already uploaded is a good candidate. A 40 GB folder of active project files is not.</li>
+  <li>Drill in to see what makes it large. One movie inside is a different situation from 200,000 tiny cache files.</li>
+  <li>Use Reveal in Finder before you decide. Seeing the files in context prevents expensive mistakes.</li>
+</ol>
+
+<h2>Turning blocks into free space</h2>
+
+<p>When you find something you no longer need, you can deal with it right there. In Omap, select the item and press <strong>Command+Return</strong> to show it in Finder, or <strong>Command+Delete</strong> to move it to the Trash. Omap asks for confirmation first, then updates the sizes of the affected parent folders immediately. The item stays in the Trash until you empty it, so you have a chance to change your mind.</p>
+
+<p>Moving a folder to the Trash does not make the map lie. It updates the tree so you can keep working. If files changed outside Omap, or you want fresh numbers, run Rescan with Command+R.</p>
+
+<h2>What a treemap cannot tell you</h2>
+
+<p>A map shows size. It does not know whether a file is important, whether an app still needs a support folder, or whether a file is backed up. It also does not find duplicate files for you. Sizes are allocated space on disk, which is what matters when your drive is full, not the logical size shown for a compressed file.</p>
+
+<p>Treat the treemap as a way to ask better questions faster. Then use the list, Finder, and the app's own settings to answer them safely. If you are still comparing tools, see our overview of <a href="/blog/free-daisydisk-alternatives-mac">free DaisyDisk alternatives for Mac</a>. If you want to know which blocks are safe to delete, start with <a href="/blog/is-it-safe-to-delete-caches-on-mac">cache cleanup</a> and <a href="/blog/what-is-taking-up-space-in-library-folder-mac">what takes space in the Library folder</a>.</p>

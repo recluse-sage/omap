@@ -1,0 +1,54 @@
+<p>The <code>~/Library</code> folder is where macOS and your apps keep data that is not supposed to clutter your Documents folder. It is hidden in Finder for good reason: most of what is inside is managed by software, not by you. It is also where a lot of "missing" disk space lives.</p>
+
+<p>To open it, click the desktop or Finder, press <strong>Command+Shift+G</strong>, type <code>~/Library</code>, and press Return. You can also open your home folder, choose <strong>Go &gt; Go to Folder</strong>, or hold Option in the Go menu to reveal Library.</p>
+
+<h2>The folders that usually get big</h2>
+
+<h3>Application Support</h3>
+
+<p>Apps store settings, databases, downloaded assets, and sometimes project files here. Lightroom catalogues, Steam games, chat histories, and creative app data often live under meaningful folder names. If one folder is huge, open the app's own settings or support pages for the safe way to move or clear its data. Do not delete the whole folder at once.</p>
+
+<h3>Caches</h3>
+
+<p>This is the folder you can clean with the fewest regrets. Browser caches, video caches, and thumbnail caches live here and are rebuilt when needed. Quit an app before clearing its cache folder, and clear only folders you recognise. Our guide to <a href="/blog/is-it-safe-to-delete-caches-on-mac">deleting caches safely</a> explains the details.</p>
+
+<h3>Group Containers</h3>
+
+<p>Apps that share data with extensions or other apps keep it here. Messaging apps are the usual suspects. Large video and sticker folders are best cleared from the app's own Storage and Data screen, because the files here may include media you still want.</p>
+
+<h3>Containers</h3>
+
+<p>Sandboxed apps keep their working data here. Some of these folders require macOS privacy permissions to read, which is why a normal scan in <a href="/">Omap</a> skips Containers and other private folders such as Mail, Messages, Safari, Contacts, Calendars, Reminders, Notes, and iCloud Drive. If you deliberately select one of those folders in Omap, it will scan it and macOS may ask for access at that moment. For general cleanup, leave Containers alone unless an app's uninstaller handles them.</p>
+
+<h3>Developer</h3>
+
+<p>If you install Xcode command line tools or Xcode, this folder grows quickly. Big items include old device support files, simulator runtimes, and build caches. Xcode can remove simulators and caches from its own settings. Tools like Homebrew, npm, and Gradle also keep caches in the home folder, often outside Library.</p>
+
+<h3>Application Support/MobileSync</h3>
+
+<p>This is where local iPhone and iPad backups are stored. Several old backups can take tens of gigabytes. Manage them from Finder with your device connected, or remove backups for devices you no longer own.</p>
+
+<h3>Logs and saved state</h3>
+
+<p>Usually small compared with the rest. You do not need to clean them by hand.</p>
+
+<h2>See the real sizes before opening anything</h2>
+
+<p>Finder can show sizes, but Library has many folders and some are protected. Terminal gives a quick ranking:</p>
+
+<pre><code>du -sh ~/Library/* 2&gt;/dev/null | sort -h | tail -15
+du -sh ~/Library/Application\ Support/* 2&gt;/dev/null | sort -h | tail -15</code></pre>
+
+<p>A visual scanner is easier to parse. In Omap, choose <code>~/Library</code> as the folder to scan. The sidebar shows the directory tree, the table lists folders with sizes and percentages, and the treemap turns the biggest ones into large blocks. Click a block to select its row, double-click to step inside, and use Reveal in Finder to inspect something before touching it. Because Omap works in allocated disk space, its numbers match what Finder reports as space on disk.</p>
+
+<h2>Safe habits for Library cleanup</h2>
+
+<ul>
+  <li>Clear caches for apps you recognise, after quitting them.</li>
+  <li>Use each app's own uninstaller or storage settings for app data.</li>
+  <li>Delete old device backups through Finder.</li>
+  <li>Check what a folder belongs to before moving it to the Trash.</li>
+  <li>Leave <code>/System/Library</code> and unknown Containers alone.</li>
+</ul>
+
+<p>If you want the wider picture, the guide on <a href="/blog/what-is-other-storage-on-mac">Other and System Data storage</a> explains how these folders show up in macOS storage settings. And if Library turns out not to be the main problem, see <a href="/blog/free-space-on-small-ssd-mac">how to free space on a small SSD Mac</a>.</p>
