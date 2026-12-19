@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Omap: free macOS disk space analyzer</title>
-<meta name="description" content="Omap is a tiny, free macOS disk space analyzer. See what is filling your drive with a folder tree, a sortable list, and a colour-coded map.">
+<meta name="description" content="Omap is a tiny, free macOS disk space analyzer and a lightweight alternative to DaisyDisk and OmniDiskSweeper. See what fills your drive.">
 <meta name="author" content="recluse-sage">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
@@ -37,11 +37,11 @@
       "@type": "SoftwareApplication",
       "@id": "https://omap.selimabdulsalam.com/#app",
       "name": "Omap",
-      "description": "A tiny native macOS disk space analyzer with a folder tree, a sortable file list, and a colour-coded treemap.",
+      "description": "A tiny native macOS disk space analyzer and lightweight alternative to DaisyDisk and OmniDiskSweeper, with a folder tree, a sortable file list, and a colour-coded treemap.",
       "operatingSystem": "macOS 10.11 or later",
       "applicationCategory": "UtilitiesApplication",
       "softwareVersion": "1.0.0",
-      "downloadUrl": "https://github.com/recluse-sage/omap/releases/latest",
+      "downloadUrl": "https://omap.selimabdulsalam.com/Omap-1.0.0.dmg",
       "installUrl": "https://omap.selimabdulsalam.com/",
       "screenshot": "https://omap.selimabdulsalam.com/screenshot.png",
       "image": "https://omap.selimabdulsalam.com/og.jpg",
@@ -74,6 +74,11 @@
           "@type": "Question",
           "name": "Which Macs can run Omap?",
           "acceptedAnswer": { "@type": "Answer", "text": "Any Mac with macOS 10.11 El Capitan or later. The download is universal, so it runs on both Intel Macs and Apple silicon Macs (macOS 11 Big Sur or later on Apple silicon)." }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Omap compare with tools like DaisyDisk or OmniDiskSweeper?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Omap is a free, open-source option for the same basic job: finding what is using disk space. It is a native app, it is tiny, and it has no licence key or subscription. DaisyDisk and OmniDiskSweeper have their own extra features; if you need those, they are worth a look. If you want a quick map, a tree, and a sortable list for free, Omap is built for that." }
         },
         {
           "@type": "Question",
@@ -187,6 +192,7 @@
     text-decoration: none; font-weight: 500; font-size: 13px;
     transition: border-color .15s ease, background-color .15s ease, transform .15s ease;
   }
+  .nav-gh svg { width: 13px; height: 13px; flex: none; display: block; }
   .nav-gh:hover { border-color: var(--faint); background: var(--hover-bg); transform: translateY(-1px); }
   .nav-gh:active { transform: scale(.98); }
 
@@ -429,7 +435,10 @@
       <a class="nav-link hide-sm" href="#features">Features</a>
       <a class="nav-link hide-sm" href="#faq">FAQ</a>
       <button class="nav-link" type="button" data-donate-open>Support</button>
-      <a class="nav-gh" href="https://github.com/recluse-sage/omap" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="nav-gh" href="https://github.com/recluse-sage/omap" rel="noopener" aria-label="Star Omap on GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.3l2.05 4.15 4.58.67-3.31 3.23.78 4.56L8 11.76l-4.1 2.15.78-4.56L1.37 6.12l4.58-.67L8 1.3z"/></svg>
+        <span>Star on GitHub</span>
+      </a>
     </nav>
   </div>
 </header>
@@ -545,6 +554,10 @@
           <p>Any Mac with macOS 10.11 El Capitan or later. The download is universal, so it runs on both Intel Macs and Apple silicon Macs (macOS 11 Big Sur or later on Apple silicon).</p>
         </details>
         <details class="faq-item">
+          <summary>How does Omap compare with tools like DaisyDisk or OmniDiskSweeper?</summary>
+          <p>Omap is a free, open-source option for the same basic job: finding what is using disk space. It is a native app, it is tiny, and it has no licence key or subscription. DaisyDisk and OmniDiskSweeper have their own extra features; if you need those, they are worth a look. If you want a quick map, a tree, and a sortable list for free, Omap is built for that.</p>
+        </details>
+        <details class="faq-item">
           <summary>Does deleting in Omap remove files for good?</summary>
           <p>No. Move to Trash sends the item to the macOS Trash, where you can put it back if you change your mind. You can also use Reveal in Finder and manage the file there.</p>
         </details>
@@ -571,8 +584,7 @@
     <span>© 2026 recluse-sage. Built with Objective-C and AppKit. No cookies, no tracking.</span>
     <nav class="footer-links" aria-label="Footer">
       <a href="/Omap-1.0.0.dmg" download="Omap-1.0.0.dmg" data-download>Download</a>
-      <a href="https://github.com/recluse-sage/omap" rel="noopener">GitHub</a>
-      <a href="https://github.com/recluse-sage/omap/releases" rel="noopener">Releases</a>
+      <a href="https://github.com/recluse-sage/omap" rel="noopener">Star on GitHub</a>
       <a href="https://github.com/recluse-sage/omap/blob/main/LICENSE" rel="noopener">License</a>
       <a href="/privacy">Privacy</a>
       <a href="/terms">Terms</a>
