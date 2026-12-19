@@ -1,0 +1,335 @@
+#import "DMWidgets.h"
+
+static CGFloat DMTextHeight(NSFont *font) {
+    return ceil(font.ascender - font.descender + font.leading) + 1;
+}
+
+NSTextField *DMMakeLabel(NSFont *font, NSColor *color, NSTextAlignment alignment) {
+    NSTextField *field = [[NSTextField alloc] initWithFrame:NSZeroRect];
+    field.bezeled = NO;
+    field.drawsBackground = NO;
+    field.editable = NO;
+    field.selectable = NO;
+    field.font = font ?: [NSFont systemFontOfSize:13];
+    field.textColor = color ?: [NSColor labelColor];
+    field.alignment = alignment;
+    [[field cell] setLineBreakMode:NSLineBreakByTruncatingTail];
+    [[field cell] setScrollable:NO];
+    return field;
+}
+
+// ---------------------------------------------------------------------------
+#pragma mark - DMCellView
+
+@implementation DMCellView
+
+- (instancetype)initWithIcon:(BOOL)showsIcon detail:(BOOL)showsDetail alignment:(NSTextAlignment)alignment {
+    if ((self = [super initWithFrame:NSZeroRect])) {
+        _titleBaseColor = [NSColor labelColor];
+        _detailBaseColor = [NSColor secondaryLabelColor];
+
+        _titleLabel = DMMakeLabel([NSFont systemFontOfSize:13], _titleBaseColor, alignment);
+        [self addSubview:_titleLabel];
+
+        if (showsIcon) {
+            _iconView = [[NSImageView alloc] initWithFrame:NSZeroRect];
+            _iconView.imageScaling = NSImageScaleProportionallyDown;
+            [self addSubview:_iconView];
+        }
+        if (showsDetail) {
+            _detailLabel = DMMakeLabel([NSFont monospacedDigitSystemFontOfSize:11 weight:NSFontWeightRegular],
+                                       _detailBaseColor, NSTextAlignmentRight);
+            [self addSubview:_detailLabel];
+        }
+    }
+    return self;
+}
+
+- (void)configureTitle:(NSString *)title
+                detail:(NSString *)detail
+                 image:(NSImage *)image
+            titleColor:(NSColor *)titleColor
+           detailColor:(NSColor *)detailColor {
+    _titleLabel.stringValue = title ?: @"";
+    _titleBaseColor = titleColor ?: [NSColor labelColor];
+    _iconView.image = image;
+    _iconView.hidden = (image == nil);
+    _detailLabel.stringValue = detail ?: @"";
+    _detailLabel.hidden = (detail == nil);
+    _detailBaseColor = detailColor ?: [NSColor secondaryLabelColor];
+    [self applyColors];
+    [self layoutContents];
+}
+
+- (void)applyColors {
+    BOOL emphasized = (self.backgroundStyle == NSBackgroundStyleEmphasized);
+    NSColor *alternate = [NSColor alternateSelectedControlTextColor];
+    _titleLabel.textColor = emphasized ? alternate : _titleBaseColor;
+    _detailLabel.textColor = emphasized ? alternate : _detailBaseColor;
+}
+
+- (void)setBackgroundStyle:(NSBackgroundStyle)backgroundStyle {
+    [super setBackgroundStyle:backgroundStyle];
+    [self applyColors];
+}
+
+- (void)setFrameSize:(NSSize)newSize {
+    [super setFrameSize:newSize];
+    [self layoutContents];
+}
+
+- (void)layoutContents {
+    CGFloat w = self.bounds.size.width;
+    CGFloat h = self.bounds.size.height;
+    if (w <= 0 || h <= 0) {
+        return;
+    }
+    CGFloat x = 6;
+    if (_iconView != nil && !_iconView.hidden) {
+        CGFloat iconSize = 16;
+        x = 4;
+        _iconView.frame = NSMakeRect(x, round((h - iconSize) / 2), iconSize, iconSize);
+        x += iconSize + 4;
+    }
+    CGFloat rightPad = 6;
+    CGFloat detailWidth = 0;
+    if (_detailLabel != nil && !_detailLabel.hidden) {
+        detailWidth = 50;
+        _detailLabel.frame = NSMakeRect(w - detailWidth - 4, round((h - 15) / 2), detailWidth, 15);
+    }
+    CGFloat titleHeight = DMTextHeight(_titleLabel.font);
+    CGFloat titleWidth = MAX(0, w - x - rightPad - (detailWidth > 0 ? detailWidth + 6 : 0));
+    _titleLabel.frame = NSMakeRect(x, round((h - titleHeight) / 2), titleWidth, titleHeight);
+}
+
+@end
+
+// ---------------------------------------------------------------------------
+#pragma mark - DMWelcomeView
+
+@implementation DMWelcomeView {
+    NSImageView *_iconView;
+    NSTextField *_titleLabel;
+    NSTextField *_subtitleLabel;
+    NSTextField *_hintLabel;
+    NSButton *_chooseButton;
+    NSButton *_homeButton;
+}
+
+- (instancetype)initWithFrame:(NSRect)frameRect {
+    if ((self = [super initWithFrame:frameRect])) {
+        _iconView = [[NSImageView alloc] initWithFrame:NSZeroRect];
+        _iconView.image = [NSApplication sharedApplication].applicationIconImage;
+        _iconView.imageScaling = NSImageScaleProportionallyUpOrDown;
+        [self addSubview:_iconView];
+
+        _titleLabel = DMMakeLabel([NSFont systemFontOfSize:26 weight:NSFontWeightSemibold], [NSColor labelColor], NSTextAlignmentCenter);
+        _titleLabel.stringValue = @"Omap";
+        [self addSubview:_titleLabel];
+
+        _subtitleLabel = DMMakeLabel([NSFont systemFontOfSize:13], [NSColor secondaryLabelColor], NSTextAlignmentCenter);
+        _subtitleLabel.stringValue = @"See where your disk space went.";
+        [self addSubview:_subtitleLabel];
+
+        _chooseButton = [[NSButton alloc] initWithFrame:NSZeroRect];
+        _chooseButton.bezelStyle = NSBezelStyleRounded;
+        _chooseButton.title = @"Choose Folder…";
+        _chooseButton.font = [NSFont systemFontOfSize:13];
+        _chooseButton.target = self;
+        _chooseButton.action = @selector(choosePressed);
+        if (@available(macOS 10.14, *)) {
+            _chooseButton.bezelColor = [NSColor controlAccentColor];
+        }
+        [self addSubview:_chooseButton];
+
+        _homeButton = [[NSButton alloc] initWithFrame:NSZeroRect];
+        _homeButton.bezelStyle = NSBezelStyleRounded;
+        _homeButton.title = @"Home Folder";
+        _homeButton.font = [NSFont systemFontOfSize:13];
+        _homeButton.target = self;
+        _homeButton.action = @selector(homePressed);
+        [self addSubview:_homeButton];
+
+        _hintLabel = DMMakeLabel([NSFont systemFontOfSize:11], [NSColor tertiaryLabelColor], NSTextAlignmentCenter);
+        _hintLabel.stringValue = @"or drag a folder onto this window";
+        [self addSubview:_hintLabel];
+        [self layoutContents];
+    }
+    return self;
+}
+
+- (void)choosePressed {
+    if (self.onChoose) {
+        self.onChoose();
+    }
+}
+
+- (void)homePressed {
+    if (self.onHome) {
+        self.onHome();
+    }
+}
+
+- (void)setFrameSize:(NSSize)newSize {
+    [super setFrameSize:newSize];
+    [self layoutContents];
+}
+
+- (void)layoutContents {
+    CGFloat w = self.bounds.size.width;
+    CGFloat h = self.bounds.size.height;
+    if (w <= 0 || h <= 0) {
+        return;
+    }
+    CGFloat maxWidth = MAX(240, MIN(460, w - 40));
+    CGFloat textX = round((w - maxWidth) / 2);
+    CGFloat titleH = DMTextHeight(_titleLabel.font);
+    CGFloat subtitleH = DMTextHeight(_subtitleLabel.font);
+    CGFloat hintH = DMTextHeight(_hintLabel.font);
+    CGFloat iconSize = 96;
+
+    CGFloat y = round(h * 0.5) + 92;
+    _iconView.frame = NSMakeRect(round((w - iconSize) / 2), y, iconSize, iconSize);
+    y -= 12 + titleH;
+    _titleLabel.frame = NSMakeRect(textX, y, maxWidth, titleH);
+    y -= 2 + subtitleH;
+    _subtitleLabel.frame = NSMakeRect(textX, y, maxWidth, subtitleH);
+    y -= 26;
+    CGFloat chooseW = 146;
+    CGFloat homeW = 118;
+    CGFloat gap = 10;
+    CGFloat buttonsX = round((w - (chooseW + gap + homeW)) / 2);
+    _chooseButton.frame = NSMakeRect(buttonsX, y - 30, chooseW, 30);
+    _homeButton.frame = NSMakeRect(buttonsX + chooseW + gap, y - 30, homeW, 30);
+    _hintLabel.frame = NSMakeRect(textX, y - 30 - 12 - hintH, maxWidth, hintH);
+}
+
+@end
+
+// ---------------------------------------------------------------------------
+#pragma mark - DMStatusBarView
+
+@implementation DMStatusBarView {
+    NSProgressIndicator *_spinner;
+}
+
+- (instancetype)initWithFrame:(NSRect)frameRect {
+    if ((self = [super initWithFrame:frameRect])) {
+        _leftLabel = DMMakeLabel([NSFont systemFontOfSize:11], [NSColor secondaryLabelColor], NSTextAlignmentLeft);
+        [self addSubview:_leftLabel];
+        _rightLabel = DMMakeLabel([NSFont systemFontOfSize:11], [NSColor secondaryLabelColor], NSTextAlignmentRight);
+        [[_rightLabel cell] setLineBreakMode:NSLineBreakByTruncatingMiddle];
+        [self addSubview:_rightLabel];
+
+        _spinner = [[NSProgressIndicator alloc] initWithFrame:NSMakeRect(8, 5, 16, 16)];
+        _spinner.style = NSProgressIndicatorStyleSpinning;
+        _spinner.controlSize = NSControlSizeSmall;
+        _spinner.displayedWhenStopped = NO;
+        [self layoutContents];
+    }
+    return self;
+}
+
+- (void)setBusy:(BOOL)busy {
+    if (busy) {
+        if (!_spinner.superview) {
+            [self addSubview:_spinner];
+        }
+        CGFloat h = self.bounds.size.height;
+        _spinner.frame = NSMakeRect(8, round((h - 16) / 2), 16, 16);
+        [_spinner startAnimation:nil];
+    } else {
+        [_spinner stopAnimation:nil];
+        [_spinner removeFromSuperview];
+    }
+}
+
+- (void)setFrameSize:(NSSize)newSize {
+    [super setFrameSize:newSize];
+    [self layoutContents];
+}
+
+- (void)layoutContents {
+    CGFloat w = self.bounds.size.width;
+    CGFloat h = self.bounds.size.height;
+    if (w <= 0 || h <= 0) {
+        return;
+    }
+    CGFloat leftH = DMTextHeight(_leftLabel.font);
+    CGFloat rightH = DMTextHeight(_rightLabel.font);
+    CGFloat rightW = MIN(300, round(w * 0.38));
+    CGFloat rightX = w - rightW - 10;
+    _spinner.frame = NSMakeRect(8, round((h - 16) / 2), 16, 16);
+    _leftLabel.frame = NSMakeRect(26, round((h - leftH) / 2), MAX(0, rightX - 26 - 10), leftH);
+    _rightLabel.frame = NSMakeRect(rightX, round((h - rightH) / 2), rightW, rightH);
+}
+
+- (void)drawRect:(NSRect)dirtyRect {
+    (void)dirtyRect;
+    [[NSColor windowBackgroundColor] setFill];
+    NSRectFill(self.bounds);
+    [[NSColor colorWithCalibratedWhite:0.5 alpha:0.28] setFill];
+    NSRectFill(NSMakeRect(0, NSMaxY(self.bounds) - 1, NSWidth(self.bounds), 1));
+}
+
+@end
+
+// ---------------------------------------------------------------------------
+#pragma mark - DMDropView
+
+@implementation DMDropView
+
+- (instancetype)initWithFrame:(NSRect)frameRect {
+    if ((self = [super initWithFrame:frameRect])) {
+        [self registerForDraggedTypes:@[NSFilenamesPboardType]];
+    }
+    return self;
+}
+
+- (NSString *)directoryPathFromDrag:(id<NSDraggingInfo>)sender {
+    NSPasteboard *pb = [sender draggingPasteboard];
+    NSString *path = nil;
+    NSArray *names = [pb propertyListForType:NSFilenamesPboardType];
+    if ([names isKindOfClass:[NSArray class]] && names.count > 0) {
+        path = names.firstObject;
+    } else {
+        NSArray *urls = [pb readObjectsForClasses:@[[NSURL class]] options:nil];
+        NSURL *url = urls.firstObject;
+        if (url.isFileURL) {
+            path = url.path;
+        }
+    }
+    if (path.length == 0) {
+        return nil;
+    }
+    BOOL isDir = NO;
+    if (![[NSFileManager defaultManager] fileExistsAtPath:path isDirectory:&isDir] || !isDir) {
+        return nil;
+    }
+    return path;
+}
+
+- (NSDragOperation)draggingEntered:(id<NSDraggingInfo>)sender {
+    return [self directoryPathFromDrag:sender] ? NSDragOperationCopy : NSDragOperationNone;
+}
+
+- (NSDragOperation)draggingUpdated:(id<NSDraggingInfo>)sender {
+    return [self directoryPathFromDrag:sender] ? NSDragOperationCopy : NSDragOperationNone;
+}
+
+- (BOOL)prepareForDragOperation:(id<NSDraggingInfo>)sender {
+    return [self directoryPathFromDrag:sender] != nil;
+}
+
+- (BOOL)performDragOperation:(id<NSDraggingInfo>)sender {
+    NSString *path = [self directoryPathFromDrag:sender];
+    if (!path) {
+        return NO;
+    }
+    if (self.onDropPath) {
+        self.onDropPath(path);
+    }
+    return YES;
+}
+
+@end
