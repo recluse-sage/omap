@@ -15,7 +15,7 @@ All notable changes to Omap are documented here. The format follows [Keep a Chan
 - Generated app icon, native toolbar icons, welcome screen, status bar, and About panel.
 - Direct DMG download (`Omap-1.0.0.dmg`, 978 KB) with an app bundle and Applications shortcut inside.
 - Self-test target covering scanner rollups, hard-link de-duplication, symlink skipping, protected paths, explicit protected-root scanning, size/count formatters, and treemap layout invariants.
-- Landing page for `omap.selimabdulsalam.com` served by a Cloudflare Worker: direct DMG download, FAQ, Privacy Policy, Terms of Use, robots.txt, sitemap.xml, security headers, Open Graph image, and SoftwareApplication/FAQPage structured data.
+- Landing page for `omap.selimabdulsalam.com` served by a Cloudflare Worker: direct DMG download, FAQ, concise boilerplate Privacy Policy and Terms of Use, robots.txt, sitemap.xml, security headers, Open Graph image, and SoftwareApplication/FAQPage structured data.
 - Donation modal priced in US dollars ($2 to $500, quick picks $2, $5, $10, $25) with plain wording. Clicking a download opens the "Enjoying Omap?" prompt as the download starts; Support buttons open the form directly.
 - Paystack integration accepts USD donations for Omap and keeps the existing Naira flow for `selimabdulsalam.com` working. If native USD is not enabled on the merchant account yet, it falls back to a Naira charge at the current exchange rate and tells the donor the converted amount. No payment secrets are stored in this repository.
 - Documentation: README covering usage, privacy, architecture, build, SEO, and release steps; MIT License.
