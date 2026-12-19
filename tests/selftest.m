@@ -155,8 +155,27 @@ int main(void) {
         BOOL onlyBig = files.count == 1 && [files[0].name isEqualToString:@"big.bin"];
         check(onlyBig, "on-demand listFiles returns only direct regular files");
 
-        // Clearing the placeholder root reference to keep ARC happy.
+        // A protected folder explicitly picked as the scan root is scanned.
+        __block BOOL protectedDone = NO;
+        __block DMNode *protectedRoot = nil;
+        NSString *photoDir = [base stringByAppendingPathComponent:@"private.photoslibrary"];
+        DMScanner *protectedScanner = [[DMScanner alloc] initWithPath:photoDir];
+        [protectedScanner startWithCompletion:^(DMNode *root, NSUInteger errors, BOOL cancelled, NSTimeInterval elapsed) {
+            (void)errors;
+            (void)cancelled;
+            (void)elapsed;
+            protectedRoot = root;
+            protectedDone = YES;
+        }];
+        while (!protectedDone) {
+            [[NSRunLoop currentRunLoop] runMode:NSDefaultRunLoopMode beforeDate:[NSDate dateWithTimeIntervalSinceNow:0.01]];
+        }
+        check(protectedRoot != nil && protectedRoot.fileCount == 1 &&
+              protectedRoot.size == allocSize([photoDir stringByAppendingPathComponent:@"photo.bin"]),
+              "an explicitly chosen protected folder is scanned as the root");
+
         scannedRoot = nil;
+        protectedRoot = nil;
         [fm removeItemAtPath:base error:nil];
     }
     if (failures == 0) {

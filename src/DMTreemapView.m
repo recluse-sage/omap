@@ -348,9 +348,9 @@ static void DMDrawTileLine(NSString *text, CGRect rect, NSFont *font, NSShadow *
         return nil;
     }
     if (tile.item.rowIndex < 0) {
-        return [NSString stringWithFormat:@"%@ — %@", tile.item.name, DMFormatSize(tile.item.size)];
+        return [NSString stringWithFormat:@"%@ · %@", tile.item.name, DMFormatSize(tile.item.size)];
     }
-    return [NSString stringWithFormat:@"%@ — %@\n%@", tile.item.name, DMFormatSize(tile.item.size), tile.item.fullPath ?: @""];
+    return [NSString stringWithFormat:@"%@ · %@\n%@", tile.item.name, DMFormatSize(tile.item.size), tile.item.fullPath ?: @""];
 }
 
 @end

@@ -49,7 +49,7 @@ static NSString *const OmapWebsiteURL = @"https://omap.selimabdulsalam.com";
     (void)sender;
     NSString *text = @"See where your disk space went.\n\n"
                      @"A tiny native macOS disk usage viewer.\n"
-                     @"Built with Objective-C and AppKit — zero dependencies.\n\n"
+                     @"Built with Objective-C and AppKit, zero dependencies.\n\n"
                      @"Free and open source under the MIT License.";
     NSMutableParagraphStyle *ps = [NSMutableParagraphStyle new];
     ps.alignment = NSTextAlignmentCenter;

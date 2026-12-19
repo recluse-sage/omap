@@ -348,11 +348,6 @@ static NSFont *DMNumericFont(void) {
         [self showAlertTitle:@"That folder can’t be scanned" message:@"It doesn’t exist or it isn’t a folder."];
         return;
     }
-    if ([DMScanner isProtectedPath:canonical]) {
-        [self showAlertTitle:@"Omap skips private data"
-                      message:@"To keep macOS from asking for permissions, Omap doesn’t scan Photos, Contacts, Calendars, Reminders, Notes, Mail, Messages, Safari, iCloud Drive or other apps’ private folders."];
-        return;
-    }
     if (self.scanning) {
         [self.scanner cancel];
         [self.progressTimer invalidate];
@@ -830,7 +825,7 @@ static NSFont *DMNumericFont(void) {
             cell.identifier = @"ItemsCell";
             cell.titleLabel.font = DMNumericFont();
         }
-        NSString *text = [item isKindOfClass:[DMNode class]] ? DMFormatCount(((DMNode *)item).itemCount) : @"—";
+        NSString *text = [item isKindOfClass:[DMNode class]] ? DMFormatCount(((DMNode *)item).itemCount) : @"-";
         [cell configureTitle:text
                       detail:nil
                        image:nil

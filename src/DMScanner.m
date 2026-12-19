@@ -101,6 +101,7 @@ static BOOL DMIsProtectedPath(NSString *path) {
     NSMutableArray<DMNode *> *_poolPending;
     NSUInteger _poolBusy;
     NSUInteger _poolWorkersLeft;
+    BOOL _poolRootProtected;
     NSMutableArray<DMNode *> *_poolAllNodes;
     NSLock *_poolNodesLock;
     NSMutableSet<NSValue *> *_poolSeenLinks;
@@ -149,12 +150,7 @@ static BOOL DMIsProtectedPath(NSString *path) {
         });
         return;
     }
-    if (DMIsProtectedPath(rootPath)) {
-        dispatch_async(dispatch_get_main_queue(), ^{
-            completion(nil, 0, NO, 0);
-        });
-        return;
-    }
+    _poolRootProtected = DMIsProtectedPath(rootPath);
 
     DMNode *root = [DMNode new];
     root.name = rootPath;
@@ -333,7 +329,7 @@ static BOOL DMIsProtectedPath(NSString *path) {
             if (!childName) {
                 continue;
             }
-            if (DMIsProtectedPath([path stringByAppendingPathComponent:childName])) {
+            if (!_poolRootProtected && DMIsProtectedPath([path stringByAppendingPathComponent:childName])) {
                 continue;
             }
             DMNode *child = [DMNode new];
