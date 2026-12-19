@@ -12,8 +12,9 @@ HEADERS := $(wildcard src/*.h)
 FRAMEWORKS := -framework AppKit -framework Foundation
 BINS := build/omap-x86_64 build/omap-arm64
 RES := Resources/Info.plist Resources/AppIcon.icns
+DMG := $(DIST)/$(APP)-$(VERSION).dmg
 
-.PHONY: all build run test icon release clean
+.PHONY: all build run test icon dmg release clean
 
 all: build
 
@@ -48,14 +49,27 @@ test:
 	$(CC) $(X86) $(CFLAGS) -Isrc tests/selftest.m src/DMScanner.m src/DMTreemapView.m $(FRAMEWORKS) -o build/selftest
 	./build/selftest
 
-release: build test
+dmg: build
+	@mkdir -p $(DIST)
+	rm -rf build/dmg
+	mkdir -p build/dmg
+	cp -R $(BUNDLE) build/dmg/$(APP).app
+	ln -s /Applications build/dmg/Applications
+	hdiutil create -volname "$(APP) $(VERSION)" -srcfolder build/dmg -ov -format UDZO $(DMG)
+	rm -rf build/dmg
+	cp $(DMG) site/public/$(APP)-$(VERSION).dmg
+	@echo "Built $(DMG)"
+
+release: build test dmg
 	@mkdir -p $(DIST)
 	rm -rf $(DIST)/$(APP).app
 	cp -R $(BUNDLE) $(DIST)/$(APP).app
 	ditto -c -k --keepParent $(DIST)/$(APP).app $(DIST)/$(APP)-$(VERSION)-universal.zip
 	rm -rf $(DIST)/$(APP).app
 	cd $(DIST) && shasum -a 256 $(APP)-$(VERSION)-universal.zip > $(APP)-$(VERSION)-universal.zip.sha256
+	cd $(DIST) && shasum -a 256 $(APP)-$(VERSION).dmg > $(APP)-$(VERSION).dmg.sha256
 	@cat $(DIST)/$(APP)-$(VERSION)-universal.zip.sha256
+	@cat $(DIST)/$(APP)-$(VERSION).dmg.sha256
 
 clean:
 	rm -rf build dist
