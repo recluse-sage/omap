@@ -280,6 +280,28 @@ def heading(post):
     return post.get("h1") or re.sub(r"\s*\|\s*Omap\s*$", "", post["title"])
 
 
+def cover_picture(cover, alt, *, loading=None, fetchpriority=None):
+    """Responsive-format picture for a guide cover, with the JPG/PNG fallback."""
+    base = re.sub(r"\.(?:jpe?g|png)$", "", cover, flags=re.I)
+    for ext in (".avif", ".webp"):
+        if not (PUBLIC / (base.lstrip("/") + ext)).exists():
+            raise SystemExit(f"missing {base + ext} for {cover}")
+    attrs = [f'src="{cover}"', f'width="{COVER_W}"', f'height="{COVER_H}"']
+    if loading:
+        attrs.append(f'loading="{loading}"')
+    attrs.append('decoding="async"')
+    if fetchpriority:
+        attrs.append(f'fetchpriority="{fetchpriority}"')
+    attrs.append(f'alt="{html.escape(alt, quote=True)}"')
+    return (
+        '<picture>'
+        f'<source type="image/avif" srcset="{base}.avif">'
+        f'<source type="image/webp" srcset="{base}.webp">'
+        f'<img {" ".join(attrs)}>'
+        '</picture>'
+    )
+
+
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 
@@ -631,7 +653,6 @@ def download_page():
         <div><dt>Mac</dt><dd>Always the universal macOS DMG. One download covers Intel and Apple silicon; there is no separate Apple silicon build.</dd></div>
         <div><dt>Windows on Intel or AMD</dt><dd>Use the x64 ZIP.</dd></div>
         <div><dt>Windows on ARM</dt><dd>Use the ARM64 ZIP for a native build, or the x64 ZIP, which also runs under Windows emulation on ARM.</dd></div>
-        <div><dt>Not sure which PC you have?</dt><dd>Open Settings &gt; System &gt; About and check System type. On a Mac, choose Apple menu &gt; About This Mac.</dd></div>
       </dl>
     </section>
 
@@ -713,7 +734,7 @@ def build():
         related = [POSTS[(idx + k) % len(POSTS)] for k in (1, 2, 6)]
         related_html = "\n".join(
             f'      <li><a href="/blog/{r["slug"]}">\n'
-            f'        <span class="thumb"><img src="{r["cover"]}" width="{COVER_W}" height="{COVER_H}" loading="lazy" decoding="async" alt=""></span>\n'
+            f'        <span class="thumb">{cover_picture(r["cover"], "", loading="lazy")}</span>\n'
             f'        <span class="r-text"><span class="r-title">{html.escape(heading(r))}</span>'
             f'<span class="r-meta">{html.escape(r["tag"])} &middot; {r["read"]}</span></span>\n'
             f'        {icon("arrow-up-right")}\n'
@@ -756,7 +777,7 @@ def build():
         </p>
       </header>
       <figure class="post-cover">
-        <img src="{post["cover"]}" width="{COVER_W}" height="{COVER_H}" alt="{html.escape(post["cover_alt"], quote=True)}" decoding="async" fetchpriority="high">
+        {cover_picture(post["cover"], post["cover_alt"], fetchpriority="high")}
       </figure>
       <div class="post-body">
 {body}
@@ -789,7 +810,7 @@ def build():
         rows.append(
             f'    <li>\n'
             f'      <a class="post-row reveal" href="/blog/{post["slug"]}">\n'
-            f'        <figure class="thumb"><img src="{post["cover"]}" width="{COVER_W}" height="{COVER_H}" loading="lazy" decoding="async" alt="{html.escape(post["cover_alt"], quote=True)}"></figure>\n'
+            f'        <figure class="thumb">{cover_picture(post["cover"], post["cover_alt"], loading="lazy")}</figure>\n'
             f'        <div class="post-row-body">\n'
             f'          <p class="post-meta"><span class="tag">{html.escape(post["tag"])}</span><span class="sep" aria-hidden="true">/</span><span>{post["read"]}</span></p>\n'
             f'          <h2>{html.escape(heading(post))}</h2>\n'

@@ -18,7 +18,6 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/screenshot.png" type="image/png" fetchpriority="high">
 <link rel="stylesheet" href="/site.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Omap">
@@ -212,7 +211,7 @@
       </div>
       <figure class="hero-shot">
         <div class="shot-frame">
-          <img src="/screenshot.png" width="1600" height="1197" alt="Omap on macOS showing a scanned folder with a directory sidebar on the left, a sortable list of folders and files with sizes, percentages and item counts on the right, and a colour-coded treemap below." decoding="async" fetchpriority="high">
+          <picture><source type="image/avif" srcset="/screenshot.avif"><source type="image/webp" srcset="/screenshot.webp"><img src="/screenshot.png" width="1600" height="1197" alt="Omap on macOS showing a scanned folder with a directory sidebar on the left, a sortable list of folders and files with sizes, percentages and item counts on the right, and a colour-coded treemap below." decoding="async" fetchpriority="high"></picture>
         </div>
       </figure>
     </div>
@@ -227,7 +226,7 @@
       <div class="features-grid">
         <article class="card reveal">
           <figure class="card-media">
-            <img src="/images/feature-map.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="Omap's colour-coded treemap with blocks sized by disk usage, led by Photo Library at 1.21 GB, Client Work at 650 MB, Design Assets at 357 MB, and Archive at 199 MB.">
+            <picture><source type="image/avif" srcset="/images/feature-map.avif"><source type="image/webp" srcset="/images/feature-map.webp"><img src="/images/feature-map.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="Omap's colour-coded treemap with blocks sized by disk usage, led by Photo Library at 1.21 GB, Client Work at 650 MB, Design Assets at 357 MB, and Archive at 199 MB."></picture>
           </figure>
           <div class="card-body">
             <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-treemap"/></svg>A map you can read in a second</h3>
@@ -236,7 +235,7 @@
         </article>
         <article class="card reveal">
           <figure class="card-media">
-            <img src="/images/feature-tree.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="Omap's folder tree sidebar listing folders with their sizes, from Photo Library down into its nested folders.">
+            <picture><source type="image/avif" srcset="/images/feature-tree.avif"><source type="image/webp" srcset="/images/feature-tree.webp"><img src="/images/feature-tree.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="Omap's folder tree sidebar listing folders with their sizes, from Photo Library down into its nested folders."></picture>
           </figure>
           <div class="card-body">
             <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-layers"/></svg>Tree, list and map stay in sync</h3>
@@ -245,7 +244,7 @@
         </article>
         <article class="card reveal">
           <figure class="card-media">
-            <img src="/images/feature-small.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="Infographic: Omap's small footprint on Mac and Windows, showing a 489 KB Mac binary, a Windows exe under 1 MB, 0 dependencies, no Electron, and no web view.">
+            <picture><source type="image/avif" srcset="/images/feature-small.avif"><source type="image/webp" srcset="/images/feature-small.webp"><img src="/images/feature-small.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="Infographic: Omap's small footprint on Mac and Windows, showing a 489 KB Mac binary, a Windows exe under 1 MB, 0 dependencies, no Electron, and no web view."></picture>
           </figure>
           <div class="card-body">
             <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-feather"/></svg>Small on purpose</h3>
@@ -254,7 +253,7 @@
         </article>
         <article class="card reveal">
           <figure class="card-media">
-            <img src="/images/feature-private.png" width="1200" height="800" loading="lazy" decoding="async" alt="A shield diagram showing the private folders Omap skips during a normal scan on macOS: Photos, Contacts, Calendars, Reminders, Notes, Mail, Messages, Safari, iCloud Drive, and Containers.">
+            <picture><source type="image/avif" srcset="/images/feature-private.avif"><source type="image/webp" srcset="/images/feature-private.webp"><img src="/images/feature-private.png" width="1200" height="800" loading="lazy" decoding="async" alt="A shield diagram showing the private folders Omap skips during a normal scan on macOS: Photos, Contacts, Calendars, Reminders, Notes, Mail, Messages, Safari, iCloud Drive, and Containers."></picture>
           </figure>
           <div class="card-body">
             <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>Private by default</h3>
@@ -310,7 +309,7 @@
         <li class="reveal">
           <a class="guide-card" href="/blog/mac-storage-full-where-space-went">
             <figure class="guide-media">
-              <img src="/images/blog/mac-storage-full-where-space-went.jpg" width="1400" height="840" loading="lazy" decoding="async" alt="Cover illustration: a treemap of proportional blocks sized by disk usage, led by Photo Library at 1.21 GB, Client Work at 650 MB, Design Assets at 357 MB, and Archive at 199 MB.">
+              <picture><source type="image/avif" srcset="/images/blog/mac-storage-full-where-space-went.avif"><source type="image/webp" srcset="/images/blog/mac-storage-full-where-space-went.webp"><img src="/images/blog/mac-storage-full-where-space-went.jpg" width="1400" height="840" loading="lazy" decoding="async" alt="Cover illustration: a treemap of proportional blocks sized by disk usage, led by Photo Library at 1.21 GB, Client Work at 650 MB, Design Assets at 357 MB, and Archive at 199 MB."></picture>
             </figure>
             <h3 class="guide-title">Mac storage full? Where your space went and how to free it up</h3>
             <p class="guide-meta"><span>Storage basics</span><span class="sep" aria-hidden="true">/</span><span>7 min read</span></p>
@@ -319,7 +318,7 @@
         <li class="reveal">
           <a class="guide-card" href="/blog/how-to-see-whats-taking-up-space-on-mac">
             <figure class="guide-media">
-              <img src="/images/blog/how-to-see-whats-taking-up-space-on-mac.jpg" width="1400" height="840" loading="lazy" decoding="async" alt="Cover illustration: a sketch of the Omap window with its tree sidebar, sortable list, and treemap linked and labelled Tree, List, and Map.">
+              <picture><source type="image/avif" srcset="/images/blog/how-to-see-whats-taking-up-space-on-mac.avif"><source type="image/webp" srcset="/images/blog/how-to-see-whats-taking-up-space-on-mac.webp"><img src="/images/blog/how-to-see-whats-taking-up-space-on-mac.jpg" width="1400" height="840" loading="lazy" decoding="async" alt="Cover illustration: a sketch of the Omap window with its tree sidebar, sortable list, and treemap linked and labelled Tree, List, and Map."></picture>
             </figure>
             <h3 class="guide-title">How to See What Is Taking Up Space on a Mac</h3>
             <p class="guide-meta"><span>How to</span><span class="sep" aria-hidden="true">/</span><span>6 min read</span></p>
@@ -328,7 +327,7 @@
         <li class="reveal">
           <a class="guide-card" href="/blog/free-daisydisk-alternatives-mac">
             <figure class="guide-media">
-              <img src="/images/blog/free-daisydisk-alternatives-mac.jpg" width="1400" height="840" loading="lazy" decoding="async" alt="Cover illustration: four comparison tiles for Omap, OmniDiskSweeper, GrandPerspective, and Finder, with the Omap tile highlighted in cobalt.">
+              <picture><source type="image/avif" srcset="/images/blog/free-daisydisk-alternatives-mac.avif"><source type="image/webp" srcset="/images/blog/free-daisydisk-alternatives-mac.webp"><img src="/images/blog/free-daisydisk-alternatives-mac.jpg" width="1400" height="840" loading="lazy" decoding="async" alt="Cover illustration: four comparison tiles for Omap, OmniDiskSweeper, GrandPerspective, and Finder, with the Omap tile highlighted in cobalt."></picture>
             </figure>
             <h3 class="guide-title">Free Mac disk space analyzers and DaisyDisk alternatives, compared</h3>
             <p class="guide-meta"><span>Comparison</span><span class="sep" aria-hidden="true">/</span><span>7 min read</span></p>
@@ -337,7 +336,7 @@
         <li class="reveal">
           <a class="guide-card" href="/blog/c-drive-full-windows-11">
             <figure class="guide-media">
-              <img src="/images/blog/c-drive-full-windows-11.jpg" width="1400" height="840" loading="lazy" decoding="async" alt="Cover illustration: a full C: drive diagram with System and reserved, apps, and personal folder blocks, and a folder tree finding the biggest space users.">
+              <picture><source type="image/avif" srcset="/images/blog/c-drive-full-windows-11.avif"><source type="image/webp" srcset="/images/blog/c-drive-full-windows-11.webp"><img src="/images/blog/c-drive-full-windows-11.jpg" width="1400" height="840" loading="lazy" decoding="async" alt="Cover illustration: a full C: drive diagram with System and reserved, apps, and personal folder blocks, and a folder tree finding the biggest space users."></picture>
             </figure>
             <h3 class="guide-title">C drive full on Windows 11: what is taking up space and how to fix it</h3>
             <p class="guide-meta"><span>Windows</span><span class="sep" aria-hidden="true">/</span><span>7 min read</span></p>
@@ -346,7 +345,7 @@
         <li class="reveal">
           <a class="guide-card" href="/blog/free-up-disk-space-windows-11-safely">
             <figure class="guide-media">
-              <img src="/images/blog/free-up-disk-space-windows-11-safely.jpg" width="1400" height="840" loading="lazy" decoding="async" alt="Cover illustration: a Windows 11 storage checklist showing temporary files, apps, Downloads, and OneDrive blocks being cleared safely.">
+              <picture><source type="image/avif" srcset="/images/blog/free-up-disk-space-windows-11-safely.avif"><source type="image/webp" srcset="/images/blog/free-up-disk-space-windows-11-safely.webp"><img src="/images/blog/free-up-disk-space-windows-11-safely.jpg" width="1400" height="840" loading="lazy" decoding="async" alt="Cover illustration: a Windows 11 storage checklist showing temporary files, apps, Downloads, and OneDrive blocks being cleared safely."></picture>
             </figure>
             <h3 class="guide-title">How to free up disk space on Windows 11 safely</h3>
             <p class="guide-meta"><span>Windows</span><span class="sep" aria-hidden="true">/</span><span>7 min read</span></p>
@@ -355,7 +354,7 @@
         <li class="reveal">
           <a class="guide-card" href="/blog/what-is-taking-up-space-on-my-pc-windows">
             <figure class="guide-media">
-              <img src="/images/blog/what-is-taking-up-space-on-my-pc-windows.jpg" width="1400" height="840" loading="lazy" decoding="async" alt="Cover illustration: a Windows PC folder map with large blocks for Windows, apps, games, and media, shown as a tree, list, and treemap.">
+              <picture><source type="image/avif" srcset="/images/blog/what-is-taking-up-space-on-my-pc-windows.avif"><source type="image/webp" srcset="/images/blog/what-is-taking-up-space-on-my-pc-windows.webp"><img src="/images/blog/what-is-taking-up-space-on-my-pc-windows.jpg" width="1400" height="840" loading="lazy" decoding="async" alt="Cover illustration: a Windows PC folder map with large blocks for Windows, apps, games, and media, shown as a tree, list, and treemap."></picture>
             </figure>
             <h3 class="guide-title">What is taking up space on my PC? How to see it on Windows 11 and 10</h3>
             <p class="guide-meta"><span>Windows</span><span class="sep" aria-hidden="true">/</span><span>6 min read</span></p>

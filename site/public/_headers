@@ -4,7 +4,6 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000
-  Cache-Control: public, max-age=0, must-revalidate
 
 /Omap-1.0.0.dmg
   Content-Type: application/x-apple-diskimage
@@ -12,6 +11,10 @@
   Cache-Control: public, max-age=3600
 
 /screenshot.png
+  Cache-Control: public, max-age=86400
+/screenshot.avif
+  Cache-Control: public, max-age=86400
+/screenshot.webp
   Cache-Control: public, max-age=86400
 /og.jpg
   Cache-Control: public, max-age=86400
