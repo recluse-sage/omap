@@ -30,8 +30,8 @@ Pick a folder, your Home folder or Local Disk (C:). Omap scans in the background
 | Platform | Needs | Get it |
 | :-- | :-- | :-- |
 | macOS | 10.11 El Capitan or later, Intel or Apple silicon | `Omap-1.0.0.dmg` (978 KB) or `Omap-1.0.0-universal.zip` |
-| Windows x64 | Windows 10 or Windows 11 | `Omap-1.0.0-windows-x64.zip`, with a portable `Omap.exe` inside |
-| Windows ARM64 | Windows 11 on ARM | `Omap-1.0.0-windows-arm64.zip`, with a portable `Omap.exe` inside |
+| Windows x64 | Windows 10 or Windows 11 | `Omap-1.0.0-windows-x64.msi` (635 KB) or `Omap-1.0.0-windows-x64.zip` (328 KB, portable) |
+| Windows ARM64 | Windows 11 on ARM | `Omap-1.0.0-windows-arm64.msi` (610 KB) or `Omap-1.0.0-windows-arm64.zip` (311 KB, portable) |
 
 Grab them from [omap.selimabdulsalam.com/download](https://omap.selimabdulsalam.com/download) or the [Releases](https://github.com/recluse-sage/omap/releases) page.
 
@@ -41,7 +41,7 @@ Grab them from [omap.selimabdulsalam.com/download](https://omap.selimabdulsalam.
 xattr -dr com.apple.quarantine /Applications/Omap.app
 ```
 
-**On Windows:** unzip the archive for your PC and run `Omap.exe` from anywhere. There is no installer yet. SmartScreen may complain about an unrecognised app; choose **More info**, then **Run anyway**.
+**On Windows:** open the MSI for a per-account install with no admin prompt. It puts `Omap.exe` and `LICENSE.txt` in `%LOCALAPPDATA%\Programs\Omap`, adds a Start Menu shortcut, and registers in Apps & Features. Prefer no install? Unzip the matching ZIP and run `Omap.exe` from anywhere. The builds and MSIs are new and unsigned, so SmartScreen may warn about an unrecognised app: choose **More info**, then **Run anyway**.
 
 ## What it does
 
@@ -89,7 +89,7 @@ cargo test
 cargo build --release    # windows/target/release/Omap.exe
 ```
 
-CI runs the core tests and packages the Windows x64 and ARM64 release archives with [`.github/workflows/windows.yml`](.github/workflows/windows.yml). The full release history is in [CHANGELOG.md](CHANGELOG.md).
+CI runs the core tests and packages the Windows x64 and ARM64 portable ZIPs and per-user MSI installers with [`.github/workflows/windows.yml`](.github/workflows/windows.yml), along with SHA-256 checksums and an x64 MSI install/uninstall smoke test. The full release history is in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

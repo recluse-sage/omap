@@ -4,11 +4,13 @@ on:
   push:
     paths:
       - "windows/**"
+      - "!windows/README.md"
       - ".github/workflows/windows.yml"
       - ".github/release-notes-v1.0.0.md"
   pull_request:
     paths:
       - "windows/**"
+      - "!windows/README.md"
       - ".github/workflows/windows.yml"
       - ".github/release-notes-v1.0.0.md"
   workflow_dispatch:

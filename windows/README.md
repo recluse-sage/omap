@@ -2,11 +2,11 @@
 
 A tiny native Windows disk space analyzer: a folder tree, a sortable details list, and a colour-coded treemap in one window. Rust and Win32 only. No Electron, no web view, no runtime to install.
 
-This is the native Windows port of [Omap](../../README.md) for macOS. It is a separate implementation built for Windows 10 and Windows 11 (x64).
+This is the native Windows port of [Omap](../../README.md) for macOS. It is a separate implementation built for Windows 10 and Windows 11 (x64 and ARM64).
 
 ## Status
 
-Initial Windows port, version 1.0.0. Build and core logic are verified; first real Windows QA, installer packaging, code signing, winget, and ARM64 are still to come.
+Version 1.0.0. Windows x64 and ARM64 portable builds and per-user MSI installers ship in release v1.0.0. The x64 MSI install and uninstall are smoke-tested in CI. Real Windows visual and shell QA and code signing are still pending.
 
 ## Features
 
@@ -19,11 +19,12 @@ Initial Windows port, version 1.0.0. Build and core logic are verified; first re
 - Light and dark appearance follows Windows. Per-Monitor V2 DPI aware.
 - **Support Omap**: the heart button in the top-right corner (shown on every screen) or `F1` opens Support Omap at `omap.selimabdulsalam.com/#support` in your default browser.
 - Keyboard shortcuts: `F1` support Omap, `Ctrl+O` choose folder, `F5` / `Ctrl+R` rescan, `Esc` stop, `Ctrl+Enter` reveal, `Delete` recycle, `Tab` switch sidebar/table focus, arrows/Home/End/PageUp/PageDown navigate, `Enter` opens a folder.
-- Single portable executable with no installer or runtime requirements.
+- Single portable executable with no installer or runtime requirements. The Windows x64 and ARM64 MSIs install the same executable for the current account, with no admin prompt, plus a Start Menu shortcut and an Apps & Features entry.
 
 ## Requirements
 
-- Windows 10 (version 1809 or later), 64-bit, or Windows 11, 64-bit.
+- Windows 10 (version 1809 or later), 64-bit, or Windows 11, x64.
+- Windows 11 on ARM (ARM64). The x64 build also runs under Windows emulation on ARM.
 - No runtime or redistributable. The only DLLs loaded are Windows components.
 
 ## Build
@@ -45,7 +46,9 @@ cargo install cargo-xwin --locked
 cargo xwin build --release --target x86_64-pc-windows-msvc
 ```
 
-The output is `target/x86_64-pc-windows-msvc/release/Omap.exe`. The GitHub Actions workflow `.github/workflows/windows.yml` runs the tests, builds the release exe on `windows-latest`, and uploads `Omap.exe` plus a zip artifact.
+The output is `target/x86_64-pc-windows-msvc/release/Omap.exe`. The GitHub Actions workflow `.github/workflows/windows.yml` runs the tests, builds both x64 and ARM64 release executables, creates the portable ZIPs and per-user MSI installers with WiX Toolset 5.0.2, generates SHA-256 files, and smoke-tests the x64 MSI install and uninstall.
+
+The MSI source is in `installer/Omap.wxs`. It installs under `%LOCALAPPDATA%\Programs\Omap` for the current user and does not require admin rights.
 
 ## How sizes are counted
 
@@ -70,11 +73,12 @@ There is no Windows equivalent of the macOS privacy prompt list. A normal user-l
 
 ## Known limitations
 
-- Real Windows visual and shell QA is still pending; the code is compile-verified with the Windows target (x64 and ARM64) and core-tested on macOS.
+- Real Windows visual and shell QA is still pending. The x64 MSI install and uninstall are smoke-tested in CI; ARM64 builds and the ARM64 MSI are built in CI but were not run on ARM64 hardware here.
 - The Support heart / `F1` hands the URL to the shell's default browser; if Windows has no default browser or handler configured, nothing opens.
 - Hard links are counted per name; optional NTFS MFT scanning is not included.
 - Scrollbars are visual indicators only; use the mouse wheel, keyboard, or selection to scroll.
-- No installer, winget manifest, ARM64 build, or code signing yet. The portable exe is unsigned, so Windows SmartScreen may warn until a signed release is published.
+- The executables, ZIPs, and MSIs are unsigned, so SmartScreen may warn until a signed release is published.
+- No winget, Chocolatey, or Scoop package yet.
 
 ## License
 
