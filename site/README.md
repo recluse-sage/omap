@@ -21,6 +21,10 @@ Response contains `visits` (pageviews, uniqueVisitors, byDay, topRoutes, topSour
 
 The Oasis studio dashboard (`recluse-sage/studio`) reads it server-side through `/api/admin/omap-metrics?window=...`; its `OMAP_STATS_TOKEN` secret must match `STATS_TOKEN`.
 
+## Search indexing
+
+The static file `public/33ffebd4017a8952b6e8631f61d5119b.txt` is the public IndexNow key for `omap.selimabdulsalam.com`. Keep it live at `https://omap.selimabdulsalam.com/33ffebd4017a8952b6e8631f61d5119b.txt` when notifying Bing and other IndexNow engines about changed URLs.
+
 ## Commands
 
 From `site/`:
