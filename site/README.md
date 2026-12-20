@@ -8,7 +8,7 @@ Cloudflare Worker for `omap.selimabdulsalam.com`: serves the static site, proxie
 - **Secrets:** `STATS_TOKEN` (bearer token for the stats endpoint) and `STATS_HASH_SECRET` (HMAC key for temporary daily visitor hashes). Set with `wrangler secret put ... --profile personal`; never commit them.
 - **What is counted:** HTML page views (`/`, `/download`, `/blog`, `/blog/*`, `/privacy`, `/terms`) and official binary downloads (`Omap-1.0.0*.{dmg,zip,msi}`). Static assets, API routes, HEAD requests, known bots/prefetch, and resumed partial downloads are skipped.
 - **Unique visits:** daily HMAC of IP + user agent + day, truncated and stored only in `daily_uniques`; `daily_unique_counts` keeps the daily totals. Rotating `STATS_HASH_SECRET` resets the day's dedupe key.
-- **Retention:** page view/download rollups are aggregate and kept. Temporary visitor hashes are pruned to 48 hours whenever a page view is counted. No raw IP addresses, cookies, or personal data are stored.
+- **Retention:** page view/download rollups are aggregate and kept. Temporary visitor hashes are deleted once they are 24 to 48 hours old, triggered whenever a page view is counted (or by the scheduled handler when a cron trigger is configured). No hash is kept longer than 48 hours. No raw IP addresses, cookies, or personal data are stored.
 - **Source:** only `utm_source` or the referrer hostname (truncated); same-site navigation is `internal`.
 
 ## Stats endpoint

@@ -5,7 +5,7 @@
 // - Exposes a bearer-protected stats endpoint for the Oasis studio dashboard.
 //
 // Privacy: no cookies, client scripts, raw IP storage, or full referrer URLs.
-// Unique visits use a salted daily hash of IP + UA that is purged after 48h.
+// Unique visits use a salted daily hash of IP + UA that is never kept over 48h.
 
 const UPSTREAM = "https://apex-contact.oasishub.workers.dev";
 const STATS_PATH = "/api/stats/omap";
@@ -243,10 +243,11 @@ async function observe(request, url, response, env) {
     );
     visitorIndex = statements.length - 1;
   }
-  // No cron trigger on the free plan: prune temporary visitor hashes with
-  // each page-view write (48h retention). Daily counts are kept forever.
+  // Prune temporary visitor hashes with each page-view write. Deleting whole
+  // past days (day <= date 48h ago) guarantees no hash lives longer than 48h.
+  // Daily unique counts are kept forever.
   const cutoff = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
-  statements.push(env.STATS_DB.prepare("DELETE FROM daily_uniques WHERE day < ?").bind(cutoff));
+  statements.push(env.STATS_DB.prepare("DELETE FROM daily_uniques WHERE day <= ?").bind(cutoff));
   try {
     const results = await env.STATS_DB.batch(statements);
     if (visitorIndex >= 0 && results[visitorIndex]?.meta?.changes === 1) {
@@ -433,7 +434,7 @@ async function purgeTemporaryVisitorHashes(env) {
   if (!env.STATS_DB) return;
   const cutoff = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
   try {
-    await env.STATS_DB.prepare("DELETE FROM daily_uniques WHERE day < ?").bind(cutoff).run();
+    await env.STATS_DB.prepare("DELETE FROM daily_uniques WHERE day <= ?").bind(cutoff).run();
   } catch (error) {
     console.error("omap_analytics_purge_failed", error);
   }
