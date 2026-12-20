@@ -123,27 +123,76 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           $msi = Join-Path $env:GITHUB_WORKSPACE "windows\dist\${{ matrix.msi }}"
+          $failures = [System.Collections.Generic.List[string]]::new()
+          function Add-Failure([string]$message) {
+            $failures.Add($message)
+            Write-Host "FAIL: $message"
+          }
+
           $installLog = Join-Path $env:RUNNER_TEMP "omap-msi-install.log"
           $install = Start-Process msiexec.exe -Wait -PassThru -ArgumentList @("/i", "`"$msi`"", "/qn", "/norestart", "/l*v", "`"$installLog`"")
-          if ($install.ExitCode -ne 0) { Get-Content $installLog -Tail 100; throw "MSI install failed with exit code $($install.ExitCode)" }
+          Write-Host "Install exit code: $($install.ExitCode)"
+          if ($install.ExitCode -ne 0) {
+            Add-Failure "Install exit code $($install.ExitCode)"
+            if (Test-Path $installLog) { Get-Content $installLog -Tail 60 | Write-Host }
+          }
 
-          $installedExe = Join-Path $env:LOCALAPPDATA "Programs\Omap\Omap.exe"
-          if (-not (Test-Path $installedExe)) { throw "Installed executable is missing: $installedExe" }
-          $installedLicense = Join-Path $env:LOCALAPPDATA "Programs\Omap\LICENSE.txt"
-          if (-not (Test-Path $installedLicense)) { throw "Installed license is missing: $installedLicense" }
+          $installRoot = Join-Path $env:LOCALAPPDATA "Programs\Omap"
+          $installedExe = Join-Path $installRoot "Omap.exe"
+          $installedLicense = Join-Path $installRoot "LICENSE.txt"
           $shortcut = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Omap\Omap.lnk"
-          if (-not (Test-Path $shortcut)) { throw "Start Menu shortcut is missing: $shortcut" }
-          $entry = Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*" | Where-Object { $_.DisplayName -eq "Omap" } | Select-Object -First 1
-          if (-not $entry) { throw "Omap is missing from Apps & Features" }
-          Write-Host "Installed Omap $($entry.DisplayVersion) at $installedExe"
 
-          $uninstallLog = Join-Path $env:RUNNER_TEMP "omap-msi-uninstall.log"
-          $uninstall = Start-Process msiexec.exe -Wait -PassThru -ArgumentList @("/x", "`"$msi`"", "/qn", "/norestart", "/l*v", "`"$uninstallLog`"")
-          if ($uninstall.ExitCode -ne 0) { Get-Content $uninstallLog -Tail 100; throw "MSI uninstall failed with exit code $($uninstall.ExitCode)" }
-          if (Test-Path $installedExe) { throw "Installed executable remains after uninstall" }
-          if (Test-Path $shortcut) { throw "Start Menu shortcut remains after uninstall" }
-          $entryAfter = Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*" | Where-Object { $_.DisplayName -eq "Omap" } | Select-Object -First 1
-          if ($entryAfter) { throw "Omap remains in Apps & Features after uninstall" }
+          if (-not (Test-Path $installedExe)) { Add-Failure "Missing exe: $installedExe" }
+          if (-not (Test-Path $installedLicense)) { Add-Failure "Missing license: $installedLicense" }
+          if (-not (Test-Path $shortcut)) { Add-Failure "Missing shortcut: $shortcut" }
+
+          Write-Host "LOCALAPPDATA=$env:LOCALAPPDATA APPDATA=$env:APPDATA"
+          if (Test-Path (Join-Path $env:LOCALAPPDATA "Programs")) {
+            Get-ChildItem (Join-Path $env:LOCALAPPDATA "Programs") -Recurse -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "FOUND $($_.FullName)" }
+          } else {
+            Write-Host "No Programs directory under LOCALAPPDATA"
+          }
+          $startPrograms = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs"
+          if (Test-Path $startPrograms) {
+            Get-ChildItem $startPrograms -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.Name -like "*Omap*" } | ForEach-Object { Write-Host "FOUND $($_.FullName)" }
+          }
+          $sharedPrograms = Join-Path $env:ProgramData "Microsoft\Windows\Start Menu\Programs"
+          if (Test-Path $sharedPrograms) {
+            Get-ChildItem $sharedPrograms -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.Name -like "*Omap*" } | ForEach-Object { Write-Host "FOUND $($_.FullName)" }
+          }
+
+          $entry = Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*" -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -eq "Omap" } | Select-Object -First 1
+          $entryMachine = Get-ItemProperty "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*" -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -eq "Omap" } | Select-Object -First 1
+          if (-not $entry -and -not $entryMachine) {
+            Add-Failure "No Apps & Features entry found for Omap"
+            Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*" -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like "*Omap*" } | ForEach-Object { Write-Host "HKCU ARP: $($_.PSChildName) $($_.DisplayName)" }
+          } else {
+            $shown = if ($entry) { $entry } else { $entryMachine }
+            Write-Host "Installed Omap $($shown.DisplayVersion); InstallLocation=$($shown.InstallLocation)"
+          }
+
+          if ($failures.Count -eq 0) {
+            $uninstallLog = Join-Path $env:RUNNER_TEMP "omap-msi-uninstall.log"
+            $uninstall = Start-Process msiexec.exe -Wait -PassThru -ArgumentList @("/x", "`"$msi`"", "/qn", "/norestart", "/l*v", "`"$uninstallLog`"")
+            Write-Host "Uninstall exit code: $($uninstall.ExitCode)"
+            if ($uninstall.ExitCode -ne 0) {
+              Add-Failure "Uninstall exit code $($uninstall.ExitCode)"
+              if (Test-Path $uninstallLog) { Get-Content $uninstallLog -Tail 60 | Write-Host }
+            }
+            if (Test-Path $installedExe) { Add-Failure "Installed exe remains after uninstall" }
+            if (Test-Path $shortcut) { Add-Failure "Shortcut remains after uninstall" }
+            $entryAfter = Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*" -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -eq "Omap" } | Select-Object -First 1
+            $entryAfterMachine = Get-ItemProperty "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*" -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -eq "Omap" } | Select-Object -First 1
+            if ($entryAfter -or $entryAfterMachine) { Add-Failure "Apps & Features entry remains after uninstall" }
+          }
+
+          if ($failures.Count -gt 0) {
+            $summary = ($failures -join " | ") -replace "`r?`n", " "
+            if ($summary.Length -gt 900) { $summary = $summary.Substring(0, 900) }
+            Write-Output "::error title=MSI smoke test failed::$summary"
+            throw $summary
+          }
+          Write-Host "MSI smoke test passed"
 
       - name: Upload Windows build artifacts
         uses: actions/upload-artifact@v4
