@@ -355,7 +355,7 @@ def footer(current=""):
           <img src="/favicon.svg" width="27" height="27" alt="">
           <span>Omap</span>
         </a>
-        <p>&copy; 2026 <a href="{AUTHOR_URL}" rel="noopener">{AUTHOR}</a>. Built natively for macOS and Windows. No cookies, no tracking.</p>
+        <p>&copy; 2026 <a href="{AUTHOR_URL}" rel="noopener">{AUTHOR}</a>. Built natively for macOS and Windows. No cookies, no ads, no telemetry.</p>
       </div>
       <nav class="footer-keys" aria-label="Footer actions">
         <a class="key key--neutral key--sm" href="/"{cur("home")}>{icon("home")}<span>Home</span></a>

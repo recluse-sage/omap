@@ -56,7 +56,7 @@ xattr -dr com.apple.quarantine /Applications/Omap.app
 
 ## Privacy
 
-Omap has no analytics, no telemetry, no accounts and no ads. It does not upload file names or sizes anywhere. Scans stay on your machine.
+The Omap apps have no analytics, telemetry, accounts or ads. They do not upload file names or sizes anywhere. Scans stay on your machine. The website counts aggregate, cookieless page views and downloads on its server; see the [privacy page](site/public/privacy.html) for how unique daily visits are estimated without storing raw IP addresses.
 
 On macOS, a normal scan skips Photos, Contacts, Mail, Messages, Safari, iCloud Drive and other apps' private data, so macOS does not ask for permission. If you pick one of those folders explicitly as the scan root, macOS may ask only then. On Windows, a normal user scan skips folders Windows denies access to. The [privacy page](site/public/privacy.html) has the longer version.
 

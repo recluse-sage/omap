@@ -11,6 +11,7 @@ All notable changes to Omap are documented here. The format follows [Keep a Chan
 - Horizontal percentage bars in the selectable list's `% of Parent` column for folders and files, on both macOS and Windows.
 - Per-user Windows MSI installers for x64 and ARM64 (WiX Toolset 5): no admin prompt, installs to `%LOCALAPPDATA%\Programs\Omap` with a Start Menu shortcut, `LICENSE.txt`, and an Apps & Features entry. CI builds both MSIs with SHA-256 checksums and smoke-tests the x64 install and uninstall.
 - Cross-platform download page with an OS-aware download button for macOS, Windows x64, and Windows ARM64. Windows leads with the MSI installer and offers the portable ZIP as an alternative.
+- Cookieless aggregate site analytics in the Omap Cloudflare Worker and D1: page views, daily unique visits via a 48-hour keyed hash, and official downloads, exposed at a bearer-protected `/api/stats/omap` endpoint for the Oasis studio dashboard.
 - Five Windows storage guides under `/blog`.
 - Ten macOS storage guides under `/blog`, plus a `/blog` index. Covers where Mac storage goes, finding large files, free DaisyDisk alternatives, caches, System Data, memory cleaners, small SSDs, the Library folder, and treemaps. Each guide has a download call to action and Article plus BreadcrumbList structured data.
 - `tools/build_blog.py` generates the guide pages and `site/public/sitemap.xml` from HTML fragments in `tools/blog/`.

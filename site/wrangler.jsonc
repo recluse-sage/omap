@@ -1,13 +1,23 @@
 {
   "name": "omap",
   "main": "worker.js",
-  "compatibility_date": "2026-12-19",
+  "compatibility_date": "2026-12-20",
   "workers_dev": false,
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    // The Worker counts aggregate page views and downloads, proxies checkout,
+    // and serves the private stats endpoint before handing assets to ASSETS.
+    "run_worker_first": true
   },
+  "d1_databases": [
+    {
+      "binding": "STATS_DB",
+      "database_name": "omap-analytics",
+      "database_id": "1b5f61b6-ed0b-48ce-b29e-fc8d41a029f7",
+      "migrations_dir": "./migrations"
+    }
+  ],
   "routes": [
     { "pattern": "omap.selimabdulsalam.com", "custom_domain": true }
   ]
