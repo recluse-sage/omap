@@ -53,15 +53,6 @@ xattr -dr com.apple.quarantine /Applications/Omap.app
 - Native and small: Objective-C and AppKit on macOS, Rust and Win32 on Windows. No third-party runtime dependencies.
 - No ads, no telemetry, no accounts.
 
-## What it does not do yet
-
-I would rather tell you plainly than have you find out after installing.
-
-- Omap is not a cleaner. It shows what is using space and lets you reveal or trash an item. It does not auto-delete caches or "optimise" anything behind your back.
-- The macOS app is not notarized yet, so Gatekeeper will ask nicely the first time.
-- The Windows builds are unsigned and new. There is no installer, winget package or code signing yet, and real Windows visual and shell QA is still in progress.
-- Windows counts hard links per name and does not scan the NTFS MFT in 1.0.0.
-
 ## Privacy
 
 Omap has no analytics, no telemetry, no accounts and no ads. It does not upload file names or sizes anywhere. Scans stay on your machine.
