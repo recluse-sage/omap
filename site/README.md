@@ -13,7 +13,9 @@ Cloudflare Worker for `omap.selimabdulsalam.com`: serves the static site, proxie
 
 ## Stats endpoint
 
-`GET https://omap.selimabdulsalam.com/api/stats/omap?window=7d` with `Authorization: Bearer <STATS_TOKEN>`. `window` accepts `1d`, `7d`, or `30d`. Unauthorized requests return 401.
+`GET https://omap.selimabdulsalam.com/api/stats/omap?window=7d` with `Authorization: Bearer <STATS_TOKEN>`. `window` accepts `1d`, `7d`, `30d`, or `all`. Unauthorized requests return 401.
+
+The Worker runs before HTML routes, official downloads, and `/api/*` only; CSS, JS, fonts and images stay asset-first to keep Worker request usage low.
 
 Response contains `visits` (pageviews, uniqueVisitors, byDay, topRoutes, topSources, byPlatform), `downloads` (total, byDay, byFile, byFormat, byPlatform, bySource) and `health` (status, lastEventDay, lastReportAt). `uniqueVisitors` is the sum of daily unique visits in the window.
 

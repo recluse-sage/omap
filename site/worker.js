@@ -9,7 +9,8 @@
 
 const UPSTREAM = "https://apex-contact.oasishub.workers.dev";
 const STATS_PATH = "/api/stats/omap";
-const WINDOW_DAYS = { "1d": 1, "7d": 7, "30d": 30 };
+const WINDOW_DAYS = { "1d": 1, "7d": 7, "30d": 30, all: null };
+const VALID_WINDOWS = ["1d", "7d", "30d", "all"];
 
 const DOWNLOADS = new Map([
   ["/Omap-1.0.0.dmg", { format: "dmg", platform: "macos", arch: "universal" }],
@@ -296,63 +297,54 @@ async function handleStats(request, env) {
 
   const url = new URL(request.url);
   const windowKey = url.searchParams.get("window") || "7d";
-  const days = WINDOW_DAYS[windowKey];
-  if (!days) {
-    return json(400, { ok: false, error: "window must be 1d, 7d, or 30d." });
+  if (!VALID_WINDOWS.includes(windowKey)) {
+    return json(400, { ok: false, error: "window must be 1d, 7d, 30d, or all." });
   }
-  const dates = dayRange(days);
-  const start = dates[0];
-  const today = dates[dates.length - 1];
-
-  const q = (sql, ...params) => env.STATS_DB.prepare(sql).bind(...params);
+  const allTime = windowKey === "all";
+  const days = allTime ? null : WINDOW_DAYS[windowKey];
+  const today = new Date().toISOString().slice(0, 10);
+  let dates = allTime ? [] : dayRange(days);
+  const fixedStart = allTime ? null : dates[0];
+  const where = allTime ? "1=1" : "day >= ?";
+  const q = (sql) => {
+    const statement = env.STATS_DB.prepare(sql);
+    return allTime ? statement : statement.bind(fixedStart);
+  };
   let results;
   try {
     results = await env.STATS_DB.batch([
-      q("SELECT COALESCE(SUM(count), 0) AS n FROM daily_pageviews WHERE day >= ?", start),
-      q("SELECT day, uniques AS n FROM daily_unique_counts WHERE day >= ? ORDER BY day", start),
+      q(`SELECT COALESCE(SUM(count), 0) AS n FROM daily_pageviews WHERE ${where}`),
+      q(`SELECT day, uniques AS n FROM daily_unique_counts WHERE ${where} ORDER BY day`),
+      q(`SELECT day, SUM(count) AS n FROM daily_pageviews WHERE ${where} GROUP BY day ORDER BY day`),
       q(
-        "SELECT day, SUM(count) AS n FROM daily_pageviews WHERE day >= ? GROUP BY day ORDER BY day",
-        start,
-      ),
-      q(
-        `SELECT route, SUM(count) AS n FROM daily_pageviews WHERE day >= ?
+        `SELECT route, SUM(count) AS n FROM daily_pageviews WHERE ${where}
          GROUP BY route ORDER BY n DESC, route LIMIT 10`,
-        start,
       ),
       q(
-        `SELECT source, SUM(count) AS n FROM daily_pageviews WHERE day >= ?
+        `SELECT source, SUM(count) AS n FROM daily_pageviews WHERE ${where}
          GROUP BY source ORDER BY n DESC, source LIMIT 10`,
-        start,
       ),
       q(
-        `SELECT platform, SUM(count) AS n FROM daily_pageviews WHERE day >= ?
+        `SELECT platform, SUM(count) AS n FROM daily_pageviews WHERE ${where}
          GROUP BY platform ORDER BY n DESC, platform`,
-        start,
       ),
-      q("SELECT COALESCE(SUM(count), 0) AS n FROM daily_downloads WHERE day >= ?", start),
-      q(
-        "SELECT day, SUM(count) AS n FROM daily_downloads WHERE day >= ? GROUP BY day ORDER BY day",
-        start,
-      ),
+      q(`SELECT COALESCE(SUM(count), 0) AS n FROM daily_downloads WHERE ${where}`),
+      q(`SELECT day, SUM(count) AS n FROM daily_downloads WHERE ${where} GROUP BY day ORDER BY day`),
       q(
         `SELECT file, format, platform, arch, SUM(count) AS n FROM daily_downloads
-         WHERE day >= ? GROUP BY file, format, platform, arch ORDER BY n DESC, file`,
-        start,
+         WHERE ${where} GROUP BY file, format, platform, arch ORDER BY n DESC, file`,
       ),
       q(
         `SELECT format, SUM(count) AS n FROM daily_downloads
-         WHERE day >= ? GROUP BY format ORDER BY n DESC, format`,
-        start,
+         WHERE ${where} GROUP BY format ORDER BY n DESC, format`,
       ),
       q(
         `SELECT platform, SUM(count) AS n FROM daily_downloads
-         WHERE day >= ? GROUP BY platform ORDER BY n DESC, platform`,
-        start,
+         WHERE ${where} GROUP BY platform ORDER BY n DESC, platform`,
       ),
       q(
         `SELECT source, SUM(count) AS n FROM daily_downloads
-         WHERE day >= ? GROUP BY source ORDER BY n DESC, source LIMIT 10`,
-        start,
+         WHERE ${where} GROUP BY source ORDER BY n DESC, source LIMIT 10`,
       ),
     ]);
   } catch (error) {
@@ -361,6 +353,16 @@ async function handleStats(request, env) {
   }
 
   const rows = (index) => (Array.isArray(results[index]?.results) ? results[index].results : []);
+  if (allTime) {
+    const daySet = new Set();
+    for (const index of [1, 2, 7]) {
+      for (const row of rows(index)) {
+        if (typeof row.day === "string" && row.day) daySet.add(row.day);
+      }
+    }
+    dates = Array.from(daySet).sort();
+  }
+  const rangeFrom = allTime ? dates[0] ?? today : fixedStart;
   const byDay = new Map(
     dates.map((date) => [date, { date, pageviews: 0, uniqueVisitors: 0, downloads: 0 }]),
   );
@@ -394,8 +396,8 @@ async function handleStats(request, env) {
     property: "omap",
     generatedAt: new Date().toISOString(),
     window: windowKey,
-    days,
-    range: { from: start, to: today },
+    days: allTime ? null : days,
+    range: { from: rangeFrom, to: today },
     visits: {
       pageviews,
       uniqueVisitors,

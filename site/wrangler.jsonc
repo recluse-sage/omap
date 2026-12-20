@@ -6,9 +6,28 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    // The Worker counts aggregate page views and downloads, proxies checkout,
-    // and serves the private stats endpoint before handing assets to ASSETS.
-    "run_worker_first": true
+    // Count only HTML page routes and official downloads in the Worker.
+    // CSS, JS, fonts and images stay asset-first to keep Worker requests low.
+    "run_worker_first": [
+      "/",
+      "/index.html",
+      "/download",
+      "/download.html",
+      "/blog",
+      "/blog.html",
+      "/blog/*",
+      "/privacy",
+      "/privacy.html",
+      "/terms",
+      "/terms.html",
+      "/Omap-1.0.0.dmg",
+      "/Omap-1.0.0-universal.zip",
+      "/Omap-1.0.0-windows-x64.msi",
+      "/Omap-1.0.0-windows-x64.zip",
+      "/Omap-1.0.0-windows-arm64.msi",
+      "/Omap-1.0.0-windows-arm64.zip",
+      "/api/*"
+    ]
   },
   "d1_databases": [
     {
