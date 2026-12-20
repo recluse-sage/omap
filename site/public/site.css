@@ -582,18 +582,10 @@ p { margin: 0; }
 .hero-facts .icon { width: 15px; height: 15px; color: var(--accent); stroke-width: 1.5; }
 
 .hero-shot { margin: 0; min-width: 0; }
-.shot-frame {
-  border: 1px solid var(--line-strong);
-  border-radius: 16px;
-  padding: 7px;
-  background: var(--bg-elev);
-  box-shadow: 0 28px 54px -38px rgba(10, 10, 14, .5);
-}
 .shot-frame img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 10px;
 }
 
 /* ---------- sections ---------- */
@@ -640,7 +632,8 @@ p { margin: 0; }
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 10px 10px 22px;
+  padding: 0;
+  overflow: hidden;
   background: var(--bg-elev);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
@@ -650,8 +643,6 @@ p { margin: 0; }
   margin: 0;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 10px;
   background: var(--media-bg);
 }
 .card-media img {
@@ -661,7 +652,7 @@ p { margin: 0; }
   object-fit: cover;
   transition: transform .65s cubic-bezier(.2, .7, .2, 1);
 }
-.card-body { padding: 18px 12px 0; }
+.card-body { padding: 20px 22px 24px; }
 .card h3 {
   display: flex;
   align-items: flex-start;
