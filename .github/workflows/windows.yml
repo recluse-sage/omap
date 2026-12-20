@@ -5,10 +5,12 @@ on:
     paths:
       - "windows/**"
       - ".github/workflows/windows.yml"
+      - ".github/release-notes-v1.0.0.md"
   pull_request:
     paths:
       - "windows/**"
       - ".github/workflows/windows.yml"
+      - ".github/release-notes-v1.0.0.md"
   workflow_dispatch:
 
 permissions:
@@ -17,6 +19,19 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+    env:
+      # Link the C runtime statically so both architecture builds stay portable.
+      RUSTFLAGS: "-C target-feature=+crt-static"
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-pc-windows-msvc
+            arch: x64
+            zip: Omap-1.0.0-windows-x64.zip
+          - target: aarch64-pc-windows-msvc
+            arch: arm64
+            zip: Omap-1.0.0-windows-arm64.zip
 
     steps:
       - name: Check out repository
@@ -25,29 +40,85 @@ jobs:
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: x86_64-pc-windows-msvc
+          targets: ${{ matrix.target }}
 
+      # ARM64 binaries cannot run on the x64 runner. Core tests are arch-neutral,
+      # so they run once on the x64 leg.
       - name: Run core tests
+        if: matrix.arch == 'x64'
         working-directory: windows
         run: cargo test --locked
 
       - name: Build release executable
         working-directory: windows
-        run: cargo build --locked --release
+        run: cargo build --locked --release --target ${{ matrix.target }}
 
-      - name: Stage and archive executable
+      - name: Stage, archive, and checksum
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path windows\dist | Out-Null
-          Copy-Item windows\target\release\Omap.exe windows\dist\Omap.exe
-          Compress-Archive -Path windows\dist\Omap.exe -DestinationPath windows\dist\Omap-1.0.0-windows-x64.zip -Force
-          Get-ChildItem windows\dist | Format-Table Name, Length
+          $ErrorActionPreference = "Stop"
+          $target = "${{ matrix.target }}"
+          $zipName = "${{ matrix.zip }}"
+          $arch = "${{ matrix.arch }}"
+          $dist = Join-Path $env:GITHUB_WORKSPACE "windows\dist"
+          $stage = Join-Path $dist $arch
+          $exe = Join-Path $env:GITHUB_WORKSPACE "windows\target\$target\release\Omap.exe"
 
-      - name: Upload Windows build
+          if (-not (Test-Path $exe)) { throw "Missing executable: $exe" }
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item $exe (Join-Path $stage "Omap.exe") -Force
+
+          $zipPath = Join-Path $dist $zipName
+          Compress-Archive -Path (Join-Path $stage "Omap.exe") -DestinationPath $zipPath -Force
+
+          $hash = (Get-FileHash -Path $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          $shaPath = Join-Path $dist "$zipName.sha256"
+          [System.IO.File]::WriteAllText($shaPath, "$hash  $zipName`n", (New-Object System.Text.UTF8Encoding($false)))
+
+          Get-ChildItem $dist -File | Select-Object Name, Length | Format-Table -AutoSize
+
+      - name: Upload Windows build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: omap-windows-x64
+          name: omap-windows-${{ matrix.arch }}
           path: |
-            windows/dist/Omap.exe
-            windows/dist/Omap-1.0.0-windows-x64.zip
+            windows/dist/${{ matrix.zip }}
+            windows/dist/${{ matrix.zip }}.sha256
           if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download x64 artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: omap-windows-x64
+          path: release-assets
+
+      - name: Download arm64 artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: omap-windows-arm64
+          path: release-assets
+
+      - name: Upload Windows builds to v1.0.0 and refresh release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ls -l release-assets
+          gh release upload v1.0.0 \
+            release-assets/Omap-1.0.0-windows-x64.zip \
+            release-assets/Omap-1.0.0-windows-x64.zip.sha256 \
+            release-assets/Omap-1.0.0-windows-arm64.zip \
+            release-assets/Omap-1.0.0-windows-arm64.zip.sha256 \
+            --clobber
+          gh release edit v1.0.0 --notes-file .github/release-notes-v1.0.0.md

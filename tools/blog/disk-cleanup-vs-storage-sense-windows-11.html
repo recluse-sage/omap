@@ -1,0 +1,66 @@
+<p>Windows 11 has more than one built-in cleanup tool, and they overlap just enough to confuse. Storage Sense runs in the background, Disk Cleanup is the older manual tool for deeper system files, and Cleanup recommendations is the guided list in Settings. Knowing which does what matters.</p>
+
+<h2>Quick verdict</h2>
+
+<p>Use both, for different jobs. Storage Sense handles automatic housekeeping on the system drive: temporary files, old Recycle Bin items, and optional Downloads and cloud rules. Disk Cleanup handles manual, deeper system cleanup through Clean up system files. Cleanup recommendations is the Windows 11 guided list for temporary files, large or unused files, cloud-synced files, and unused apps.</p>
+
+<h2>Where each tool is</h2>
+
+<ul>
+  <li><strong>Disk Cleanup:</strong> open Start, type Disk Cleanup, or press Windows+R and run <code>cleanmgr</code>. Select C:, then choose Clean up system files.</li>
+  <li><strong>Storage Sense:</strong> <strong>Settings &gt; System &gt; Storage &gt; Storage Sense</strong>. Switch it to On, then use Run Storage Sense now to run it immediately.</li>
+  <li><strong>Cleanup recommendations:</strong> <strong>Settings &gt; System &gt; Storage &gt; Cleanup recommendations</strong>.</li>
+</ul>
+
+<h2>What Disk Cleanup clears</h2>
+
+<p>Categories depend on the PC. Common ones include Temporary files, Temporary Internet Files, Thumbnails, Recycle Bin, Delivery Optimization Files, DirectX Shader Cache, Windows Error Reporting, Device driver packages, Previous Windows installation(s), Windows Update Cleanup, and setup or upgrade logs. Defaults include Downloaded Program Files, Temporary Internet Files, and Thumbnails. Clean up system files needs administrator approval and exposes the deeper categories. Disk Cleanup never clears Downloads, and it only runs on a schedule if you set one up. Microsoft documents it in <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cleanmgr">cleanmgr</a>.</p>
+
+<h2>What Storage Sense clears</h2>
+
+<p>Storage Sense is off by default. Once enabled, it runs at low disk space and cleans temporary files. It can also remove Recycle Bin items that are older than the period you choose.</p>
+
+<p>Both optional rules need care. The Downloads rule permanently deletes files older than the selected period unless you set it to Never. Cloud content is opt-in only: on Windows 11 22H2 and later, OneDrive files become online-only after 30 days by default when enabled, not deleted, and Always keep on this device files are exempt. Storage Sense manages only the system drive, usually C:, and runs only when you are signed in and online for more than 10 minutes. Windows.old is not handled by Storage Sense; use <strong>Settings &gt; System &gt; Storage &gt; Temporary files &gt; Previous Windows installation(s)</strong>. See <a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/manage-drive-space-with-storage-sense">Manage drive space with Storage Sense</a>.</p>
+
+<h2>Side by side</h2>
+
+<table>
+  <thead>
+    <tr><th>Job</th><th>Disk Cleanup</th><th>Storage Sense</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>How it runs</td><td>Manual</td><td>Automatic once enabled</td></tr>
+    <tr><td>Drive coverage</td><td>Limited categories on non-system drives</td><td>System drive (usually C:) only</td></tr>
+    <tr><td>Temporary files and caches</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Recycle Bin</td><td>Yes</td><td>Yes, after the chosen period</td></tr>
+    <tr><td>Downloads folder</td><td>No</td><td>Opt-in only; deletes permanently</td></tr>
+    <tr><td>OneDrive and cloud content</td><td>No</td><td>Opt-in only; makes files online-only</td></tr>
+    <tr><td>Deeper system cleanup</td><td>Yes, via Clean up system files</td><td>No</td></tr>
+    <tr><td>Large personal files and apps</td><td>No</td><td>No</td></tr>
+  </tbody>
+</table>
+
+<p>Cleanup recommendations is separate because it is an interactive checklist you review before cleaning, and it also covers unused apps and large or unused files. Microsoft describes it in <a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/free-up-drive-space-in-windows">Free up drive space in Windows</a>.</p>
+
+<h2>What both miss</h2>
+
+<p>Neither tool deals with large personal files, games, virtual machines, WSL or Docker disk images, emulators, or development caches. Neither uninstalls apps, decides what to keep, moves data to another drive or external storage, or manages System Restore sizing, the page file, hibernation, or reserved storage. App-specific caches are usually out of reach too. Other drives get little attention: Storage Sense ignores them and Disk Cleanup offers fewer categories there. Use File Explorer, Settings &gt; Apps &gt; Installed apps, the app's own settings, or a disk analyzer for those jobs.</p>
+
+<h2>A simple routine that does not overclean</h2>
+
+<ol>
+  <li>Turn on Storage Sense with conservative Download and cloud settings, or set Downloads to Never and leave cloud content alone.</li>
+  <li>Run Storage Sense now when free space gets low.</li>
+  <li>After a feature update, run Disk Cleanup &gt; Clean up system files or Cleanup recommendations and check Previous Windows installation(s). Remove it only if you do not need to roll back.</li>
+  <li>Every so often, check large folders with a map. <a href="/download">Omap</a> is a free native disk analyzer for Windows and macOS with a folder tree, a sortable list, and a colour-coded treemap. It is a viewer, not a cleaner. Its Move to Recycle Bin action is only for files you have verified, and space is freed only after you empty the Recycle Bin.</li>
+</ol>
+
+<h2>Admin and safety notes</h2>
+
+<p>Clean up system files needs administrator approval. Removing Previous Windows installation(s) loses rollback to the earlier version. Windows Update Cleanup can remove the ability to uninstall older updates. Device driver packages can remove driver rollback. Never delete: WinSxS, System32, SysWOW64, <code>C:\Windows\Installer</code>, Program Files, ProgramData as a whole, AppData as a whole, System Volume Information, <code>$Recycle.Bin</code>, Recovery, pagefile.sys, hiberfil.sys, swapfile.sys, and Windows.old by hand.</p>
+
+<h2>Windows 10 differences</h2>
+
+<p>Storage Sense lives at the same Settings &gt; System &gt; Storage path, and Disk Cleanup works the same way. Current Windows 10 documentation does not include the Windows 11 Cleanup recommendations screen, so do not expect those four sections there.</p>
+
+<p>Related guides: <a href="/blog/free-up-disk-space-windows-11-safely">how to free up disk space on Windows 11 safely</a>, <a href="/blog/system-reserved-storage-windows-11">what System and reserved storage means</a>, and <a href="/blog/c-drive-full-windows-11">what to do when the C drive is full</a>.</p>

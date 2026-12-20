@@ -103,7 +103,8 @@ pub struct Palette {
     pub folder_back: u32,
     pub file_page: u32,
     pub file_edge: u32,
-    pub link: u32,
+    pub heart: u32,
+    pub icon_button_hover: u32,
     pub scan_bar_bg: u32,
     pub tiles: [u32; TILE_PALETTE_LEN],
     pub tile_smaller: u32,
@@ -145,7 +146,8 @@ impl Palette {
                 folder_back: 0xD9972B,
                 file_page: 0x3D434C,
                 file_edge: 0x8A93A0,
-                link: 0x60CDFF,
+                heart: 0xFF6B81,
+                icon_button_hover: 0x363636,
                 scan_bar_bg: 0x333333,
                 tiles: [0x0A84FF, 0xF08A0C, 0x2FB653, 0xE5484D, 0xA85CE0, 0x0E9AB5, 0x5B67E0, 0xE0407A],
                 tile_smaller: 0x4A4A50,
@@ -184,7 +186,8 @@ impl Palette {
                 folder_back: 0xCF8A22,
                 file_page: 0xFFFFFF,
                 file_edge: 0xA9B0BA,
-                link: 0x0F6CBD,
+                heart: 0xE02D4F,
+                icon_button_hover: 0xE3E3E3,
                 scan_bar_bg: 0xE4E4E4,
                 tiles: [0x0A84FF, 0xE8770A, 0x2DA44E, 0xE5354F, 0x9B4DE0, 0x0E8FA8, 0x4F5BD5, 0xD63384],
                 tile_smaller: 0x9B9BA3,
@@ -550,6 +553,8 @@ pub enum BtnId {
     Recycle,
     HomeFolder,
     SystemDrive,
+    /// Heart button: opens the Support Omap page in the default browser.
+    Support,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
@@ -557,7 +562,6 @@ pub enum Hover {
     #[default]
     None,
     Button(BtnId),
-    Link,
     Header(SortColumn),
     TableRow(usize),
     TreeRow(usize),
@@ -583,7 +587,7 @@ pub fn button_enabled(
     stopping: bool,
 ) -> bool {
     match id {
-        BtnId::ChooseFolder => true,
+        BtnId::ChooseFolder | BtnId::Support => true,
         BtnId::HomeFolder | BtnId::SystemDrive => phase == Phase::Welcome,
         BtnId::Rescan => phase == Phase::Ready && has_root,
         BtnId::Stop => phase == Phase::Scanning && !stopping,
@@ -610,7 +614,6 @@ pub struct WelcomeLayout {
     pub subtitle: RECT,
     pub error: RECT,
     pub hint: RECT,
-    pub link: RECT,
     pub license: RECT,
 }
 
@@ -640,6 +643,8 @@ pub struct Layout {
     pub dpi: u32,
     pub phase: Phase,
     pub status: RECT,
+    /// Icon-only Support heart button, top-right on every screen.
+    pub support_button: RECT,
     pub toolbar: RECT,
     pub toolbar_sep: RECT,
     pub toolbar_buttons: Vec<LayoutButton>,
@@ -672,6 +677,16 @@ pub fn compute_layout(inp: &LayoutInput) -> Layout {
     let h = inp.h.max(1);
     let mut layout = Layout { w, h, dpi, phase: inp.phase, ..Layout::default() };
     layout.status = RECT { left: 0, top: (h - px(dpi, 28.0)).max(0), right: w, bottom: h };
+    // The Support heart lives in the top-right corner of every screen; in the
+    // Ready phase it lines up with the toolbar buttons.
+    let support_sz = px(dpi, 32.0);
+    let support_margin = px(dpi, 12.0);
+    layout.support_button = rect_xywh(
+        (w - support_margin - support_sz).max(support_margin),
+        px(dpi, 9.0),
+        support_sz,
+        support_sz,
+    );
     match inp.phase {
         Phase::Welcome => layout_welcome(&mut layout, inp),
         Phase::Scanning => layout_scanning(&mut layout),
@@ -686,16 +701,12 @@ fn layout_welcome(layout: &mut Layout, inp: &LayoutInput) {
     let p = |v: f64| px(dpi, v);
     let cx = w / 2;
 
-    // Footer lines (link + licence) pinned above the status bar.
+    // Licence line pinned above the status bar (plain text, not interactive).
     let status_top = layout.status.top;
     let license_h = p(16.0);
     let license_top = status_top - p(14.0) - license_h;
     let license = RECT { left: p(16.0), top: license_top, right: (w - p(16.0)).max(p(16.0)), bottom: license_top + license_h };
-    let link_h = p(20.0);
-    let link_top = license_top - p(4.0) - link_h;
-    let link_w = p(280.0).min((w - p(32.0)).max(p(100.0))).max(p(100.0));
-    let link = RECT { left: cx - link_w / 2, top: link_top, right: cx + link_w / 2, bottom: link_top + link_h };
-    let region_bottom = (link_top - p(6.0)).max(0);
+    let region_bottom = (license_top - p(10.0)).max(0);
 
     // Buttons: wrap into a column on narrow windows.
     let btn_h = p(42.0);
@@ -766,7 +777,6 @@ fn layout_welcome(layout: &mut Layout, inp: &LayoutInput) {
     }
     y += g_hint;
     wl.hint = RECT { left: p(24.0), top: y, right: (w - p(24.0)).max(p(24.0)), bottom: y + hint_h };
-    wl.link = link;
     wl.license = license;
     layout.welcome_buttons = buttons;
     layout.welcome = wl;
@@ -1086,6 +1096,7 @@ fn draw_all(g: &Gfx, st: &PaintState, layout: &Layout) {
             }
         }
     }
+    draw_support_button(g, st, layout);
     draw_status(g, st, layout);
 }
 
@@ -1204,19 +1215,7 @@ fn draw_welcome(g: &Gfx, st: &PaintState, layout: &Layout) {
         draw_button(g, st, b.id, &label, b.rect, true, hovered, primary);
     }
 
-    g.text("or drag a folder onto this window", wl.hint, f.small, pal.faint, TF_CENTER);
-
-    let link_hover = st.hover == Hover::Link;
-    let link_color = if link_hover { pal.accent_hover } else { pal.link };
-    let link_rect = wl.link;
-    g.text("omap.selimabdulsalam.com", link_rect, f.small_semibold, link_color, TF_CENTER);
-    if link_hover && rect_w(link_rect) > 0 {
-        // Underline the link text on hover.
-        let tw = g.text_width("omap.selimabdulsalam.com", f.small_semibold);
-        let x0 = link_rect.left + (rect_w(link_rect) - tw) / 2;
-        let y = link_rect.bottom - px(dpi, 4.0);
-        g.line(x0, y, (x0 + tw).min(link_rect.right), y, link_color, 1);
-    }
+    g.text("or drag a folder onto this window · F1 to support Omap", wl.hint, f.small, pal.faint, TF_CENTER);
     g.text("Free and open source · MIT licence", wl.license, f.small, pal.faint, TF_CENTER);
 }
 
@@ -1312,6 +1311,7 @@ fn toolbar_button_label(id: BtnId) -> &'static str {
         BtnId::Recycle => "Recycle",
         BtnId::HomeFolder => "Home Folder",
         BtnId::SystemDrive => "Local Disk (C:)",
+        BtnId::Support => "Support",
     }
 }
 
@@ -1355,6 +1355,24 @@ fn draw_button(g: &Gfx, st: &PaintState, id: BtnId, label: &str, r: RECT, enable
     let text_left = start + icon_sz + icon_gap;
     let tr = RECT { left: text_left, top: r.top, right: (r.right - edge).max(text_left), bottom: r.bottom };
     g.text(label, tr, font, fg, TF_LEFT | DT_END);
+}
+
+/// Small icon-only heart button shown top-right on every screen.
+fn draw_support_button(g: &Gfx, st: &PaintState, layout: &Layout) {
+    let r = layout.support_button;
+    if rect_w(r) <= 0 || rect_h(r) <= 0 {
+        return;
+    }
+    let dpi = st.dpi;
+    let pal = st.palette;
+    let hovered = st.hover == Hover::Button(BtnId::Support);
+    if hovered {
+        g.round_rect(r, px(dpi, 8.0), Some(pal.icon_button_hover), None);
+    }
+    let icon_sz = px(dpi, 16.0);
+    let ix = r.left + (rect_w(r) - icon_sz) / 2;
+    let iy = r.top + (rect_h(r) - icon_sz) / 2;
+    draw_icon(g, BtnId::Support, ix, iy, icon_sz, pal.heart);
 }
 
 // ---------------------------------------------------------------------------
@@ -1493,6 +1511,20 @@ fn draw_icon(g: &Gfx, id: BtnId, x: i32, y: i32, size: i32, color: u32) {
             ic.polyline(&[(4.2, 4.4), (5.0, 13.2), (5.8, 13.8), (10.2, 13.8), (11.0, 13.2), (11.8, 4.4)]);
             ic.line(6.8, 6.9, 6.8, 11.2);
             ic.line(9.2, 6.9, 9.2, 11.2);
+        }
+        BtnId::Support => {
+            // Thin heart outline from the classic parametric heart curve,
+            // fitted to the 16-unit icon grid (x 1.4..14.6, y 3.3..12.8).
+            let steps = 44usize;
+            let mut pts: Vec<(f64, f64)> = Vec::with_capacity(steps + 1);
+            for i in 0..=steps {
+                let t = (i as f64 / steps as f64) * std::f64::consts::TAU;
+                let sin = t.sin();
+                let hx = sin * sin * sin;
+                let hy = (13.0 * t.cos() - 5.0 * (2.0 * t).cos() - 2.0 * (3.0 * t).cos() - (4.0 * t).cos()) / 17.0;
+                pts.push((8.0 + 6.6 * hx, 7.2 - 5.6 * hy));
+            }
+            ic.polyline(&pts);
         }
     }
 }

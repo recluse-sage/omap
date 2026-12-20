@@ -1,0 +1,67 @@
+<p>Your C: drive shows a red bar or a low disk space warning, and you have saved nothing huge on purpose. That space usually sits in temporary files, updates, apps, personal folders, and system features. Diagnose before deleting.</p>
+
+<h2>Quick answer: start in Storage, not in C:\Windows</h2>
+
+<p>Check free space in File Explorer under <strong>This PC</strong>, then open <strong>Settings &gt; System &gt; Storage</strong>. Read the largest categories and Cleanup recommendations first. Remove by category or known file, not by folder name inside <code>C:\Windows</code>.</p>
+
+<h2>What is taking up space on C:</h2>
+
+<p>Storage groups usage into categories such as <strong>Installed apps</strong>, <strong>Temporary files</strong>, and <strong>System &amp; reserved</strong>. <strong>Show more categories</strong> lists the rest. Categories are groups, not folders or single locations.</p>
+
+<p><strong>Cleanup recommendations</strong> is on the same page, in four sections: Temporary files; Large or unused files; Files synced to the cloud; and Unused apps. Select items, then <strong>Clean up</strong>. Confirm the cloud copy exists before removing a synced file.</p>
+
+<p><strong>Installed apps.</strong> Open <strong>Settings &gt; Apps &gt; Installed apps</strong>. If an app is missing there, use its vendor uninstaller or <strong>Control Panel &gt; Programs and Features</strong>.</p>
+
+<p><strong>Personal folders.</strong> Downloads, Videos, Pictures, Documents, and Desktop are usual suspects. In File Explorer, choose <strong>View &gt; Details</strong> and sort by <strong>Size</strong>. Empty the Recycle Bin after deleting, or space is not returned.</p>
+
+<p><strong>After an update.</strong> Look for <strong>Previous Windows installation(s)</strong> (<code>Windows.old</code>), <strong>Windows Update Cleanup</strong>, and <strong>Delivery Optimization Files</strong>. Windows deletes <code>Windows.old</code> automatically 10 days after an upgrade; removing it early is irreversible and gives up rollback. Open <strong>Settings &gt; System &gt; Storage &gt; Temporary files</strong>, tick <strong>Previous Windows installation(s)</strong>, and choose <strong>Remove files</strong> (administrator approval needed). Never delete <code>Windows.old</code> by hand.</p>
+
+<p><strong>Less obvious users.</strong> OneDrive local copies, game libraries, app caches, virtual machines, WSL and Docker disk images, emulators, System Restore, the page file, and the hibernation file all take space. Understand them first.</p>
+
+<h2>How to fix it, in a safe order</h2>
+
+<h3>1. Run Cleanup recommendations</h3>
+
+<p>Open <strong>Settings &gt; System &gt; Storage &gt; Cleanup recommendations</strong>, review all four sections, and confirm cloud-synced files have a cloud copy before removing local ones. See <a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/free-up-drive-space-in-windows">Free up drive space in Windows</a>.</p>
+
+<h3>2. Clear temporary files</h3>
+
+<p>Open <strong>Settings &gt; System &gt; Storage &gt; Temporary files</strong>. Include <strong>Previous Windows installation(s)</strong> only if you do not need rollback. This needs administrator approval, and removing it early cannot be undone.</p>
+
+<h3>3. Uninstall unused apps</h3>
+
+<p>Use <strong>Settings &gt; Apps &gt; Installed apps</strong>. Uninstallers remove what the app registered; folder deletes can break it.</p>
+
+<h3>4. Move personal files, then empty the Recycle Bin</h3>
+
+<p>Move old videos, archives, and finished projects to an external drive or cloud storage. Empty the Recycle Bin after deleting, or those files still occupy space.</p>
+
+<h3>5. Turn on Storage Sense</h3>
+
+<p>Open <strong>Settings &gt; System &gt; Storage &gt; Storage Sense</strong> and set it to <strong>On</strong>. Off by default, it cleans temporary files when space runs low and old Recycle Bin items after a set time. Downloads and cloud content are only touched if you configure them. It manages only the system drive, usually C:. See <a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/manage-drive-space-with-storage-sense">Manage drive space with Storage Sense</a>.</p>
+
+<h3>6. Run Disk Cleanup for system files</h3>
+
+<p>Open Start, type <strong>Disk Cleanup</strong>, choose C:, then select <strong>Clean up system files</strong>. Defaults include Downloaded Program Files, Temporary Internet Files, and Thumbnails. Deeper categories include Windows Update Cleanup, Previous Windows installation(s), Delivery Optimization Files, Device driver packages, and DirectX Shader Cache. Review before OK. Removing update cleanup or the previous installation affects rollback and uninstall options. See <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cleanmgr">cleanmgr</a> on Microsoft Learn.</p>
+
+<h3>7. Advanced steps, only if still short</h3>
+
+<p>If categories do not explain the shortfall, read <a href="/blog/system-reserved-storage-windows-11">what System and reserved storage contains</a>. Keep the page file system-managed, and avoid aimless tweaking.</p>
+
+<h2>If C is still full after cleanup</h2>
+
+<p>If Windows Update mentions space, open <strong>Settings &gt; Windows Update</strong> and choose <strong>Fix issues</strong>. It can finish the update using an external drive with at least 10 GB free; back up first. If space vanishes unexpectedly, run a Windows Security scan. If the drive is too small, move data or add storage.</p>
+
+<h2>What not to delete</h2>
+
+<p>Leave <code>C:\Windows\WinSxS</code>, <code>System32</code>, <code>SysWOW64</code>, <code>C:\Windows\Installer</code>, <code>C:\Program Files</code>, <code>Program Files (x86)</code>, <code>C:\ProgramData</code> as a folder, <code>AppData</code> as a whole, <code>System Volume Information</code>, <code>$Recycle.Bin</code> (empty the Recycle Bin normally instead), <code>Recovery</code>, <code>pagefile.sys</code>, <code>hiberfil.sys</code>, <code>swapfile.sys</code>, and <code>Windows.old</code> by hand. Windows, apps, System Restore, or updates rely on them.</p>
+
+<h2>See which folder is actually large</h2>
+
+<p>A disk analyzer shows where the space physically sits. <a href="/download">Omap</a> is a free native disk analyzer for macOS and Windows; the Windows build uses Rust and Win32. Pick a drive or folder to see a folder tree, a sortable list, and a colour-coded treemap. <strong>Reveal in Explorer</strong> confirms an item. <strong>Move to Recycle Bin</strong> handles verified files and frees space only after the Recycle Bin is emptied. Omap is a viewer, not a cleaner.</p>
+
+<h2>Windows 10 differences</h2>
+
+<p>Windows 10 lacks the Cleanup recommendations screen. Use Storage Sense, <strong>Settings &gt; System &gt; Storage &gt; Temporary files</strong>, and Disk Cleanup. Apps are under <strong>Settings &gt; Apps &gt; Apps &amp; features</strong>; save locations are under <strong>More storage settings</strong>.</p>
+
+<p>Related guides: <a href="/blog/free-up-disk-space-windows-11-safely">free up disk space safely</a>, <a href="/blog/system-reserved-storage-windows-11">System and reserved storage</a>, and <a href="/blog/what-is-taking-up-space-on-my-pc-windows">what is taking up space on your PC</a>.</p>

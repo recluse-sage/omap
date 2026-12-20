@@ -24,7 +24,7 @@ use windows::Win32::UI::HiDpi::{
 };
 use windows::Win32::UI::Input::KeyboardAndMouse::{
     GetKeyState, TrackMouseEvent, TME_LEAVE, TRACKMOUSEEVENT, VK_CONTROL, VK_DELETE, VK_DOWN, VK_END, VK_ESCAPE,
-    VK_F5, VK_HOME, VK_LEFT, VK_NEXT, VK_PRIOR, VK_RETURN, VK_RIGHT, VK_SPACE, VK_TAB, VK_UP,
+    VK_F1, VK_F5, VK_HOME, VK_LEFT, VK_NEXT, VK_PRIOR, VK_RETURN, VK_RIGHT, VK_SPACE, VK_TAB, VK_UP,
 };
 use windows::Win32::UI::Shell::{DragAcceptFiles, DragFinish, DragQueryFileW, HDROP};
 use windows::Win32::UI::WindowsAndMessaging::{
@@ -63,7 +63,8 @@ const MIN_WINDOW_W: f64 = 760.0;
 const MIN_WINDOW_H: f64 = 520.0;
 const INITIAL_WINDOW_W: f64 = 1060.0;
 const INITIAL_WINDOW_H: f64 = 720.0;
-const WEBSITE_URL: &str = "https://omap.selimabdulsalam.com";
+/// Opened by the Support heart button and the F1 shortcut.
+const SUPPORT_URL: &str = "https://omap.selimabdulsalam.com/#support";
 const CMD_REVEAL: u32 = 1;
 const CMD_RECYCLE: u32 = 2;
 const MAX_TREE_ROWS: usize = 100_000;
@@ -1241,15 +1242,16 @@ impl App {
     }
 
     fn hit_test(&self, layout: &Layout, x: i32, y: i32) -> Hover {
+        // The Support heart sits in the top-right corner on every screen.
+        if rect_contains(layout.support_button, x, y) && self.btn_enabled(BtnId::Support) {
+            return Hover::Button(BtnId::Support);
+        }
         match self.effective_phase() {
             Phase::Welcome => {
                 for b in &layout.welcome_buttons {
                     if rect_contains(b.rect, x, y) {
                         return Hover::Button(b.id);
                     }
-                }
-                if rect_contains(layout.welcome.link, x, y) {
-                    return Hover::Link;
                 }
                 Hover::None
             }
@@ -1330,7 +1332,6 @@ impl App {
         let layout = self.layout_for(self.client_w, self.client_h);
         match self.hit_test(&layout, x, y) {
             Hover::Button(id) => self.on_button(id),
-            Hover::Link => shell::open_url(self.hwnd, WEBSITE_URL),
             Hover::Header(col) => self.set_sort(col),
             Hover::TableRow(idx) | Hover::Tile(idx) => {
                 self.focus = FocusPane::Table;
@@ -1493,7 +1494,13 @@ impl App {
                 Some(path) if path.is_dir() => self.start_scan(path),
                 _ => shell::error_box(self.hwnd, "Omap", "Couldn't find the system drive."),
             },
+            BtnId::Support => self.action_support(),
         }
+    }
+
+    /// Open the Support Omap page in the user's default browser.
+    fn action_support(&mut self) {
+        shell::open_url(self.hwnd, SUPPORT_URL);
     }
 
     fn action_choose_folder(&mut self) {
@@ -1663,6 +1670,10 @@ impl App {
         }
         if ctrl && vk == VK_RETURN.0 {
             self.action_reveal();
+            return;
+        }
+        if vk == VK_F1.0 {
+            self.action_support();
             return;
         }
         if vk == VK_F5.0 {

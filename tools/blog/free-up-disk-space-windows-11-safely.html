@@ -1,0 +1,63 @@
+<p>A safe checklist for freeing up space on Windows 11.</p>
+
+<h2>Safe rule: remove by category, not by folder name</h2>
+
+<p>Check free space first in File Explorer under <strong>This PC</strong>, then open <strong>Settings &gt; System &gt; Storage</strong>. Storage shows how much room is left and groups usage into categories such as Installed apps, Temporary files, and System &amp; reserved. Remove by category or by a specific file you recognise, and leave unknown folders alone.</p>
+
+<h2>Safe ways to free up space</h2>
+
+<h3>1. Run Cleanup recommendations</h3>
+
+<p>In <strong>Settings &gt; System &gt; Storage</strong>, open <strong>Cleanup recommendations</strong>. Windows 11 groups suggestions into Temporary files, Large or unused files, Files synced to the cloud, and Unused apps. Review each section, select items, then choose <strong>Clean up</strong>. Confirm a cloud-synced file is in OneDrive before removing its local copy.</p>
+
+<h3>2. Clear temporary files and Previous Windows installation(s)</h3>
+
+<p>Open <strong>Settings &gt; System &gt; Storage &gt; Temporary files</strong> and tick only what you understand. <strong>Previous Windows installation(s)</strong> removes <code>Windows.old</code>, your rollback path. Windows deletes it automatically 10 days after an upgrade, so removing it early is irreversible. This needs administrator approval.</p>
+
+<h3>3. Uninstall unused apps</h3>
+
+<p>Open <strong>Settings &gt; Apps &gt; Installed apps</strong> and remove what you no longer use. Uninstallers free space; folder deletes can break apps.</p>
+
+<h3>4. Move personal files, then empty the Recycle Bin</h3>
+
+<p>Move large videos, archives, and finished projects to an external drive or cloud storage. Empty the Recycle Bin after deleting, since its files still take space.</p>
+
+<h3>5. Make OneDrive files online-only</h3>
+
+<p>With Files On-Demand, right-click a file or folder in OneDrive and choose <strong>Free up space</strong>. The local download goes and the cloud copy stays; <strong>Always keep on this device</strong> items are exempt. Removing an online-only file deletes it from OneDrive everywhere. See <a href="https://support.microsoft.com/en-us/onedrive/save-disk-space-with-onedrive-files-on-demand-for-windows">Save disk space with OneDrive Files On-Demand</a>.</p>
+
+<h3>6. Turn on Storage Sense</h3>
+
+<p>Open <strong>Settings &gt; System &gt; Storage &gt; Storage Sense</strong>, switch it <strong>On</strong>, and use <strong>Run Storage Sense now</strong>. It is off by default and manages only the system drive, usually C:. It cleans temporary files when space is low and removes Recycle Bin items after the time you choose. The optional Downloads rule permanently deletes files older than the selected period unless set to Never. Cloud content rules are opt-in: on Windows 11 22H2 and later, OneDrive files can become online-only after 30 days by default when enabled, not deleted, and <strong>Always keep on this device</strong> files are exempt. It runs only when you are signed in and online for more than 10 minutes. See <a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/manage-drive-space-with-storage-sense">Manage drive space with Storage Sense</a>.</p>
+
+<h3>7. Run Disk Cleanup for system files</h3>
+
+<p>Open Start, type <strong>Disk Cleanup</strong>, select C:, and choose <strong>Clean up system files</strong>. Defaults include Downloaded Program Files, Temporary Internet Files, and Thumbnails. Deeper categories include Windows Update Cleanup, Previous Windows installation(s), Delivery Optimization Files, Device driver packages, and DirectX Shader Cache. Review before OK. Removing update cleanup or the previous installation limits rollback and uninstall options. See <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cleanmgr">cleanmgr</a> on Microsoft Learn.</p>
+
+<h3>8. Advanced options, only when needed</h3>
+
+<p>If you still need room, lower the space reserved for System Restore under System Protection, turn hibernation off only if you never use it, or run DISM component cleanup. The <a href="/blog/system-reserved-storage-windows-11">System and reserved storage guide</a> explains all three. Never disable the page file as a routine step; Windows needs it for system commit and crash dumps.</p>
+
+<h2>Can you free up space without deleting anything?</h2>
+
+<p>You can avoid deleting personal files by moving them to an external drive or cloud storage, or making OneDrive files online-only. Beyond that, no legitimate tool creates space out of nothing: space returns only when data is removed, moved, or compressed. Be wary of one-click claims.</p>
+
+<h2>What not to do</h2>
+
+<p>Do not delete protected system folders or managed files such as WinSxS, System Volume Information, pagefile.sys, or hiberfil.sys. Skip registry cleaners and PC boosters, and never take ownership of system folders. Do not disable System Restore or the page file as a first move, and avoid folder-wide deletes in Temp or AppData.</p>
+
+<h2>Admin approval and Windows Update</h2>
+
+<p>System cleanup, removing the previous Windows installation, System Restore changes, turning hibernation off, running DISM, and some app removals need administrator approval. A standard account can still view Storage. On work or school PCs, policy may grey out options; do not bypass it.</p>
+
+<p>If Windows Update says there is not enough space, open <strong>Settings &gt; Windows Update</strong> and choose <strong>Fix issues</strong>. It can finish the update using an external drive with at least 10 GB free; back up first. See <a href="https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/free-up-space-for-windows-updates">Free up space for Windows updates</a>.</p>
+
+<h2>Still do not know what is using the space?</h2>
+
+<p><a href="/download">Omap</a> is a free native disk analyzer for Windows and macOS. It maps a drive or folder as a folder tree, a sortable list, and a colour-coded treemap. It is a viewer, not a cleaner: it does not remove temporary files or manage system storage. Files moved to the Recycle Bin from Omap free space only after you empty the Recycle Bin.</p>
+
+<h2>Windows 10 differences</h2>
+
+<p>Windows 10 lacks the Cleanup recommendations screen. Use Storage Sense, <strong>Settings &gt; System &gt; Storage &gt; Temporary files</strong>, and Disk Cleanup. Apps live under <strong>Settings &gt; Apps &gt; Apps &amp; features</strong>.</p>
+
+<p>Related guides: <a href="/blog/c-drive-full-windows-11">why the C drive fills up</a>, <a href="/blog/system-reserved-storage-windows-11">System and reserved storage</a>, and <a href="/blog/disk-cleanup-vs-storage-sense-windows-11">Disk Cleanup vs Storage Sense</a>.</p>

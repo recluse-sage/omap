@@ -1,0 +1,53 @@
+<p>You open File Explorer, see a drive that is nearly full, and cannot point to one folder that explains it. That is normal. Windows stores data in several layers, and each built-in tool shows a different slice.</p>
+
+<h2>Short answer</h2>
+
+<p>Open <strong>Settings &gt; System &gt; Storage</strong> for a category overview. File Explorer shows free space and individual file sizes, but does not total folder sizes. A disk analyzer maps a whole folder or drive so the large folders are easy to see. Start with the built-in overview, then go deeper only if it does not answer your question.</p>
+
+<h2>1. Read the Storage breakdown</h2>
+
+<p>Go to <strong>Settings &gt; System &gt; Storage</strong>. The page lists categories such as Installed apps, Temporary files, and System &amp; reserved, along with personal categories. Select <strong>Show more categories</strong> to see the rest. Open System &amp; reserved to see how much is set aside for reserved storage and system features. Older guides mention an Other category; if your build does not show one, focus on the categories that are listed. Microsoft documents the page in <a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/storage-settings-in-windows">Storage settings in Windows</a>.</p>
+
+<h2>2. Sort files in File Explorer</h2>
+
+<p>Open File Explorer and select <strong>This PC</strong> to see the free space bar for each drive. Then open the folders where personal data sits: Downloads, Videos, Pictures, Documents, and Desktop, plus any game, project, or media folders you created. Choose <strong>View &gt; Details</strong> and click <strong>Size</strong> to sort. This shows file sizes, not folder totals. You can also try <code>size:&gt;1GB</code> in the search box, but that depends on indexing and location and is not a complete disk scan.</p>
+
+<h2>3. Check installed apps by size</h2>
+
+<p>Open <strong>Settings &gt; Apps &gt; Installed apps</strong> and sort by size where the list allows it. Large apps you no longer use are good candidates for uninstalling. The listed size covers only the app itself; many apps keep caches, projects, or downloads elsewhere.</p>
+
+<h2>4. Map folder sizes with a disk analyzer</h2>
+
+<p>When you want one view of a whole drive, a disk analyzer walks the folder tree and reports sizes for every folder. Read it the same way every time: find the largest block or row, expand or reveal it, and repeat until you reach the item responsible.</p>
+
+<p><a href="/download">Omap</a> is a free native disk analyzer for macOS and Windows; the Windows build is written in Rust with Win32. Pick a drive or folder to see a folder tree, a sortable list, and a colour-coded treemap together. Use <strong>Reveal in Explorer</strong> to confirm an item. Omap can move a selected file to the Recycle Bin, and the space is freed only after you empty the Recycle Bin. It is a viewer, not a cleaner; protected system folders may need administrator access or stay unreadable. Other tools that map folder sizes include WinDirStat, WizTree, and TreeSize.</p>
+
+<h2>What usually accounts for the space</h2>
+
+<p>These items fill most PC drives, and each has its own manager:</p>
+
+<ul>
+  <li><strong>Personal media and downloads.</strong> Videos, photos, installers, and archives in your own folders. Manage them in File Explorer.</li>
+  <li><strong>Games.</strong> Modern installs are large, and updates add more. Uninstall them through the game launcher.</li>
+  <li><strong>Apps and app data.</strong> Installed programs plus caches and project files they keep elsewhere. Use Installed apps or the app's own settings.</li>
+  <li><strong>OneDrive copies kept on the PC.</strong> Locally available files take space. Files On-Demand lets you free up space while the cloud copy stays. See <a href="https://support.microsoft.com/en-us/onedrive/save-disk-space-with-onedrive-files-on-demand-for-windows">Save disk space with OneDrive Files On-Demand</a>.</li>
+  <li><strong>Update leftovers.</strong> Windows.old, Windows Update cleanup files, and Delivery Optimization data. Windows removes Windows.old automatically 10 days after an upgrade; deleting it earlier through Temporary files is irreversible. See <a href="https://support.microsoft.com/en-us/windows/deployment/install-upgrade/delete-your-previous-version-of-windows">Delete your previous version of Windows</a>.</li>
+  <li><strong>System and reserved.</strong> Reserved storage, the page file, hibernation, and System Restore points. Windows manages these; do not delete them by hand.</li>
+  <li><strong>Developer and virtual workloads.</strong> Virtual machines, WSL and Docker disk images, emulators, and build caches. Shrink or remove them with the tool that created them.</li>
+</ul>
+
+<p>Not all of these can be deleted. Use the manager that owns each one.</p>
+
+<h2>Why the numbers do not match</h2>
+
+<p>Storage categories group data differently from folders, so folder totals and category totals rarely agree. File Explorer also shows Size, the logical size of files, and Size on disk, the space they actually occupy. Compressed, sparse, or cloud-backed files can differ, and protected locations may be skipped. Do not chase byte-for-byte agreement. Look for the same large culprit showing up in more than one place.</p>
+
+<h2>What not to delete</h2>
+
+<p>Leave WinSxS, System32, SysWOW64, <code>Windows\Installer</code>, Program Files, ProgramData as a whole, AppData as a whole, System Volume Information, <code>$Recycle.Bin</code>, Recovery, pagefile.sys, hiberfil.sys, swapfile.sys, and Windows.old alone. An unknown file in AppData is not automatically a cache; check the app's cleanup options first. Windows, apps, System Restore, and updates depend on these locations. Microsoft lists safe cleanup steps in <a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/free-up-drive-space-in-windows">Free up drive space in Windows</a>.</p>
+
+<h2>Windows 10 differences</h2>
+
+<p>Windows 10 uses the same ideas in an older layout. Storage is at <strong>Settings &gt; System &gt; Storage</strong>, with categories and a list of drives. File Explorer sorts with <strong>View &gt; Details</strong> and <strong>Size</strong>. Apps are listed under <strong>Settings &gt; Apps &gt; Apps &amp; features</strong>.</p>
+
+<p>Next, read <a href="/blog/c-drive-full-windows-11">what to do when the C drive is full</a>, <a href="/blog/free-up-disk-space-windows-11-safely">how to free up disk space safely</a>, and <a href="/blog/system-reserved-storage-windows-11">what System and reserved storage means</a>. You can browse more on the <a href="/blog">guides page</a>.</p>

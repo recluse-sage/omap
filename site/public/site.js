@@ -192,6 +192,52 @@
     }
   }
 
+  /* ---------- platform detection: smart download + download page ----------
+     Local checks only (no network, no storage). Runs before the modal
+     wiring so a link that falls back to /download never opens the prompt. */
+  function detectOs() {
+    var uaData = navigator.userAgentData;
+    var platform = String((uaData && uaData.platform) || navigator.platform || '');
+    var ua = String(navigator.userAgent || '');
+    var touchPoints = navigator.maxTouchPoints || 0;
+    if (/Android|iPhone|iPad|iPod|Windows Phone/i.test(ua)) return 'other';
+    if (/Windows/i.test(platform) || /Windows NT/i.test(ua)) return 'windows';
+    if (/Mac/i.test(platform) || /Macintosh|Mac OS X/i.test(ua)) {
+      // iPadOS asks for the desktop site and reports MacIntel with touch.
+      return touchPoints > 1 ? 'other' : 'mac';
+    }
+    return 'other';
+  }
+
+  var detectedOs = detectOs();
+
+  Array.prototype.forEach.call(doc.querySelectorAll('[data-smart-download]'), function (link) {
+    var label = link.querySelector('[data-smart-download-label]');
+    if (detectedOs === 'mac') {
+      link.setAttribute('href', '/Omap-1.0.0.dmg');
+      link.setAttribute('download', 'Omap-1.0.0.dmg');
+      if (label) label.textContent = 'Download for macOS';
+    } else if (detectedOs === 'windows') {
+      link.setAttribute('href', '/Omap-1.0.0-windows-x64.zip');
+      link.setAttribute('download', 'Omap-1.0.0-windows-x64.zip');
+      if (label) label.textContent = 'Download for Windows';
+    } else {
+      // Unknown, mobile, or Linux: open the chooser without the donation prompt.
+      link.setAttribute('href', '/download');
+      link.removeAttribute('download');
+      link.removeAttribute('data-download');
+      if (label) label.textContent = 'Choose your download';
+    }
+  });
+
+  var downloadCards = Array.prototype.slice.call(doc.querySelectorAll('[data-download-card]'));
+  if (downloadCards.length) {
+    var recommendedCard = detectedOs === 'mac' ? 'mac' : (detectedOs === 'windows' ? 'windows-x64' : null);
+    downloadCards.forEach(function (card) {
+      card.classList.toggle('is-recommended', recommendedCard !== null && card.getAttribute('data-download-card') === recommendedCard);
+    });
+  }
+
   /* ---------- support modal (home page only) ----------
      All ids, data attributes, endpoints, and payment semantics are
      preserved from the original inline script. */

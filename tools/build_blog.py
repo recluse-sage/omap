@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Build the Omap guides: article pages, the /blog index, and sitemap.xml.
+"""Build the Omap guides: article pages, the /blog index, /download, and sitemap.xml.
 
 Article bodies live in tools/blog/<slug>.html as plain HTML fragments.
 Run from the repo root: python3 tools/build_blog.py
 """
+import datetime
+import hashlib
 import html
 import json
 import pathlib
@@ -14,18 +16,30 @@ PUBLIC = ROOT / "site" / "public"
 BLOG_DIR = PUBLIC / "blog"
 SRC_DIR = ROOT / "tools" / "blog"
 BASE = "https://omap.selimabdulsalam.com"
-DATE = "2026-12-19"
-DATE_LABEL = "December 19, 2026"
+DATE_ORIGINAL = "2026-12-19"
+DATE_NEW = "2026-12-20"
 AUTHOR = "Selim Abdulsalam"
 AUTHOR_URL = "https://selimabdulsalam.com"
 REPO_URL = "https://github.com/recluse-sage/omap"
 LICENSE_URL = REPO_URL + "/blob/main/LICENSE"
-DMG = "/Omap-1.0.0.dmg"
+RELEASES_URL = REPO_URL + "/releases"
+DMG_NAME = "Omap-1.0.0.dmg"
+MAC_ZIP_NAME = "Omap-1.0.0-universal.zip"
+WIN_X64_NAME = "Omap-1.0.0-windows-x64.zip"
+WIN_ARM64_NAME = "Omap-1.0.0-windows-arm64.zip"
+DMG = "/" + DMG_NAME
+DOWNLOAD_PATH = "/download"
+DOWNLOAD_URL = BASE + DOWNLOAD_PATH
 THEME_LIGHT = "#f4f3ef"
 THEME_DARK = "#0c0c0e"
-OG_ALT = "Omap app icon and window on a dark field with the words: See where your disk space went."
+OG_ALT = "Omap app icon and a treemap window on a dark field with the words: See where your disk space went."
 COVER_W = 1400
 COVER_H = 840
+
+BLOG_TITLE = "Mac and Windows Storage Guides | Omap"
+BLOG_DESC = "Practical guides to disk space on macOS and Windows: find large files, clear caches, understand System Data and reserved storage, and free up space."
+DOWNLOAD_TITLE = "Download Omap for macOS and Windows | Omap"
+DOWNLOAD_DESC = "Download Omap 1.0.0 for macOS (Intel and Apple silicon) or Windows (x64 and ARM64). Tiny native disk space analyzer, free and open source."
 
 # Runs before first paint: sets the colour scheme from the stored choice or
 # the system preference and keeps the browser chrome colour in step.
@@ -40,96 +54,185 @@ THEME_SCRIPT = (
 )
 
 POSTS = [
+    # --- macOS guides (published 2026-12-19, refreshed for the cross-platform site) ---
     {
         "slug": "mac-storage-full-where-space-went",
-        "title": "Mac storage full? Where your space actually went",
-        "desc": "Mac storage full with no obvious cause? See where the space hides on macOS, which folders are safe to clear, and how to check it properly.",
+        "title": "Mac Storage Full? How to Free Up Space on a Mac | Omap",
+        "h1": "Mac storage full? Where your space went and how to free it up",
+        "desc": "Mac storage full or startup disk almost full? See where the space went on macOS, what is safe to clear, and how to free up storage space.",
         "tag": "Storage basics",
         "read": "7 min read",
+        "date": DATE_ORIGINAL,
+        "modified": DATE_NEW,
         "cover": "/images/blog/mac-storage-full-where-space-went.jpg",
         "cover_alt": "Cover illustration: a treemap of proportional blocks sized by disk usage, led by Photo Library at 1.21 GB, Client Work at 650 MB, Design Assets at 357 MB, and Archive at 199 MB.",
     },
     {
         "slug": "how-to-see-whats-taking-up-space-on-mac",
-        "title": "How to see what is taking up space on a Mac",
-        "desc": "Find large files and folders on macOS using Finder, Terminal, or a visual disk map. Simple steps, no cleanup subscription required.",
+        "title": "How to See What Is Taking Up Space on a Mac | Omap",
+        "desc": "See what is taking up space on a Mac: check Storage settings, sort folders in Finder, use Terminal, or scan a folder with a free visual disk map.",
         "tag": "How to",
         "read": "6 min read",
+        "date": DATE_ORIGINAL,
+        "modified": DATE_NEW,
         "cover": "/images/blog/how-to-see-whats-taking-up-space-on-mac.jpg",
         "cover_alt": "Cover illustration: a sketch of the Omap window with its tree sidebar, sortable list, and treemap linked and labelled Tree, List, and Map.",
     },
     {
         "slug": "free-daisydisk-alternatives-mac",
-        "title": "Free DaisyDisk alternatives for Mac, compared",
-        "desc": "A fair look at free macOS disk analyzers: Omap, OmniDiskSweeper, GrandPerspective, and Finder, plus what each one does well.",
+        "title": "Free Mac Disk Space Analyzer and DaisyDisk Alternatives",
+        "h1": "Free Mac disk space analyzers and DaisyDisk alternatives, compared",
+        "desc": "Compare free Mac disk space analyzers: Omap, OmniDiskSweeper, GrandPerspective, and Finder, plus WinDirStat and WizTree for Windows.",
         "tag": "Comparison",
         "read": "7 min read",
+        "date": DATE_ORIGINAL,
+        "modified": DATE_NEW,
         "cover": "/images/blog/free-daisydisk-alternatives-mac.jpg",
         "cover_alt": "Cover illustration: four comparison tiles for Omap, OmniDiskSweeper, GrandPerspective, and Finder, with the Omap tile highlighted in cobalt.",
         "table_label": "Quick comparison of free Mac disk analyzers",
     },
     {
         "slug": "how-to-find-large-files-on-mac",
-        "title": "How to find large files on a Mac without guessing",
-        "desc": "Three practical ways to find huge files and folders on a Mac, from Finder and Terminal to sorting a full disk map by size.",
+        "title": "How to Find Large Files on a Mac Without Guessing | Omap",
+        "desc": "Find large files on a Mac with Finder, Terminal, or a free disk map. See the largest files and folders, then check each one before you delete it.",
         "tag": "How to",
         "read": "5 min read",
+        "date": DATE_ORIGINAL,
+        "modified": DATE_NEW,
         "cover": "/images/blog/how-to-find-large-files-on-mac.jpg",
         "cover_alt": "Cover illustration: file size bars sorted largest first beside a terminal snippet searching for files over 500 MB.",
     },
     {
         "slug": "what-is-other-storage-on-mac",
-        "title": "What is Other or System Data storage on a Mac?",
-        "desc": "What the System Data or Other category in macOS storage settings actually contains, why it grows, and how to inspect it without guesswork.",
+        "title": "Other or System Data on Mac: What It Is and How to Clear It",
+        "h1": "Other storage or System Data on a Mac: what it is and how to clear it",
+        "desc": "What Other storage or System Data means in Mac storage settings, why it grows, and how to clear or reduce it safely without deleting the wrong files.",
         "tag": "Explainer",
         "read": "6 min read",
+        "date": DATE_ORIGINAL,
+        "modified": DATE_NEW,
         "cover": "/images/blog/what-is-other-storage-on-mac.jpg",
         "cover_alt": "Cover illustration: a storage bar with one segment labelled Other expanded into labelled blocks for Caches, Logs, Backups, and App Support.",
     },
     {
         "slug": "is-it-safe-to-delete-caches-on-mac",
-        "title": "Is it safe to delete caches on a Mac?",
-        "desc": "What ~/Library/Caches holds on macOS, which caches are safe to clear, and which files you should leave alone.",
+        "title": "Is It Safe to Clear Cache on a Mac? What You Can Delete",
+        "h1": "Is it safe to clear cache on a Mac? What you can safely delete",
+        "desc": "Which Mac caches are safe to clear, how to clear user caches on a MacBook Air or Pro, and which files to leave alone in ~/Library/Caches.",
         "tag": "Cleanup",
         "read": "6 min read",
+        "date": DATE_ORIGINAL,
+        "modified": DATE_NEW,
         "cover": "/images/blog/is-it-safe-to-delete-caches-on-mac.jpg",
         "cover_alt": "Cover illustration: a stack of folders under ~/Library/Caches split into what is safe to clear and what to keep.",
     },
     {
         "slug": "mac-memory-cleaner-vs-disk-space",
-        "title": "Why Mac memory cleaner apps won't fix a full disk",
-        "desc": "RAM and disk space are different problems. Why freeing memory will not create storage, and what to check when a Mac feels slow.",
+        "title": "Mac Memory Cleaner Apps Won't Fix a Full Disk | Omap",
+        "desc": "RAM and disk space are different. Why freeing memory will not create storage, how to tell a full disk from low memory, and what to check when a Mac feels slow.",
         "tag": "Explainer",
         "read": "5 min read",
+        "date": DATE_ORIGINAL,
+        "modified": DATE_NEW,
         "cover": "/images/blog/mac-memory-cleaner-vs-disk-space.jpg",
         "cover_alt": "Cover illustration: two separate panels labelled RAM and Disk, showing that memory and storage are different resources.",
     },
     {
         "slug": "free-space-on-small-ssd-mac",
-        "title": "How to free up space on a 128 GB or 256 GB Mac",
-        "desc": "A practical routine for Macs with 128 GB or 256 GB SSDs: find the hogs, clear safe files, move media off, and keep breathing room.",
+        "title": "How to Free Up Space on a MacBook Air or Pro (128 or 256 GB)",
+        "h1": "How to free up space on a 128 GB or 256 GB MacBook Air or Pro",
+        "desc": "A practical routine for 128 GB and 256 GB MacBook Air and MacBook Pro models: find the hogs, clear safe files, move media off, and keep free space.",
         "tag": "Routine",
         "read": "7 min read",
+        "date": DATE_ORIGINAL,
+        "modified": DATE_NEW,
         "cover": "/images/blog/free-space-on-small-ssd-mac.jpg",
         "cover_alt": "Cover illustration: drive capacity bars for 128 GB and 256 GB Macs with a clearly marked block of free space kept aside.",
     },
     {
         "slug": "what-is-taking-up-space-in-library-folder-mac",
-        "title": "What is taking up space in the Library folder on a Mac?",
-        "desc": "A tour of the hidden ~/Library folder on macOS: which folders get big, which ones to leave alone, and how to see their sizes.",
+        "title": "Mac Library Folder Taking Up Space? What to Keep and Delete",
+        "desc": "A tour of the hidden ~/Library folder on a Mac: which folders get big, which caches and app data are safe to clear, and which to leave alone.",
         "tag": "Explainer",
         "read": "6 min read",
+        "date": DATE_ORIGINAL,
+        "modified": DATE_NEW,
         "cover": "/images/blog/what-is-taking-up-space-in-library-folder-mac.jpg",
         "cover_alt": "Cover illustration: a folder tree of the hidden ~/Library folder branching into Caches, Application Support, Containers, Group Containers, and Logs, with size bars.",
     },
     {
         "slug": "visual-disk-usage-treemap-mac",
-        "title": "How a disk usage treemap helps you clean up a Mac",
-        "desc": "Colour-coded blocks sized by real disk usage make a full drive easy to read. How to read a treemap and avoid deleting the wrong thing.",
+        "title": "Disk Usage Treemap on Mac: How to Read a Disk Space Map",
+        "h1": "Disk usage treemap on a Mac: how to read a disk space map",
+        "desc": "What a disk usage treemap shows on a Mac, how to read the blocks, and how a visual disk map helps you find large folders before you delete anything.",
         "tag": "How to",
         "read": "5 min read",
+        "date": DATE_ORIGINAL,
+        "modified": DATE_NEW,
         "cover": "/images/blog/visual-disk-usage-treemap-mac.jpg",
         "cover_alt": "Cover illustration: a close-up treemap with one selected block outlined and linked to its row, with the note that area equals disk usage.",
+    },
+    # --- Windows guides (published 2026-12-20) ---
+    {
+        "slug": "c-drive-full-windows-11",
+        "title": "C Drive Full on Windows 11? See What Is Using Space | Omap",
+        "h1": "C drive full on Windows 11: what is taking up space and how to fix it",
+        "desc": "Find out what is filling the C drive on Windows 11, what is safe to remove, and how to free space with Storage, Disk Cleanup, and Storage Sense.",
+        "tag": "Windows",
+        "read": "7 min read",
+        "date": DATE_NEW,
+        "modified": DATE_NEW,
+        "cover": "/images/blog/c-drive-full-windows-11.jpg",
+        "cover_alt": "Cover illustration: a full C: drive diagram with System and reserved, apps, and personal folder blocks, and a folder tree finding the biggest space users.",
+    },
+    {
+        "slug": "free-up-disk-space-windows-11-safely",
+        "title": "How to Free Up Disk Space on Windows 11 Safely | Omap",
+        "h1": "How to free up disk space on Windows 11 safely",
+        "desc": "Free up disk space on Windows 11 without deleting the wrong files. Safe steps with Storage, Cleanup recommendations, Storage Sense, Disk Cleanup, and OneDrive.",
+        "tag": "Windows",
+        "read": "7 min read",
+        "date": DATE_NEW,
+        "modified": DATE_NEW,
+        "cover": "/images/blog/free-up-disk-space-windows-11-safely.jpg",
+        "cover_alt": "Cover illustration: a Windows 11 storage checklist showing temporary files, apps, Downloads, and OneDrive blocks being cleared safely.",
+    },
+    {
+        "slug": "what-is-taking-up-space-on-my-pc-windows",
+        "title": "What Is Taking Up Space on My PC? How to See It on Windows",
+        "h1": "What is taking up space on my PC? How to see it on Windows 11 and 10",
+        "desc": "See what is taking up space on your PC in Windows 11 and 10. Use Storage settings, File Explorer, and a folder-size map to find large files and folders.",
+        "tag": "Windows",
+        "read": "6 min read",
+        "date": DATE_NEW,
+        "modified": DATE_NEW,
+        "cover": "/images/blog/what-is-taking-up-space-on-my-pc-windows.jpg",
+        "cover_alt": "Cover illustration: a Windows PC folder map with large blocks for Windows, apps, games, and media, shown as a tree, list, and treemap.",
+    },
+    {
+        "slug": "system-reserved-storage-windows-11",
+        "title": "System and Reserved Storage on Windows 11: What It Is",
+        "h1": "System and reserved storage on Windows 11: what it is and how to reduce it",
+        "desc": "Learn what System & reserved storage means on Windows 11, what is safe to reduce, and which system files you should never delete.",
+        "tag": "Windows",
+        "read": "6 min read",
+        "date": DATE_NEW,
+        "modified": DATE_NEW,
+        "cover": "/images/blog/system-reserved-storage-windows-11.jpg",
+        "cover_alt": "Cover illustration: a layered System and reserved storage stack showing Windows, reserved space, update files, and restore points, with a lock.",
+    },
+    {
+        "slug": "disk-cleanup-vs-storage-sense-windows-11",
+        "title": "Disk Cleanup vs Storage Sense on Windows 11 | Omap",
+        "h1": "Disk Cleanup vs Storage Sense on Windows 11: what each clears and what it misses",
+        "desc": "Disk Cleanup vs Storage Sense on Windows 11: what each tool removes, when to use Clean up system files, and what both tools miss.",
+        "tag": "Windows",
+        "read": "6 min read",
+        "date": DATE_NEW,
+        "modified": DATE_NEW,
+        "cover": "/images/blog/disk-cleanup-vs-storage-sense-windows-11.jpg",
+        "cover_alt": "Cover illustration: a side-by-side comparison of Disk Cleanup as a manual tool and Storage Sense as an automatic tool on Windows 11.",
+        "table_label": "Disk Cleanup and Storage Sense compared",
     },
 ]
 
@@ -145,6 +248,7 @@ SPRITE = """<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.4A8.3 8.3 0 0 1 9.6 4 8.3 8.3 0 1 0 20 14.4Z"/></symbol>
   <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
   <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="m8.2 12.3 2.6 2.6 5-5.4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4.2 4.2L18.5 7.5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.4v2"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.6 5.2 6.1v5.3c0 4.2 2.7 7.3 6.8 9 4.1-1.7 6.8-4.8 6.8-9V6.1L12 3.6Z"/><path d="m9.1 12 2.1 2.1 3.9-4"/></symbol>
@@ -161,6 +265,7 @@ SPRITE = """<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2.2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
   <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3.5V7M14 3.5V7M10 17v3.5M14 17v3.5M3.5 10H7M3.5 14H7M17 10h3.5M17 14h3.5"/></symbol>
   <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="10.5" rx="1.8"/><path d="M2.2 18.6h19.6l-2.3-3.6H4.5l-2.3 3.6Z"/></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24"><path d="M4 6.3 11 5.3v6.1H4V6.3ZM12.5 5.1 20 4v7.4h-7.5V5.1ZM4 12.7h7v6.1l-7-1V12.7ZM12.5 12.7H20V20l-7.5-1.1V12.7Z"/></symbol>
 </svg>"""
 
 
@@ -169,8 +274,24 @@ def icon(name, extra=""):
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-{name}"/></svg>'
 
 
-def nav(guides_current=False):
-    guide_attr = ' aria-current="page"' if guides_current else ""
+def heading(post):
+    """Visible heading: the dedicated h1 when present, otherwise the title
+    without the search suffix."""
+    return post.get("h1") or re.sub(r"\s*\|\s*Omap\s*$", "", post["title"])
+
+
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def date_label(iso):
+    year, month, day = (int(part) for part in iso.split("-"))
+    return f"{MONTHS[month - 1]} {day}, {year}"
+
+
+def nav(current=None):
+    def cur(name):
+        return ' aria-current="page"' if current == name else ""
+
     return f"""<header class="site-header">
   <div class="wrap nav-in">
     <a class="brand" href="/" aria-label="Omap home">
@@ -178,8 +299,9 @@ def nav(guides_current=False):
       <span>Omap</span>
     </a>
     <nav class="nav-menu" aria-label="Main">
-      <a class="nav-item nav-item--home" href="/">{icon("home")}<span>Home</span></a>
-      <a class="nav-item nav-item--guides" href="/blog"{guide_attr} aria-label="Guides">{icon("book")}<span>Guides</span></a>
+      <a class="nav-item nav-item--home" href="/"{cur("home")}>{icon("home")}<span>Home</span></a>
+      <a class="nav-item nav-item--guides" href="/blog"{cur("guides")} aria-label="Guides">{icon("book")}<span>Guides</span></a>
+      <a class="nav-item nav-item--download" href="/download"{cur("download")} aria-label="Download Omap">{icon("download")}<span>Download</span></a>
       <a class="nav-item hide-md" href="/#features">Features</a>
       <a class="nav-item hide-md" href="/#faq">FAQ</a>
       <a class="nav-item nav-item--support" href="/#support">Support</a>
@@ -209,18 +331,18 @@ def footer(current=""):
           <img src="/favicon.svg" width="27" height="27" alt="">
           <span>Omap</span>
         </a>
-        <p>&copy; 2026 <a href="{AUTHOR_URL}" rel="noopener">{AUTHOR}</a>. Built with Objective-C and AppKit. No cookies, no tracking.</p>
+        <p>&copy; 2026 <a href="{AUTHOR_URL}" rel="noopener">{AUTHOR}</a>. Built natively for macOS and Windows. No cookies, no tracking.</p>
       </div>
       <nav class="footer-keys" aria-label="Footer actions">
         <a class="key key--neutral key--sm" href="/"{cur("home")}>{icon("home")}<span>Home</span></a>
         <a class="key key--neutral key--sm" href="/blog"{cur("guides")}>{icon("book")}<span>Guides</span></a>
-        <a class="key key--neutral key--sm" href="{DMG}" download="Omap-1.0.0.dmg">{icon("download")}<span>Download</span></a>
+        <a class="key key--neutral key--sm" href="{DOWNLOAD_PATH}"{cur("download")}>{icon("download")}<span>Download</span></a>
         <a class="key key--neutral key--sm" href="/#support">{icon("heart")}<span>Support</span></a>
         <a class="key key--star key--sm" href="{REPO_URL}" rel="noopener" aria-label="Star on GitHub">{icon("star")}<span>Star on GitHub</span></a>
       </nav>
     </div>
     <div class="footer-bottom">
-      <p class="footer-facts"><span>macOS 10.11 or later</span><span>Intel + Apple silicon</span><span>1 MB download</span><span>MIT licence</span></p>
+      <p class="footer-facts"><span>macOS 10.11 or later</span><span>Windows 10 or 11</span><span>Intel, Apple silicon, x64 &amp; ARM64</span><span>MIT licence</span></p>
       <nav class="footer-legal" aria-label="Legal and source">
         <a href="{LICENSE_URL}" rel="noopener">{icon("doc")}License</a>
         <a href="/privacy"{cur("privacy")}>{icon("shield")}Privacy</a>
@@ -233,9 +355,9 @@ def footer(current=""):
 
 CTA = f"""<section class="article-cta panel" aria-label="Download Omap">
   <h2>See what is actually using your disk.</h2>
-  <p>Omap is a tiny native macOS disk analyzer: a folder tree, a sortable list, and a colour-coded treemap in one window. Free, open source, and under a megabyte.</p>
-  <a class="key key--paper key--lg" href="{DMG}" download="Omap-1.0.0.dmg">{icon("download")}<span>Download for macOS</span></a>
-  <p class="cta-fine">macOS 10.11 or later &middot; Intel and Apple silicon &middot; MIT licence</p>
+  <p>Omap is a tiny native disk analyzer for macOS and Windows: a folder tree, a sortable list, and a colour-coded treemap in one window. Free, open source, and under a megabyte.</p>
+  <a class="key key--paper key--lg" href="{DOWNLOAD_PATH}">{icon("download")}<span>Download Omap</span></a>
+  <p class="cta-fine">macOS 10.11+ or Windows 10/11 &middot; Intel, Apple silicon, x64 &amp; ARM64 &middot; MIT licence</p>
 </section>"""
 
 
@@ -314,34 +436,257 @@ def wrap_tables(fragment, label):
     return re.sub(r"<table>(.*?)</table>", repl, fragment, flags=re.S)
 
 
+def format_size(count):
+    if count >= 1_000_000:
+        value = f"{count / 1_000_000:.1f}".rstrip("0").rstrip(".")
+        return f"{value} MB"
+    if count >= 1000:
+        return f"{round(count / 1000)} KB"
+    return f"{count} bytes"
+
+
+def file_facts(name):
+    """Size and SHA-256 of a file actually present in site/public, else None."""
+    path = PUBLIC / name
+    if not path.is_file():
+        return None
+    digest = hashlib.sha256()
+    size = 0
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(block)
+            size += len(block)
+    return {"name": name, "size": format_size(size), "sha256": digest.hexdigest()}
+
+
+def download_page():
+    files = {
+        "dmg": file_facts(DMG_NAME),
+        "mac_zip": file_facts(MAC_ZIP_NAME),
+        "win_x64": file_facts(WIN_X64_NAME),
+        "win_arm64": file_facts(WIN_ARM64_NAME),
+    }
+
+    def facts_line(facts, kind):
+        if not facts:
+            return ""
+        return (
+            f'\n        <p class="dl-files"><span>{kind}</span><span>{facts["size"]}</span>'
+            '<a href="#checksums">SHA-256</a></p>'
+        )
+
+    def recommended(label):
+        return (
+            '<p class="dl-rec" data-recommended-label>'
+            + icon("check-circle")
+            + f"<span>{label}</span></p>"
+        )
+
+    def reqs(items):
+        rows = "".join(f"<li>{icon('check')}<span>{item}</span></li>" for item in items)
+        return f'<ul class="dl-reqs">{rows}</ul>'
+
+    mac_zip = files["mac_zip"]
+    alt_zip = (
+        '<p class="dl-alt">Prefer a plain archive? '
+        f'<a href="/{MAC_ZIP_NAME}" download="{MAC_ZIP_NAME}">Universal ZIP</a>'
+        + (f' ({mac_zip["size"]})' if mac_zip else "")
+        + "</p>"
+    )
+
+    mac_card = f"""<section class="dl-card" data-download-card="mac" aria-labelledby="dl-mac-title">
+      {recommended("Recommended for your Mac")}
+      <div class="dl-card-head">
+        <h2 id="dl-mac-title">{icon("laptop")}<span>macOS</span></h2>
+        <p class="dl-sub">Universal: Intel + Apple silicon</p>
+      </div>
+      {reqs(["macOS 10.11 El Capitan or later on Intel", "macOS 11 Big Sur or later on Apple silicon"])}
+      <div class="dl-actions">
+        <a class="key key--primary key--lg" href="{DMG}" download="{DMG_NAME}">{icon("download")}<span>Download for macOS</span></a>{facts_line(files["dmg"], "DMG")}
+      </div>
+      {alt_zip}
+      <div class="dl-note">
+        <h3>Install</h3>
+        <p>Open the DMG and drag Omap to Applications. Omap is ad-hoc signed, not notarized: on first launch, right-click Omap, choose Open, then click Open again.</p>
+      </div>
+    </section>"""
+
+    win_x64_card = f"""<section class="dl-card" data-download-card="windows-x64" aria-labelledby="dl-win-x64-title">
+      {recommended("Recommended for your Windows PC")}
+      <div class="dl-card-head">
+        <h2 id="dl-win-x64-title">{icon("windows")}<span>Windows x64</span></h2>
+        <p class="dl-sub">Intel and AMD</p>
+      </div>
+      {reqs(["64-bit Windows 10 or Windows 11"])}
+      <div class="dl-actions">
+        <a class="key key--primary key--lg" href="/{WIN_X64_NAME}" download="{WIN_X64_NAME}">{icon("download")}<span>Download for Windows (x64)</span></a>{facts_line(files["win_x64"], "ZIP")}
+      </div>
+      <div class="dl-note">
+        <h3>Install</h3>
+        <p>Portable app. Unzip <code>Omap.exe</code> and run it. Unsigned for now, so SmartScreen may show More info, then Run anyway. No installer or runtime needed.</p>
+      </div>
+    </section>"""
+
+    win_arm64_card = f"""<section class="dl-card" data-download-card="windows-arm64" aria-labelledby="dl-win-arm64-title">
+      {recommended("Recommended for your Windows PC")}
+      <div class="dl-card-head">
+        <h2 id="dl-win-arm64-title">{icon("windows")}<span>Windows ARM64</span></h2>
+        <p class="dl-sub">Snapdragon and similar</p>
+      </div>
+      {reqs(["Windows 11 on ARM"])}
+      <div class="dl-actions">
+        <a class="key key--primary key--lg" href="/{WIN_ARM64_NAME}" download="{WIN_ARM64_NAME}">{icon("download")}<span>Download for Windows (ARM64)</span></a>{facts_line(files["win_arm64"], "ZIP")}
+      </div>
+      <div class="dl-note">
+        <h3>Good to know</h3>
+        <p>Native ARM64 build. The x64 build also runs under Windows emulation on ARM.</p>
+      </div>
+    </section>"""
+
+    present = [facts for facts in files.values() if facts]
+    missing = [name for name, facts in ((DMG_NAME, files["dmg"]), (MAC_ZIP_NAME, files["mac_zip"]), (WIN_X64_NAME, files["win_x64"]), (WIN_ARM64_NAME, files["win_arm64"])) if not facts]
+
+    if present:
+        rows = "\n".join(
+            f'        <tr><td><code>{item["name"]}</code></td><td class="num">{item["size"]}</td>'
+            f'<td><code class="hash">{item["sha256"]}</code></td></tr>'
+            for item in present
+        )
+        tail = (
+            f'\n  <p class="dl-checksum-note">Every build and its checksums are also listed on the '
+            f'<a href="{RELEASES_URL}" rel="noopener">GitHub releases page</a>.</p>'
+            if missing else ""
+        )
+        checksums = f"""<p class="dl-checksum-note">SHA-256 checksums for version 1.0.0, computed from the files served on this page.</p>
+  <div class="table-wrap" role="region" aria-label="Download file sizes and SHA-256 checksums" tabindex="0">
+    <table class="checksum-table">
+      <thead>
+        <tr><th scope="col">File</th><th scope="col">Size</th><th scope="col">SHA-256</th></tr>
+      </thead>
+      <tbody>
+{rows}
+      </tbody>
+    </table>
+  </div>{tail}"""
+    else:
+        checksums = (
+            '<p class="dl-checksum-note">File sizes and SHA-256 checksums are published with each release. '
+            f'<a href="{RELEASES_URL}" rel="noopener">See the Omap releases on GitHub</a> for the current builds.</p>'
+        )
+
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": DOWNLOAD_URL + "#webpage",
+                "url": DOWNLOAD_URL,
+                "name": DOWNLOAD_TITLE,
+                "description": DOWNLOAD_DESC,
+                "inLanguage": "en",
+                "isPartOf": {"@type": "WebSite", "@id": BASE + "/#website", "name": "Omap", "url": BASE + "/"},
+                "about": {
+                    "@type": "SoftwareApplication",
+                    "@id": BASE + "/#app",
+                    "name": "Omap",
+                    "operatingSystem": "macOS 10.11 or later, Windows 10 or 11",
+                    "applicationCategory": "UtilitiesApplication",
+                    "softwareVersion": "1.0.0",
+                    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                    "license": "https://opensource.org/licenses/MIT",
+                    "author": {"@type": "Person", "name": AUTHOR, "url": AUTHOR_URL},
+                },
+                "breadcrumb": {"@id": DOWNLOAD_URL + "#breadcrumb"},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": DOWNLOAD_URL + "#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Omap", "item": BASE + "/"},
+                    {"@type": "ListItem", "position": 2, "name": "Download", "item": DOWNLOAD_URL},
+                ],
+            },
+        ],
+    }
+
+    page = head(DOWNLOAD_TITLE, DOWNLOAD_DESC, DOWNLOAD_URL, ld, "website")
+    page += nav("download")
+    page += f"""<main id="main">
+  <div class="wrap download-head">
+    <h1>Download Omap.</h1>
+    <p class="lede">Same tiny app, native on your Mac or PC. Pick the version for your machine.</p>
+    <p class="download-version"><span>Version 1.0.0</span><span>Free and open source</span><span>MIT licence</span></p>
+  </div>
+
+  <div class="wrap download-grid">
+    {mac_card}
+    {win_x64_card}
+    {win_arm64_card}
+  </div>
+
+  <div class="wrap download-info">
+    <section class="download-choose" aria-labelledby="which-file-title">
+      <h2 id="which-file-title">Which file do I need?</h2>
+      <dl class="choose-list">
+        <div><dt>Mac</dt><dd>Always the universal macOS DMG. One download covers Intel and Apple silicon; there is no separate Apple silicon build.</dd></div>
+        <div><dt>Windows on Intel or AMD</dt><dd>Use the x64 ZIP.</dd></div>
+        <div><dt>Windows on ARM</dt><dd>Use the ARM64 ZIP for a native build, or the x64 ZIP, which also runs under Windows emulation on ARM.</dd></div>
+        <div><dt>Not sure which PC you have?</dt><dd>Open Settings &gt; System &gt; About and check System type. On a Mac, choose Apple menu &gt; About This Mac.</dd></div>
+      </dl>
+    </section>
+
+    <section class="download-checksums" id="checksums" aria-labelledby="checksums-title">
+      <h2 id="checksums-title">Checksums</h2>
+      {checksums}
+    </section>
+  </div>
+
+  <section class="wrap download-help" aria-label="Support and source">
+    <a class="key key--neutral key--sm" href="/#support">{icon("heart")}<span>Support Omap</span></a>
+    <a class="key key--neutral key--sm" href="{REPO_URL}" rel="noopener">{icon("code")}<span>Source on GitHub</span></a>
+  </section>
+</main>
+{footer("download")}
+<script src="/site.js" defer></script>
+</body>
+</html>
+"""
+    return page
+
+
 def build():
     BLOG_DIR.mkdir(parents=True, exist_ok=True)
+    missing_bodies = [post["slug"] for post in POSTS if not (SRC_DIR / (post["slug"] + ".html")).exists()]
+    if missing_bodies:
+        raise SystemExit("missing article bodies: " + ", ".join(missing_bodies))
+
     sitemap_urls = [
-        (BASE + "/", "weekly", "1.0"),
-        (BASE + "/blog", "weekly", "0.8"),
+        (BASE + "/", "weekly", "1.0", DATE_NEW),
+        (DOWNLOAD_URL, "weekly", "0.9", DATE_NEW),
+        (BASE + "/blog", "weekly", "0.8", DATE_NEW),
     ]
 
     for idx, post in enumerate(POSTS):
         slug = post["slug"]
-        body_file = SRC_DIR / (slug + ".html")
-        if not body_file.exists():
-            raise SystemExit("missing article body: " + str(body_file))
-        body = body_file.read_text().strip()
+        body = (SRC_DIR / (slug + ".html")).read_text().strip()
         if post.get("table_label"):
             body = wrap_tables(body, post["table_label"])
         canonical = f"{BASE}/blog/{slug}"
         cover_abs = BASE + post["cover"]
         words = plain_words(body)
+        title_text = heading(post)
+        published = post.get("date", DATE_NEW)
+        modified = post.get("modified", published)
         ld = {
             "@context": "https://schema.org",
             "@graph": [
                 {
                     "@type": "Article",
                     "@id": canonical + "#article",
-                    "headline": post["title"],
+                    "headline": title_text,
                     "description": post["desc"],
-                    "datePublished": DATE,
-                    "dateModified": DATE,
+                    "datePublished": published,
+                    "dateModified": modified,
                     "inLanguage": "en",
                     "wordCount": words,
                     "articleSection": post["tag"],
@@ -360,7 +705,7 @@ def build():
                     "itemListElement": [
                         {"@type": "ListItem", "position": 1, "name": "Omap", "item": BASE + "/"},
                         {"@type": "ListItem", "position": 2, "name": "Guides", "item": BASE + "/blog"},
-                        {"@type": "ListItem", "position": 3, "name": post["title"], "item": canonical},
+                        {"@type": "ListItem", "position": 3, "name": title_text, "item": canonical},
                     ],
                 },
             ],
@@ -369,15 +714,17 @@ def build():
         related_html = "\n".join(
             f'      <li><a href="/blog/{r["slug"]}">\n'
             f'        <span class="thumb"><img src="{r["cover"]}" width="{COVER_W}" height="{COVER_H}" loading="lazy" decoding="async" alt=""></span>\n'
-            f'        <span class="r-text"><span class="r-title">{html.escape(r["title"])}</span>'
+            f'        <span class="r-text"><span class="r-title">{html.escape(heading(r))}</span>'
             f'<span class="r-meta">{html.escape(r["tag"])} &middot; {r["read"]}</span></span>\n'
             f'        {icon("arrow-up-right")}\n'
             f"      </a></li>"
             for r in related
         )
-        extra = f'<meta property="article:published_time" content="{DATE}">\n'
+        extra = f'<meta property="article:published_time" content="{published}">\n'
+        if modified != published:
+            extra += f'<meta property="article:modified_time" content="{modified}">\n'
         page = head(
-            f'{post["title"]} | Omap Guides',
+            post["title"],
             post["desc"],
             canonical,
             ld,
@@ -398,12 +745,12 @@ def build():
   <div class="post">
     <article>
       <header class="post-head">
-        <h1>{html.escape(post["title"])}</h1>
+        <h1>{html.escape(title_text)}</h1>
         <p class="post-dek">{html.escape(post["desc"])}</p>
         <p class="post-meta">
           <span class="byline">By <a href="{AUTHOR_URL}" rel="noopener">{AUTHOR}</a></span>
           <span class="dot" aria-hidden="true">&middot;</span>
-          <span class="meta-item">{icon("calendar")}<time datetime="{DATE}">{DATE_LABEL}</time></span>
+          <span class="meta-item">{icon("calendar")}<time datetime="{published}">{date_label(published)}</time></span>
           <span class="dot" aria-hidden="true">&middot;</span>
           <span class="meta-item">{icon("clock")}{post["read"]}</span>
         </p>
@@ -434,7 +781,7 @@ def build():
 </html>
 """
         (BLOG_DIR / (slug + ".html")).write_text(page)
-        sitemap_urls.append((canonical, "monthly", "0.7"))
+        sitemap_urls.append((canonical, "monthly", "0.7", modified))
 
     # blog index
     rows = []
@@ -445,7 +792,7 @@ def build():
             f'        <figure class="thumb"><img src="{post["cover"]}" width="{COVER_W}" height="{COVER_H}" loading="lazy" decoding="async" alt="{html.escape(post["cover_alt"], quote=True)}"></figure>\n'
             f'        <div class="post-row-body">\n'
             f'          <p class="post-meta"><span class="tag">{html.escape(post["tag"])}</span><span class="sep" aria-hidden="true">/</span><span>{post["read"]}</span></p>\n'
-            f'          <h2>{html.escape(post["title"])}</h2>\n'
+            f'          <h2>{html.escape(heading(post))}</h2>\n'
             f'          <p class="post-desc">{html.escape(post["desc"])}</p>\n'
             f'        </div>\n'
             f'        {icon("arrow-up-right", "row-arrow")}\n'
@@ -457,7 +804,7 @@ def build():
         "@type": "Blog",
         "@id": BASE + "/blog#blog",
         "name": "Omap Guides",
-        "description": "Practical guides to disk space on macOS: find large files, clear caches safely, understand System Data, and pick a free disk analyzer.",
+        "description": BLOG_DESC,
         "url": BASE + "/blog",
         "inLanguage": "en",
         "publisher": {"@type": "Organization", "name": "Omap"},
@@ -465,27 +812,22 @@ def build():
         "blogPost": [
             {
                 "@type": "BlogPosting",
-                "headline": p["title"],
+                "headline": heading(p),
                 "url": f"{BASE}/blog/{p['slug']}",
-                "datePublished": DATE,
+                "datePublished": p["date"],
+                "dateModified": p.get("modified", p["date"]),
                 "image": BASE + p["cover"],
                 "author": {"@type": "Person", "name": AUTHOR, "url": AUTHOR_URL},
             }
             for p in POSTS
         ],
     }
-    blog = head(
-        "Guides for a full Mac | Omap",
-        "Practical guides to disk space on macOS: find large files, clear caches safely, understand System Data, and pick a free disk analyzer.",
-        BASE + "/blog",
-        blog_ld,
-        "website",
-    )
-    blog += nav(guides_current=True)
+    blog = head(BLOG_TITLE, BLOG_DESC, BASE + "/blog", blog_ld, "website")
+    blog += nav("guides")
     blog += f"""<main id="main">
   <div class="wrap page-head">
-    <h1>Guides for a full Mac.</h1>
-    <p class="lede">Plain answers to the questions that show up when storage runs low: what is using the space, what is safe to clear, and how to keep it that way.</p>
+    <h1>Guides for a full disk.</h1>
+    <p class="lede">Plain answers for macOS and Windows: what is using the space, what is safe to clear, and how to keep it that way.</p>
   </div>
   <div class="wrap">
     <ul class="post-list" role="list">
@@ -494,9 +836,9 @@ def build():
     <section class="index-cta panel" aria-label="Download Omap">
       <div>
         <h2>Skip the guesswork.</h2>
-        <p>Omap shows every folder as a tree, a list, and a colour-coded map. Free and under a megabyte.</p>
+        <p>Omap shows every folder as a tree, a list, and a colour-coded map on macOS and Windows. Free and under a megabyte.</p>
       </div>
-      <a class="key key--paper key--lg" href="{DMG}" download="Omap-1.0.0.dmg">{icon("download")}<span>Download for macOS</span></a>
+      <a class="key key--paper key--lg" href="{DOWNLOAD_PATH}">{icon("download")}<span>Download Omap</span></a>
     </section>
   </div>
 </main>
@@ -506,22 +848,24 @@ def build():
 </html>
 """
     (PUBLIC / "blog.html").write_text(blog)
-    sitemap_urls.append((BASE + "/privacy", "yearly", "0.3"))
-    sitemap_urls.append((BASE + "/terms", "yearly", "0.3"))
+    sitemap_urls.append((BASE + "/privacy", "yearly", "0.3", DATE_NEW))
+    sitemap_urls.append((BASE + "/terms", "yearly", "0.3", DATE_NEW))
+
+    (PUBLIC / "download.html").write_text(download_page())
 
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for loc, freq, prio in sitemap_urls:
+    for loc, freq, prio, lastmod in sitemap_urls:
         lines += [
             "  <url>",
             f"    <loc>{loc}</loc>",
-            f"    <lastmod>{DATE}</lastmod>",
+            f"    <lastmod>{lastmod}</lastmod>",
             f"    <changefreq>{freq}</changefreq>",
             f"    <priority>{prio}</priority>",
             "  </url>",
         ]
     lines.append("</urlset>")
     (PUBLIC / "sitemap.xml").write_text("\n".join(lines) + "\n")
-    print(f"built {len(POSTS)} posts, blog index, and sitemap with {len(sitemap_urls)} URLs")
+    print(f"built {len(POSTS)} posts, blog index, download page, and sitemap with {len(sitemap_urls)} URLs")
 
 
 if __name__ == "__main__":

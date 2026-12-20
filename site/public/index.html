@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Omap: free macOS disk space analyzer</title>
-<meta name="description" content="Omap is a tiny, free macOS disk space analyzer and a lightweight alternative to DaisyDisk and OmniDiskSweeper. See what fills your drive.">
+<title>Omap: free disk space analyzer for Mac and Windows</title>
+<meta name="description" content="Omap is a tiny native disk space analyzer for macOS and Windows. See what is filling your drive with a folder tree, sortable list, and colour-coded map.">
 <meta name="author" content="Selim Abdulsalam">
 <meta name="robots" content="index,follow">
 <meta name="color-scheme" content="light dark">
@@ -23,17 +23,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Omap">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Omap: free macOS disk space analyzer">
-<meta property="og:description" content="See what is filling your Mac with a folder tree, a sortable list, and a colour-coded map. Free, open source, and tiny.">
+<meta property="og:title" content="Omap: free disk space analyzer for Mac and Windows">
+<meta property="og:description" content="See what is filling your drive on macOS or Windows with a folder tree, a sortable list, and a colour-coded map. Free, open source, and under a megabyte.">
 <meta property="og:url" content="https://omap.selimabdulsalam.com/">
 <meta property="og:image" content="https://omap.selimabdulsalam.com/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Omap icon and a treemap window on a dark field with the words: See where your disk space went. Tiny native macOS disk analyzer.">
+<meta property="og:image:alt" content="Omap app icon and a treemap window on a dark field with the words: See where your disk space went.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Omap: free macOS disk space analyzer">
-<meta name="twitter:description" content="See what is filling your Mac with a folder tree, a sortable list, and a colour-coded map. Free and open source.">
+<meta name="twitter:title" content="Omap: free disk space analyzer for Mac and Windows">
+<meta name="twitter:description" content="A tiny native disk space analyzer for macOS and Windows, with a folder tree, sortable list, and colour-coded map. Free and open source.">
 <meta name="twitter:image" content="https://omap.selimabdulsalam.com/og.jpg">
 <script type="application/ld+json">
 {
@@ -43,23 +43,31 @@
       "@type": "SoftwareApplication",
       "@id": "https://omap.selimabdulsalam.com/#app",
       "name": "Omap",
-      "description": "A tiny native macOS disk space analyzer and lightweight alternative to DaisyDisk and OmniDiskSweeper, with a folder tree, a sortable file list, and a colour-coded treemap.",
-      "operatingSystem": "macOS 10.11 or later",
+      "description": "A tiny native disk space analyzer for macOS and Windows, with a folder tree, a sortable list, and a colour-coded treemap.",
+      "operatingSystem": "macOS 10.11 or later, Windows 10 or 11",
       "applicationCategory": "UtilitiesApplication",
       "softwareVersion": "1.0.0",
-      "downloadUrl": "https://omap.selimabdulsalam.com/Omap-1.0.0.dmg",
+      "downloadUrl": "https://omap.selimabdulsalam.com/download",
       "installUrl": "https://omap.selimabdulsalam.com/",
       "screenshot": "https://omap.selimabdulsalam.com/screenshot.png",
       "image": "https://omap.selimabdulsalam.com/og.jpg",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
       "license": "https://opensource.org/licenses/MIT",
-      "author": { "@type": "Person", "name": "Selim Abdulsalam", "url": "https://selimabdulsalam.com" },
+      "author": {
+        "@type": "Person",
+        "name": "Selim Abdulsalam",
+        "url": "https://selimabdulsalam.com"
+      },
       "featureList": [
         "Folder tree sidebar",
         "Sortable list of folders and files",
         "Colour-coded treemap",
-        "Reveal in Finder and Move to Trash",
-        "No telemetry, accounts, or ads"
+        "Reveal in Finder or File Explorer, and move items to Trash or Recycle Bin",
+        "Native apps for macOS and Windows, with no telemetry, accounts, or ads"
       ]
     },
     {
@@ -69,27 +77,50 @@
         {
           "@type": "Question",
           "name": "Is Omap really free?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The source code is MIT licensed and the app has no paid tier, ads, or account. If it saves you time, you can leave a tip on this page, but nothing in the app is locked behind a payment." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The source code is MIT licensed and the app has no paid tier, ads, or account. If it saves you time, you can leave a tip on this page, but nothing in the app is locked behind a payment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Omap work on both Mac and Windows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Omap is a native app on both: macOS 10.11 or later on Intel and Apple silicon, and Windows 10 or 11 on x64 and ARM64. It is the same free app on each platform, with a folder tree, a sortable list, and a colour-coded map."
+          }
         },
         {
           "@type": "Question",
           "name": "Will it ask for access to my photos, contacts, or calendars?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Not during a normal scan. Omap skips Photos libraries, Contacts, Calendars, Reminders, Notes, Mail, Messages, Safari, iCloud Drive, and other apps' private folders, so macOS has no reason to prompt you. If you pick one of those folders yourself, Omap will scan it and macOS may ask for access at that point." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On macOS, normal scans skip Photos libraries, Contacts, Calendars, Reminders, Notes, Mail, Messages, Safari, iCloud Drive, and other apps' private folders, so macOS has no reason to prompt you. On Windows there is no equivalent consent prompt; unreadable folders are skipped and reported. If you pick one of those folders yourself, Omap scans it, and macOS may ask for access at that point."
+          }
         },
         {
           "@type": "Question",
-          "name": "Which Macs can run Omap?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Any Mac with macOS 10.11 El Capitan or later. The download is universal, so it runs on both Intel Macs and Apple silicon Macs (macOS 11 Big Sur or later on Apple silicon)." }
-        },
-        {
-          "@type": "Question",
-          "name": "How does Omap compare with tools like DaisyDisk or OmniDiskSweeper?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Omap is a free, open-source option for the same basic job: finding what is using disk space. It is a native app, it is tiny, and it has no licence key or subscription. DaisyDisk and OmniDiskSweeper have their own extra features; if you need those, they are worth a look. If you want a quick map, a tree, and a sortable list for free, Omap is built for that." }
+          "name": "How does Omap compare with tools like DaisyDisk, OmniDiskSweeper, WinDirStat, or WizTree?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Omap is a free, open-source native option for the same basic job: finding what is using disk space, with a folder tree, a sortable list, and a colour-coded treemap. It has no licence key, subscription, or ads. DaisyDisk, OmniDiskSweeper, WinDirStat, and WizTree have their own features, platforms, and licences; if you need those, they are worth a look. If you want a quick map, a tree, and a sortable list for free on macOS or Windows, Omap is built for that."
+          }
         },
         {
           "@type": "Question",
           "name": "Does deleting in Omap remove files for good?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Move to Trash sends the item to the macOS Trash, where you can put it back if you change your mind. You can also use Reveal in Finder and manage the file there." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. On macOS, Move to Trash sends the item to the Trash; on Windows, it goes to the Recycle Bin. You can put it back if you change your mind, and the space is freed once the Trash or Recycle Bin is emptied. You can also reveal an item in Finder or File Explorer and manage it there."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do I download Omap for Windows or Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The download page lists every build: the universal macOS DMG, a universal macOS ZIP, and the Windows x64 and ARM64 ZIPs, with requirements and SHA-256 checksums. The button at the top of this page picks the right download for your system."
+          }
         }
       ]
     }
@@ -139,6 +170,7 @@
     <nav class="nav-menu" aria-label="Main">
       <a class="nav-item nav-item--home" href="/" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
       <a class="nav-item nav-item--guides" href="/blog" aria-label="Guides"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg><span>Guides</span></a>
+      <a class="nav-item nav-item--download" href="/download" aria-label="Download Omap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg><span>Download</span></a>
       <a class="nav-item hide-md" href="/#features">Features</a>
       <a class="nav-item hide-md" href="/#faq">FAQ</a>
       <button class="nav-item nav-item--support" type="button" data-donate-open>Support</button>
@@ -160,11 +192,11 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1 id="hero-title">See where your disk space went.</h1>
-        <p class="lede">Omap shows any folder as a tree, a sortable list, and a colour-coded map in one fast window. It is a 1 MB native Mac app, not a browser in disguise.</p>
+        <p class="lede">Omap shows any folder as a tree, a sortable list, and a colour-coded map in one fast window. Native on macOS and Windows, under a megabyte, with no Electron, no account, and no ads.</p>
         <div class="cta">
-          <a class="key key--primary key--lg" href="/Omap-1.0.0.dmg" download="Omap-1.0.0.dmg" data-download>
+          <a id="smart-download" class="key key--primary key--lg" href="/download" data-download data-smart-download>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>
-            <span>Download for macOS</span>
+            <span data-smart-download-label>Download Omap</span>
           </a>
           <a class="key key--star key--lg" href="https://github.com/recluse-sage/omap" rel="noopener" aria-label="Star on GitHub">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>
@@ -172,15 +204,15 @@
           </a>
         </div>
         <ul class="hero-facts" aria-label="Requirements and facts">
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laptop"/></svg>macOS 10.11 or later</li>
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chip"/></svg>Intel + Apple silicon</li>
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>1 MB download</li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laptop"/></svg>macOS 10.11+ or Windows 10/11</li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chip"/></svg>Intel, Apple silicon, x64 &amp; ARM64</li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>Under 1 MB download</li>
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>MIT licence</li>
         </ul>
       </div>
       <figure class="hero-shot">
         <div class="shot-frame">
-          <img src="/screenshot.png" width="1600" height="1197" alt="Omap main window showing a scanned folder with a directory sidebar on the left, a sortable list of folders and files with sizes, percentages and item counts on the right, and a colour-coded treemap below." decoding="async" fetchpriority="high">
+          <img src="/screenshot.png" width="1600" height="1197" alt="Omap on macOS showing a scanned folder with a directory sidebar on the left, a sortable list of folders and files with sizes, percentages and item counts on the right, and a colour-coded treemap below." decoding="async" fetchpriority="high">
         </div>
       </figure>
     </div>
@@ -213,20 +245,20 @@
         </article>
         <article class="card reveal">
           <figure class="card-media">
-            <img src="/images/feature-small.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="Infographic: Omap's small footprint, showing a 489 KB app binary, a 978 KB DMG download, 0 dependencies, no Electron, and no web view.">
+            <img src="/images/feature-small.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="Infographic: Omap's small footprint on Mac and Windows, showing a 489 KB Mac binary, a Windows exe under 1 MB, 0 dependencies, no Electron, and no web view.">
           </figure>
           <div class="card-body">
             <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-feather"/></svg>Small on purpose</h3>
-            <p>Objective-C and AppKit, no Electron, no web view, no dependencies. The app is under a megabyte and sits quietly in the background while it scans.</p>
+            <p>Native on both platforms: Objective-C and AppKit on macOS, Rust and Win32 on Windows. No Electron, no web view, no dependencies. The Mac binary is 489 KB; the Windows app is under a megabyte.</p>
           </div>
         </article>
         <article class="card reveal">
           <figure class="card-media">
-            <img src="/images/feature-private.png" width="1200" height="800" loading="lazy" decoding="async" alt="A shield diagram showing the private folders Omap skips during a normal scan: Photos, Contacts, Calendars, Reminders, Notes, Mail, Messages, Safari, iCloud Drive, and Containers.">
+            <img src="/images/feature-private.png" width="1200" height="800" loading="lazy" decoding="async" alt="A shield diagram showing the private folders Omap skips during a normal scan on macOS: Photos, Contacts, Calendars, Reminders, Notes, Mail, Messages, Safari, iCloud Drive, and Containers.">
           </figure>
           <div class="card-body">
             <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>Private by default</h3>
-            <p>Normal scans skip Photos libraries, Contacts, Calendars, Reminders, Notes, Mail, Messages, Safari, iCloud Drive and other apps' private folders. macOS has no reason to ask for access.</p>
+            <p>On macOS, normal scans skip Photos libraries, Contacts, Calendars, Reminders, Notes, Mail, Messages, Safari, iCloud Drive and other apps' private folders, so macOS has no reason to ask for access. On Windows, no account or network is needed, and unreadable folders are skipped and reported.</p>
           </div>
         </article>
       </div>
@@ -246,7 +278,7 @@
             <svg class="icon step-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-folder"/></svg>
           </div>
           <h3>Pick a folder</h3>
-          <p>Drop it on the window or choose Home, Downloads, Applications, or any folder you like.</p>
+          <p>Drop it on the window or choose Home, Downloads, a drive, or any folder you like.</p>
         </li>
         <li class="step reveal">
           <div class="step-top">
@@ -262,7 +294,7 @@
             <svg class="icon step-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trash"/></svg>
           </div>
           <h3>Deal with the big blocks</h3>
-          <p>Reveal the item in Finder, double-click into a folder, or send it to the Trash with Command+Delete.</p>
+          <p>Reveal the item in Finder or File Explorer, double-click into a folder, or send it to the Trash or Recycle Bin with confirmation.</p>
         </li>
       </ol>
     </div>
@@ -271,8 +303,8 @@
   <section class="section" id="guides" aria-labelledby="guides-title">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2 class="h2" id="guides-title">Short guides for a full Mac.</h2>
-        <p class="sub">Practical reads on what fills a Mac, what is safe to clear, and how to keep the room.</p>
+        <h2 class="h2" id="guides-title">Short guides for a full disk.</h2>
+        <p class="sub">Practical reads for macOS and Windows: what fills a disk, what is safe to clear, and how to keep the room.</p>
       </div>
       <ul class="guides-grid" role="list">
         <li class="reveal">
@@ -280,7 +312,7 @@
             <figure class="guide-media">
               <img src="/images/blog/mac-storage-full-where-space-went.jpg" width="1400" height="840" loading="lazy" decoding="async" alt="Cover illustration: a treemap of proportional blocks sized by disk usage, led by Photo Library at 1.21 GB, Client Work at 650 MB, Design Assets at 357 MB, and Archive at 199 MB.">
             </figure>
-            <h3 class="guide-title">Mac storage full? Where your space actually went</h3>
+            <h3 class="guide-title">Mac storage full? Where your space went and how to free it up</h3>
             <p class="guide-meta"><span>Storage basics</span><span class="sep" aria-hidden="true">/</span><span>7 min read</span></p>
           </a>
         </li>
@@ -289,7 +321,7 @@
             <figure class="guide-media">
               <img src="/images/blog/how-to-see-whats-taking-up-space-on-mac.jpg" width="1400" height="840" loading="lazy" decoding="async" alt="Cover illustration: a sketch of the Omap window with its tree sidebar, sortable list, and treemap linked and labelled Tree, List, and Map.">
             </figure>
-            <h3 class="guide-title">How to see what is taking up space on a Mac</h3>
+            <h3 class="guide-title">How to See What Is Taking Up Space on a Mac</h3>
             <p class="guide-meta"><span>How to</span><span class="sep" aria-hidden="true">/</span><span>6 min read</span></p>
           </a>
         </li>
@@ -298,42 +330,42 @@
             <figure class="guide-media">
               <img src="/images/blog/free-daisydisk-alternatives-mac.jpg" width="1400" height="840" loading="lazy" decoding="async" alt="Cover illustration: four comparison tiles for Omap, OmniDiskSweeper, GrandPerspective, and Finder, with the Omap tile highlighted in cobalt.">
             </figure>
-            <h3 class="guide-title">Free DaisyDisk alternatives for Mac, compared</h3>
+            <h3 class="guide-title">Free Mac disk space analyzers and DaisyDisk alternatives, compared</h3>
             <p class="guide-meta"><span>Comparison</span><span class="sep" aria-hidden="true">/</span><span>7 min read</span></p>
           </a>
         </li>
         <li class="reveal">
-          <a class="guide-card" href="/blog/is-it-safe-to-delete-caches-on-mac">
+          <a class="guide-card" href="/blog/c-drive-full-windows-11">
             <figure class="guide-media">
-              <img src="/images/blog/is-it-safe-to-delete-caches-on-mac.jpg" width="1400" height="840" loading="lazy" decoding="async" alt="Cover illustration: a stack of folders under ~/Library/Caches split into what is safe to clear and what to keep.">
+              <img src="/images/blog/c-drive-full-windows-11.jpg" width="1400" height="840" loading="lazy" decoding="async" alt="Cover illustration: a full C: drive diagram with System and reserved, apps, and personal folder blocks, and a folder tree finding the biggest space users.">
             </figure>
-            <h3 class="guide-title">Is it safe to delete caches on a Mac?</h3>
-            <p class="guide-meta"><span>Cleanup</span><span class="sep" aria-hidden="true">/</span><span>6 min read</span></p>
+            <h3 class="guide-title">C drive full on Windows 11: what is taking up space and how to fix it</h3>
+            <p class="guide-meta"><span>Windows</span><span class="sep" aria-hidden="true">/</span><span>7 min read</span></p>
           </a>
         </li>
         <li class="reveal">
-          <a class="guide-card" href="/blog/what-is-other-storage-on-mac">
+          <a class="guide-card" href="/blog/free-up-disk-space-windows-11-safely">
             <figure class="guide-media">
-              <img src="/images/blog/what-is-other-storage-on-mac.jpg" width="1400" height="840" loading="lazy" decoding="async" alt="Cover illustration: a storage bar with one segment labelled Other expanded into labelled blocks for Caches, Logs, Backups, and App Support.">
+              <img src="/images/blog/free-up-disk-space-windows-11-safely.jpg" width="1400" height="840" loading="lazy" decoding="async" alt="Cover illustration: a Windows 11 storage checklist showing temporary files, apps, Downloads, and OneDrive blocks being cleared safely.">
             </figure>
-            <h3 class="guide-title">What is Other or System Data storage on a Mac?</h3>
-            <p class="guide-meta"><span>Explainer</span><span class="sep" aria-hidden="true">/</span><span>6 min read</span></p>
+            <h3 class="guide-title">How to free up disk space on Windows 11 safely</h3>
+            <p class="guide-meta"><span>Windows</span><span class="sep" aria-hidden="true">/</span><span>7 min read</span></p>
           </a>
         </li>
         <li class="reveal">
-          <a class="guide-card" href="/blog/free-space-on-small-ssd-mac">
+          <a class="guide-card" href="/blog/what-is-taking-up-space-on-my-pc-windows">
             <figure class="guide-media">
-              <img src="/images/blog/free-space-on-small-ssd-mac.jpg" width="1400" height="840" loading="lazy" decoding="async" alt="Cover illustration: drive capacity bars for 128 GB and 256 GB Macs with a clearly marked block of free space kept aside.">
+              <img src="/images/blog/what-is-taking-up-space-on-my-pc-windows.jpg" width="1400" height="840" loading="lazy" decoding="async" alt="Cover illustration: a Windows PC folder map with large blocks for Windows, apps, games, and media, shown as a tree, list, and treemap.">
             </figure>
-            <h3 class="guide-title">How to free up space on a 128 GB or 256 GB Mac</h3>
-            <p class="guide-meta"><span>Routine</span><span class="sep" aria-hidden="true">/</span><span>7 min read</span></p>
+            <h3 class="guide-title">What is taking up space on my PC? How to see it on Windows 11 and 10</h3>
+            <p class="guide-meta"><span>Windows</span><span class="sep" aria-hidden="true">/</span><span>6 min read</span></p>
           </a>
         </li>
       </ul>
       <div class="guides-more">
         <a class="key key--neutral key--lg" href="/blog">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg>
-          <span>Read all 10 guides</span>
+          <span>Read all 15 guides</span>
           <svg class="icon icon--end" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"/></svg>
         </a>
       </div>
@@ -352,20 +384,24 @@
           <div class="faq-answer"><p>Yes. The source code is MIT licensed and the app has no paid tier, ads, or account. If it saves you time, you can leave a tip on this page, but nothing in the app is locked behind a payment.</p></div>
         </details>
         <details class="faq-item">
+          <summary><span>Does Omap work on both Mac and Windows?</span><svg class="icon faq-caret" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="faq-answer"><p>Yes. Omap is a native app on both: macOS 10.11 or later on Intel and Apple silicon, and Windows 10 or 11 on x64 and ARM64. It is the same free app on each platform, with a folder tree, a sortable list, and a colour-coded map.</p></div>
+        </details>
+        <details class="faq-item">
           <summary><span>Will it ask for access to my photos, contacts, or calendars?</span><svg class="icon faq-caret" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-          <div class="faq-answer"><p>Not during a normal scan. Omap skips Photos libraries, Contacts, Calendars, Reminders, Notes, Mail, Messages, Safari, iCloud Drive, and other apps’ private folders, so macOS has no reason to prompt you. If you pick one of those folders yourself, Omap will scan it and macOS may ask for access at that point.</p></div>
+          <div class="faq-answer"><p>On macOS, normal scans skip Photos libraries, Contacts, Calendars, Reminders, Notes, Mail, Messages, Safari, iCloud Drive, and other apps’ private folders, so macOS has no reason to prompt you. On Windows there is no equivalent consent prompt; unreadable folders are skipped and reported. If you pick one of those folders yourself, Omap scans it, and macOS may ask for access at that point.</p></div>
         </details>
         <details class="faq-item">
-          <summary><span>Which Macs can run Omap?</span><svg class="icon faq-caret" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-          <div class="faq-answer"><p>Any Mac with macOS 10.11 El Capitan or later. The download is universal, so it runs on both Intel Macs and Apple silicon Macs (macOS 11 Big Sur or later on Apple silicon).</p></div>
-        </details>
-        <details class="faq-item">
-          <summary><span>How does Omap compare with tools like DaisyDisk or OmniDiskSweeper?</span><svg class="icon faq-caret" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-          <div class="faq-answer"><p>Omap is a free, open-source option for the same basic job: finding what is using disk space. It is a native app, it is tiny, and it has no licence key or subscription. DaisyDisk and OmniDiskSweeper have their own extra features; if you need those, they are worth a look. If you want a quick map, a tree, and a sortable list for free, Omap is built for that.</p></div>
+          <summary><span>How does Omap compare with tools like DaisyDisk, OmniDiskSweeper, WinDirStat, or WizTree?</span><svg class="icon faq-caret" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="faq-answer"><p>Omap is a free, open-source native option for the same basic job: finding what is using disk space, with a folder tree, a sortable list, and a colour-coded treemap. It has no licence key, subscription, or ads. DaisyDisk, OmniDiskSweeper, WinDirStat, and WizTree have their own features, platforms, and licences; if you need those, they are worth a look. If you want a quick map, a tree, and a sortable list for free on macOS or Windows, Omap is built for that.</p></div>
         </details>
         <details class="faq-item">
           <summary><span>Does deleting in Omap remove files for good?</span><svg class="icon faq-caret" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-          <div class="faq-answer"><p>No. Move to Trash sends the item to the macOS Trash, where you can put it back if you change your mind. You can also use Reveal in Finder and manage the file there.</p></div>
+          <div class="faq-answer"><p>No. On macOS, Move to Trash sends the item to the Trash; on Windows, it goes to the Recycle Bin. You can put it back if you change your mind, and the space is freed once the Trash or Recycle Bin is emptied. You can also reveal an item in Finder or File Explorer and manage it there.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Where do I download Omap for Windows or Mac?</span><svg class="icon faq-caret" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="faq-answer"><p>The <a href="/download">download page</a> lists every build: the universal macOS DMG, a universal macOS ZIP, and the Windows x64 and ARM64 ZIPs, with requirements and SHA-256 checksums. The button at the top of this page picks the right download for your system.</p></div>
         </details>
       </div>
     </div>
@@ -396,18 +432,18 @@
           <img src="/favicon.svg" width="27" height="27" alt="">
           <span>Omap</span>
         </a>
-        <p>&copy; 2026 <a href="https://selimabdulsalam.com" rel="noopener">Selim Abdulsalam</a>. Built with Objective-C and AppKit. No cookies, no tracking.</p>
+        <p>&copy; 2026 <a href="https://selimabdulsalam.com" rel="noopener">Selim Abdulsalam</a>. Built natively for macOS and Windows. No cookies, no tracking.</p>
       </div>
       <nav class="footer-keys" aria-label="Footer actions">
         <a class="key key--neutral key--sm" href="/" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
         <a class="key key--neutral key--sm" href="/blog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg><span>Guides</span></a>
-        <a class="key key--neutral key--sm" href="/Omap-1.0.0.dmg" download="Omap-1.0.0.dmg" data-download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg><span>Download</span></a>
+        <a class="key key--neutral key--sm" href="/download"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg><span>Download</span></a>
         <button class="key key--neutral key--sm" type="button" data-donate-open><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg><span>Support</span></button>
         <a class="key key--star key--sm" href="https://github.com/recluse-sage/omap" rel="noopener" aria-label="Star on GitHub"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><span>Star on GitHub</span></a>
       </nav>
     </div>
     <div class="footer-bottom">
-      <p class="footer-facts"><span>macOS 10.11 or later</span><span>Intel + Apple silicon</span><span>1 MB download</span><span>MIT licence</span></p>
+      <p class="footer-facts"><span>macOS 10.11 or later</span><span>Windows 10 or 11</span><span>Intel, Apple silicon, x64 &amp; ARM64</span><span>MIT licence</span></p>
       <nav class="footer-legal" aria-label="Legal and source">
         <a href="https://github.com/recluse-sage/omap/blob/main/LICENSE" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"/></svg>License</a>
         <a href="/privacy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>Privacy</a>

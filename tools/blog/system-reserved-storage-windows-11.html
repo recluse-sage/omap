@@ -1,0 +1,61 @@
+<p>System &amp; reserved often looks huge in Storage settings. It is a category, not a folder, and most of it is not junk. Here is what it counts and how to reduce it.</p>
+
+<h2>What System &amp; reserved means in Storage</h2>
+
+<p>Open <strong>Settings &gt; System &gt; Storage &gt; Show more categories &gt; System &amp; reserved</strong>. It is a category, not a folder. It includes System files and Reserved storage; many PCs also show the page file, hibernation file, and System Restore usage here. Your own breakdown is the source of truth.</p>
+
+<h2>What reserved storage is and is not</h2>
+
+<p>Reserved storage is space Windows sets aside for updates, apps, temporary files, and system caches. Updates use it first, and Windows clears it when space is low so other processes can use it, as Microsoft explains in <a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/storage-settings-in-windows">Storage settings in Windows</a>. Its size varies with optional features, languages, and usage. The 2019 launch estimate was about 7 GB, not a Windows 11 guarantee. It is not a cache to clear; DISM can disable it, but that is a tradeoff.</p>
+
+<h2>Why the category can look large</h2>
+
+<p>Several things sit under one label: the component store, leftovers from a previous version or feature update, reserved storage, the page file and hibernation file (which scale with RAM and settings), and System Restore points. A large number is not proof of junk. The page file supports system commit and crash dumps, so leave it system-managed.</p>
+
+<h2>How to reduce it safely</h2>
+
+<h3>1. Clean up updates and the previous installation</h3>
+
+<p>Use Cleanup recommendations or <strong>Settings &gt; System &gt; Storage &gt; Temporary files</strong> and check <strong>Previous Windows installation(s)</strong>. Windows deletes the previous installation automatically 10 days after an upgrade, and removing it early loses rollback. Or run Disk Cleanup &gt; <strong>Clean up system files</strong> for Windows Update Cleanup. See <a href="https://support.microsoft.com/en-us/windows/deployment/install-upgrade/delete-your-previous-version-of-windows">Delete your previous version of Windows</a> and <a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/free-up-drive-space-in-windows">Free up drive space in Windows</a>.</p>
+
+<h3>2. Remove unused optional features and languages</h3>
+
+<p>Open <strong>Settings &gt; Apps &gt; Optional features</strong> and uninstall features you never use. In <strong>Settings &gt; Time &amp; language &gt; Language &amp; region</strong>, remove languages you do not need. Microsoft says this reduces space reserved for updates; either step may need administrator approval.</p>
+
+<h3>3. Let Windows clean the component store</h3>
+
+<p>Never delete WinSxS; Microsoft warns this can prevent the PC from booting and make updates impossible. Use Disk Cleanup's Windows Update Cleanup, or an elevated Command Prompt with <code>Dism.exe /online /Cleanup-Image /StartComponentCleanup</code>. <code>/AnalyzeComponentStore</code> gives an optional report first. Avoid <code>/ResetBase</code> as routine: it prevents uninstalling existing updates. See <a href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/clean-up-the-winsxs-folder">Clean Up the WinSxS Folder</a>.</p>
+
+<h3>4. Review System Restore</h3>
+
+<p>Search Start for <strong>Create a restore point</strong>, open System Protection, select your system drive, and choose <strong>Configure</strong>. Lower the maximum disk usage, or delete existing restore points if losing them is acceptable. This needs administrator approval. Consider a fresh restore point afterward. See <a href="https://support.microsoft.com/en-us/windows/experience/backup-recovery/system-protection">System Protection</a>.</p>
+
+<h3>5. Turn off hibernation only if unused</h3>
+
+<p>Open an elevated Command Prompt and run <code>powercfg.exe /hibernate off</code>. Hibernation and hybrid sleep stop working, and fast startup also relies on the hibernation file. With hybrid sleep on, Microsoft warns power loss can lose data while hibernation is unavailable. Re-enable with <code>powercfg.exe /hibernate on</code>. See <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/disable-and-re-enable-hibernation">how to disable and re-enable hibernation</a>.</p>
+
+<h3>6. Leave the page file system-managed</h3>
+
+<p>Windows sizes the page file and adjusts it as needed, so change it only for an advanced, measured reason. Microsoft's <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file">introduction to the page file</a> explains that it extends system-committed memory and supports crash dumps. Disabling it is not a routine storage fix.</p>
+
+<h3>7. Disabling reserved storage is advanced, not routine</h3>
+
+<p>If you understand the tradeoff, open an elevated Command Prompt and run <code>DISM.exe /Online /Get-ReservedStorageState</code>. To disable it, run <code>DISM.exe /Online /Set-ReservedStorageState /State:Disabled</code>; this can fail while in use, so wait for pending servicing. Re-enable with <code>/State:Enabled</code>. Disabling can leave less room for updates. See <a href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/dism-storage-reserve">DISM Storage reserve command-line options</a>.</p>
+
+<h2>What you must not delete</h2>
+
+<p>Do not delete or change permissions on WinSxS, System Volume Information, pagefile.sys, hiberfil.sys, or <code>C:\Windows\Installer</code>. System Volume Information supports System Protection and other services; manage restore points through System Protection, never by deleting that folder. Windows, installed apps, and updates depend on these places. Leave System32, Program Files, ProgramData, AppData, and Windows.old alone too.</p>
+
+<h2>Admin and managed PCs</h2>
+
+<p>Most actions here need administrator approval. On a work or school PC, settings may be greyed out by policy. Do not bypass it; ask your administrator.</p>
+
+<h2>Rule out ordinary files first</h2>
+
+<p>Before tuning system features, check whether ordinary files are the bulk. <a href="/download">Omap</a> is a free native disk analyzer for Windows and macOS with a folder tree, a sortable list, and a colour-coded treemap. It cannot shrink System &amp; reserved, since Windows manages those files; use it to rule out personal folders, games, and app data. Files moved to the Recycle Bin free space only after you empty it.</p>
+
+<h2>Windows 10 differences</h2>
+
+<p>System &amp; reserved exists in Windows 10 too. Reserved storage arrived with version 1903 on new devices and clean installs, and the DISM state commands in 2004. Optional features are under <strong>Settings &gt; Apps &gt; Apps &amp; features</strong>; languages under <strong>Time &amp; language &gt; Language</strong>.</p>
+
+<p>Related guides: <a href="/blog/disk-cleanup-vs-storage-sense-windows-11">Disk Cleanup vs Storage Sense</a>, <a href="/blog/c-drive-full-windows-11">what to do when the C drive is full</a>, and <a href="/blog/what-is-taking-up-space-on-my-pc-windows">how to see what is taking up space on your PC</a>.</p>

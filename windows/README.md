@@ -17,7 +17,8 @@ Initial Windows port, version 1.0.0. Build and core logic are verified; first re
 - Squarified treemap of the selected folder: up to 48 tiles plus a "smaller items" aggregate; click a tile to select its row, double-click to open a folder or reveal a file.
 - **Reveal in Explorer** (`Ctrl+Enter`) and **Move to Recycle Bin** (`Delete`) with confirmation. After a successful recycle, the in-memory sizes update without a rescan. Drive roots, system folders, the user profile root, and known folders themselves are protected from the Recycle action.
 - Light and dark appearance follows Windows. Per-Monitor V2 DPI aware.
-- Keyboard shortcuts: `Ctrl+O` choose folder, `F5` / `Ctrl+R` rescan, `Esc` stop, `Ctrl+Enter` reveal, `Delete` recycle, `Tab` switch sidebar/table focus, arrows/Home/End/PageUp/PageDown navigate, `Enter` opens a folder.
+- **Support Omap**: the heart button in the top-right corner (shown on every screen) or `F1` opens Support Omap at `omap.selimabdulsalam.com/#support` in your default browser.
+- Keyboard shortcuts: `F1` support Omap, `Ctrl+O` choose folder, `F5` / `Ctrl+R` rescan, `Esc` stop, `Ctrl+Enter` reveal, `Delete` recycle, `Tab` switch sidebar/table focus, arrows/Home/End/PageUp/PageDown navigate, `Enter` opens a folder.
 - Single portable executable with no installer or runtime requirements.
 
 ## Requirements
@@ -60,7 +61,7 @@ There is no Windows equivalent of the macOS privacy prompt list. A normal user-l
 ## Layout
 
 - `src/core/` - platform-independent Rust: directory tree and parallel scanner engine, squarified treemap layout, table row building and sorting, formatters, and 49 unit tests.
-- `src/platform_win/` - Windows backend: wide-API filesystem scanner (`fs_win.rs`), shell integration (`shell.rs`: folder picker, Reveal in Explorer, Recycle Bin via `IFileOperation`, message boxes), system theme/title bar (`theme.rs`), window and controller (`app.rs`), and GDI layout/painting (`paint.rs`).
+- `src/platform_win/` - Windows backend: wide-API filesystem scanner (`fs_win.rs`), shell integration (`shell.rs`: folder picker, Reveal in Explorer, Recycle Bin via `IFileOperation`, open URL, message boxes), system theme/title bar (`theme.rs`), window and controller (`app.rs`), and GDI layout/painting (`paint.rs`).
 - `assets/omap.ico` - embedded application icon.
 
 ## Recycle Bin safety
@@ -69,7 +70,8 @@ There is no Windows equivalent of the macOS privacy prompt list. A normal user-l
 
 ## Known limitations
 
-- Real Windows visual and shell QA is still pending; the code is compile-verified with the Windows target and core-tested on macOS.
+- Real Windows visual and shell QA is still pending; the code is compile-verified with the Windows target (x64 and ARM64) and core-tested on macOS.
+- The Support heart / `F1` hands the URL to the shell's default browser; if Windows has no default browser or handler configured, nothing opens.
 - Hard links are counted per name; optional NTFS MFT scanning is not included.
 - Scrollbars are visual indicators only; use the mouse wheel, keyboard, or selection to scroll.
 - No installer, winget manifest, ARM64 build, or code signing yet. The portable exe is unsigned, so Windows SmartScreen may warn until a signed release is published.
