@@ -35,7 +35,7 @@
 <meta property="article:published_time" content="2026-12-19">
 <meta property="article:modified_time" content="2026-12-20">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://omap.selimabdulsalam.com/blog/what-is-taking-up-space-in-library-folder-mac#article","headline":"Mac Library Folder Taking Up Space? What to Keep and Delete","description":"A tour of the hidden ~/Library folder on a Mac: which folders get big, which caches and app data are safe to clear, and which to leave alone.","datePublished":"2026-12-19","dateModified":"2026-12-20","inLanguage":"en","wordCount":660,"articleSection":"Explainer","author":{"@type":"Person","name":"Selim Abdulsalam","url":"https://selimabdulsalam.com"},"publisher":{"@type":"Organization","name":"Omap","logo":{"@type":"ImageObject","url":"https://omap.selimabdulsalam.com/apple-touch-icon.png"}},"image":{"@type":"ImageObject","url":"https://omap.selimabdulsalam.com/images/blog/what-is-taking-up-space-in-library-folder-mac.jpg","width":1400,"height":840},"mainEntityOfPage":{"@type":"WebPage","@id":"https://omap.selimabdulsalam.com/blog/what-is-taking-up-space-in-library-folder-mac"},"isPartOf":{"@type":"Blog","@id":"https://omap.selimabdulsalam.com/blog#blog","name":"Omap Guides"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omap","item":"https://omap.selimabdulsalam.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://omap.selimabdulsalam.com/blog"},{"@type":"ListItem","position":3,"name":"Mac Library Folder Taking Up Space? What to Keep and Delete","item":"https://omap.selimabdulsalam.com/blog/what-is-taking-up-space-in-library-folder-mac"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://omap.selimabdulsalam.com/blog/what-is-taking-up-space-in-library-folder-mac#article","headline":"Mac Library Folder Taking Up Space? What to Keep and Delete","description":"A tour of the hidden ~/Library folder on a Mac: which folders get big, which caches and app data are safe to clear, and which to leave alone.","datePublished":"2026-12-19","dateModified":"2026-12-20","inLanguage":"en","wordCount":876,"articleSection":"Explainer","author":{"@type":"Person","name":"Selim Abdulsalam","url":"https://selimabdulsalam.com"},"publisher":{"@type":"Organization","name":"Omap","logo":{"@type":"ImageObject","url":"https://omap.selimabdulsalam.com/apple-touch-icon.png"}},"image":{"@type":"ImageObject","url":"https://omap.selimabdulsalam.com/images/blog/what-is-taking-up-space-in-library-folder-mac.jpg","width":1400,"height":840},"mainEntityOfPage":{"@type":"WebPage","@id":"https://omap.selimabdulsalam.com/blog/what-is-taking-up-space-in-library-folder-mac"},"isPartOf":{"@type":"Blog","@id":"https://omap.selimabdulsalam.com/blog#blog","name":"Omap Guides"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omap","item":"https://omap.selimabdulsalam.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://omap.selimabdulsalam.com/blog"},{"@type":"ListItem","position":3,"name":"Mac Library Folder Taking Up Space? What to Keep and Delete","item":"https://omap.selimabdulsalam.com/blog/what-is-taking-up-space-in-library-folder-mac"}]}]}
 </script>
 </head>
 <body>
@@ -172,6 +172,22 @@ du -sh ~/Library/Application\ Support/* 2&gt;/dev/null | sort -h | tail -15</cod
 </ul>
 
 <p>If you want the wider picture, the guide on <a href="/blog/what-is-other-storage-on-mac">Other and System Data storage</a> explains how these folders show up in macOS storage settings. And if Library turns out not to be the main problem, see <a href="/blog/free-space-on-small-ssd-mac">how to free space on a small SSD Mac</a>.</p>
+
+<h2>Library folder: quick answers</h2>
+
+<h3>Where is the Library folder on a Mac?</h3>
+
+<p>Your personal Library folder is at <code>~/Library</code>, inside your home folder, and Finder hides it by default. The quickest way to open it is to click the desktop or a Finder window, press Command+Shift+G, type <code>~/Library</code>, and press Return. There is also a system-wide <code>/Library</code> folder at the root of the drive, which is separate and managed mostly by software.</p>
+
+<h3>Is it safe to delete the Library folder?</h3>
+
+<p>No. The Library folder holds caches, settings, app data, and device backups that macOS and your apps rely on, so deleting it or large parts of it can break apps or lose data. Clean inside it selectively instead: clear recognised caches, manage backups through Finder, and use each app's own storage settings for its data.</p>
+
+<h3>Why is my Library folder so big?</h3>
+
+<p>Because it collects the files behind "missing" disk space: caches, Application Support, Group Containers, sandboxed app data, device backups, and developer tools such as Xcode. A few large folders usually explain most of the total. Scan <code>~/Library</code> to see which ones are big before deciding what to do with them.</p>
+
+<p>Before removing anything, read <a href="/blog/is-it-safe-to-delete-caches-on-mac">is it safe to delete caches on a Mac</a> and <a href="/blog/what-is-other-storage-on-mac">what Other and System Data storage means</a>.</p>
       </div>
     </article>
     <section class="article-cta panel" aria-label="Download Omap">

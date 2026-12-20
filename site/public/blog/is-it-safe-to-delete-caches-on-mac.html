@@ -35,7 +35,7 @@
 <meta property="article:published_time" content="2026-12-19">
 <meta property="article:modified_time" content="2026-12-20">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://omap.selimabdulsalam.com/blog/is-it-safe-to-delete-caches-on-mac#article","headline":"Is it safe to clear cache on a Mac? What you can safely delete","description":"Which Mac caches are safe to clear, how to clear user caches on a MacBook Air or Pro, and which files to leave alone in ~/Library/Caches.","datePublished":"2026-12-19","dateModified":"2026-12-20","inLanguage":"en","wordCount":699,"articleSection":"Cleanup","author":{"@type":"Person","name":"Selim Abdulsalam","url":"https://selimabdulsalam.com"},"publisher":{"@type":"Organization","name":"Omap","logo":{"@type":"ImageObject","url":"https://omap.selimabdulsalam.com/apple-touch-icon.png"}},"image":{"@type":"ImageObject","url":"https://omap.selimabdulsalam.com/images/blog/is-it-safe-to-delete-caches-on-mac.jpg","width":1400,"height":840},"mainEntityOfPage":{"@type":"WebPage","@id":"https://omap.selimabdulsalam.com/blog/is-it-safe-to-delete-caches-on-mac"},"isPartOf":{"@type":"Blog","@id":"https://omap.selimabdulsalam.com/blog#blog","name":"Omap Guides"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omap","item":"https://omap.selimabdulsalam.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://omap.selimabdulsalam.com/blog"},{"@type":"ListItem","position":3,"name":"Is it safe to clear cache on a Mac? What you can safely delete","item":"https://omap.selimabdulsalam.com/blog/is-it-safe-to-delete-caches-on-mac"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://omap.selimabdulsalam.com/blog/is-it-safe-to-delete-caches-on-mac#article","headline":"Is it safe to clear cache on a Mac? What you can safely delete","description":"Which Mac caches are safe to clear, how to clear user caches on a MacBook Air or Pro, and which files to leave alone in ~/Library/Caches.","datePublished":"2026-12-19","dateModified":"2026-12-20","inLanguage":"en","wordCount":1036,"articleSection":"Cleanup","author":{"@type":"Person","name":"Selim Abdulsalam","url":"https://selimabdulsalam.com"},"publisher":{"@type":"Organization","name":"Omap","logo":{"@type":"ImageObject","url":"https://omap.selimabdulsalam.com/apple-touch-icon.png"}},"image":{"@type":"ImageObject","url":"https://omap.selimabdulsalam.com/images/blog/is-it-safe-to-delete-caches-on-mac.jpg","width":1400,"height":840},"mainEntityOfPage":{"@type":"WebPage","@id":"https://omap.selimabdulsalam.com/blog/is-it-safe-to-delete-caches-on-mac"},"isPartOf":{"@type":"Blog","@id":"https://omap.selimabdulsalam.com/blog#blog","name":"Omap Guides"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omap","item":"https://omap.selimabdulsalam.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://omap.selimabdulsalam.com/blog"},{"@type":"ListItem","position":3,"name":"Is it safe to clear cache on a Mac? What you can safely delete","item":"https://omap.selimabdulsalam.com/blog/is-it-safe-to-delete-caches-on-mac"}]}]}
 </script>
 </head>
 <body>
@@ -169,6 +169,28 @@
 <h2>A sensible limit</h2>
 
 <p>If a single cache folder is several gigabytes, it is worth closing the app and clearing it once. Smaller ones can wait. Aim for enough free disk space for macOS and your apps to work comfortably, usually at least 10 to 15 percent of the drive. Our guides to <a href="/blog/what-is-other-storage-on-mac">System Data storage</a> and <a href="/blog/free-space-on-small-ssd-mac">freeing space on a small SSD Mac</a> cover the next steps if caches are not the whole story.</p>
+
+<h2>Clearing cache on a Mac: quick answers</h2>
+
+<h3>Is it safe to clear cache on a Mac?</h3>
+
+<p>Usually yes. A cache is a copy an app or the system can rebuild, so clearing a large or stale cache is low risk. The exception is folders that only look like caches and actually hold settings, licences, or data, which is why you clear named app caches instead of whole directories.</p>
+
+<h3>How do I clear cache on a MacBook Air?</h3>
+
+<p>The steps are the same on a MacBook Air as on any other Mac. Quit the app, open <code>~/Library/Caches</code> in Finder with Command+Shift+G, open that app's cache folder, move its contents to the Trash, and empty the Trash. On any Mac, clearing one genuinely large cache is more useful than clearing many tiny ones.</p>
+
+<h3>Does clearing cache on a Mac clear Safari or Chrome?</h3>
+
+<p>Not through <code>~/Library/Caches</code> alone. Safari and Chrome keep caches inside their own profile folders, so the browser's privacy or history settings are the reliable place to clear cached images and files. Clearing a browser cache does not remove cookies or sign you out; clearing cookies is a separate action.</p>
+
+<h3>Which Library caches should I leave alone?</h3>
+
+<p>Leave <code>/System/Library/Caches</code> alone entirely, since macOS manages it. Be careful with <code>/Library/Caches</code>, which is shared by all users, and with any folder inside <code>~/Library/Caches</code> whose name you do not recognise. Avoid deleting <code>~/Library/Preferences</code>, Keychains, Containers, and Group Containers while you are clearing caches.</p>
+
+<h3>How do I clear cache safely?</h3>
+
+<p>Quit the app first, clear only the cache folder for that specific app, leave the folder structure in place, and empty the Trash only when you are confident. Clear a cache when it is large, stale, or causing a problem, not as a daily habit. If you want to know how big your caches are first, the guide to <a href="/blog/what-is-taking-up-space-in-library-folder-mac">what is taking up space in the Library folder</a> covers the rest of <code>~/Library</code>, and <a href="/blog/what-is-other-storage-on-mac">what Other and System Data mean</a> explains where caches show up in Storage settings.</p>
       </div>
     </article>
     <section class="article-cta panel" aria-label="Download Omap">
