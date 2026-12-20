@@ -27,6 +27,8 @@ DMG_NAME = "Omap-1.0.0.dmg"
 MAC_ZIP_NAME = "Omap-1.0.0-universal.zip"
 WIN_X64_NAME = "Omap-1.0.0-windows-x64.zip"
 WIN_ARM64_NAME = "Omap-1.0.0-windows-arm64.zip"
+WIN_X64_MSI_NAME = "Omap-1.0.0-windows-x64.msi"
+WIN_ARM64_MSI_NAME = "Omap-1.0.0-windows-arm64.msi"
 DMG = "/" + DMG_NAME
 DOWNLOAD_PATH = "/download"
 DOWNLOAD_URL = BASE + DOWNLOAD_PATH
@@ -39,7 +41,7 @@ COVER_H = 840
 BLOG_TITLE = "Mac and Windows Storage Guides | Omap"
 BLOG_DESC = "Practical guides to disk space on macOS and Windows: find large files, clear caches, understand System Data and reserved storage, and free up space."
 DOWNLOAD_TITLE = "Download Omap for macOS and Windows | Omap"
-DOWNLOAD_DESC = "Download Omap 1.0.0 for macOS (Intel and Apple silicon) or Windows (x64 and ARM64). Tiny native disk space analyzer, free and open source."
+DOWNLOAD_DESC = "Download Omap 1.0.0 for macOS (Intel and Apple silicon) or Windows (x64 and ARM64), with an MSI installer or portable ZIP. Tiny native disk space analyzer, free and open source."
 
 # Runs before first paint: sets the colour scheme from the stored choice or
 # the system preference and keeps the browser chrome colour in step.
@@ -485,7 +487,9 @@ def download_page():
     files = {
         "dmg": file_facts(DMG_NAME),
         "mac_zip": file_facts(MAC_ZIP_NAME),
+        "win_x64_msi": file_facts(WIN_X64_MSI_NAME),
         "win_x64": file_facts(WIN_X64_NAME),
+        "win_arm64_msi": file_facts(WIN_ARM64_MSI_NAME),
         "win_arm64": file_facts(WIN_ARM64_NAME),
     }
 
@@ -533,6 +537,50 @@ def download_page():
       </div>
     </section>"""
 
+    win_x64_msi = files["win_x64_msi"]
+    win_x64_zip = files["win_x64"]
+    win_arm64_msi = files["win_arm64_msi"]
+    win_arm64_zip = files["win_arm64"]
+
+    x64_primary_name = WIN_X64_MSI_NAME if win_x64_msi else WIN_X64_NAME
+    x64_primary_facts = win_x64_msi or win_x64_zip
+    x64_primary_kind = "MSI" if win_x64_msi else "ZIP"
+    x64_alt = (
+        '<p class="dl-alt">Prefer portable? '
+        f'<a href="/{WIN_X64_NAME}" download="{WIN_X64_NAME}">Windows x64 ZIP</a>'
+        + (f' ({win_x64_zip["size"]})' if win_x64_zip else "")
+        + "</p>"
+        if win_x64_msi and win_x64_zip
+        else ""
+    )
+    x64_note = (
+        "Run the MSI and follow the installer. It installs for your Windows account only, with no admin prompt: "
+        "<code>Omap.exe</code> and <code>LICENSE.txt</code> go in <code>%LOCALAPPDATA%\\Programs\\Omap</code>, "
+        "with a Start Menu shortcut and an Apps &amp; Features entry. Unsigned for now, so SmartScreen may show "
+        "<strong>More info</strong>, then <strong>Run anyway</strong>."
+        if win_x64_msi
+        else "Portable app. Unzip <code>Omap.exe</code> and run it. Unsigned for now, so SmartScreen may show More info, then Run anyway."
+    )
+
+    arm64_primary_name = WIN_ARM64_MSI_NAME if win_arm64_msi else WIN_ARM64_NAME
+    arm64_primary_facts = win_arm64_msi or win_arm64_zip
+    arm64_primary_kind = "MSI" if win_arm64_msi else "ZIP"
+    arm64_alt = (
+        '<p class="dl-alt">Prefer portable? '
+        f'<a href="/{WIN_ARM64_NAME}" download="{WIN_ARM64_NAME}">Windows ARM64 ZIP</a>'
+        + (f' ({win_arm64_zip["size"]})' if win_arm64_zip else "")
+        + "</p>"
+        if win_arm64_msi and win_arm64_zip
+        else ""
+    )
+    arm64_note = (
+        "Use the MSI for a per-account install with a Start Menu shortcut, or the ZIP for portable. No admin prompt. "
+        "Native ARM64 build; the x64 downloads also run under Windows emulation on ARM. Unsigned for now, so "
+        "SmartScreen may show <strong>More info</strong>, then <strong>Run anyway</strong>."
+        if win_arm64_msi
+        else "Native ARM64 build. The x64 build also runs under Windows emulation on ARM."
+    )
+
     win_x64_card = f"""<section class="dl-card" data-download-card="windows-x64" aria-labelledby="dl-win-x64-title">
       {recommended("Recommended for your Windows PC")}
       <div class="dl-card-head">
@@ -541,11 +589,12 @@ def download_page():
       </div>
       {reqs(["64-bit Windows 10 or Windows 11"])}
       <div class="dl-actions">
-        <a class="key key--primary key--lg" href="/{WIN_X64_NAME}" download="{WIN_X64_NAME}">{icon("download")}<span>Download for Windows (x64)</span></a>{facts_line(files["win_x64"], "ZIP")}
+        <a class="key key--primary key--lg" href="/{x64_primary_name}" download="{x64_primary_name}">{icon("download")}<span>Download for Windows (x64)</span></a>{facts_line(x64_primary_facts, x64_primary_kind)}
       </div>
+      {x64_alt}
       <div class="dl-note">
         <h3>Install</h3>
-        <p>Portable app. Unzip <code>Omap.exe</code> and run it. Unsigned for now, so SmartScreen may show More info, then Run anyway. No installer or runtime needed.</p>
+        <p>{x64_note}</p>
       </div>
     </section>"""
 
@@ -557,16 +606,24 @@ def download_page():
       </div>
       {reqs(["Windows 11 on ARM"])}
       <div class="dl-actions">
-        <a class="key key--primary key--lg" href="/{WIN_ARM64_NAME}" download="{WIN_ARM64_NAME}">{icon("download")}<span>Download for Windows (ARM64)</span></a>{facts_line(files["win_arm64"], "ZIP")}
+        <a class="key key--primary key--lg" href="/{arm64_primary_name}" download="{arm64_primary_name}">{icon("download")}<span>Download for Windows (ARM64)</span></a>{facts_line(arm64_primary_facts, arm64_primary_kind)}
       </div>
+      {arm64_alt}
       <div class="dl-note">
-        <h3>Good to know</h3>
-        <p>Native ARM64 build. The x64 build also runs under Windows emulation on ARM.</p>
+        <h3>Install</h3>
+        <p>{arm64_note}</p>
       </div>
     </section>"""
 
     present = [facts for facts in files.values() if facts]
-    missing = [name for name, facts in ((DMG_NAME, files["dmg"]), (MAC_ZIP_NAME, files["mac_zip"]), (WIN_X64_NAME, files["win_x64"]), (WIN_ARM64_NAME, files["win_arm64"])) if not facts]
+    missing = [name for name, facts in (
+        (DMG_NAME, files["dmg"]),
+        (MAC_ZIP_NAME, files["mac_zip"]),
+        (WIN_X64_MSI_NAME, files["win_x64_msi"]),
+        (WIN_X64_NAME, files["win_x64"]),
+        (WIN_ARM64_MSI_NAME, files["win_arm64_msi"]),
+        (WIN_ARM64_NAME, files["win_arm64"]),
+    ) if not facts]
 
     if present:
         rows = "\n".join(
@@ -579,7 +636,7 @@ def download_page():
             f'<a href="{RELEASES_URL}" rel="noopener">GitHub releases page</a>.</p>'
             if missing else ""
         )
-        checksums = f"""<p class="dl-checksum-note">SHA-256 checksums for version 1.0.0, computed from the files served on this page.</p>
+        checksums = f"""<p class="dl-checksum-note">SHA-256 checksums for version 1.0.0, computed from the files served on this page. Each Windows MSI installs the same unsigned <code>Omap.exe</code> as its matching ZIP. Windows may warn because the build is new and not code-signed yet; use these hashes or the <a href="{REPO_URL}" rel="noopener">source on GitHub</a> to check it.</p>
   <div class="table-wrap" role="region" aria-label="Download file sizes and SHA-256 checksums" tabindex="0">
     <table class="checksum-table">
       <thead>
@@ -636,7 +693,7 @@ def download_page():
     page += f"""<main id="main">
   <div class="wrap download-head">
     <h1>Download Omap.</h1>
-    <p class="lede">Same tiny app, native on your Mac or PC. Pick the version for your machine.</p>
+    <p class="lede">Same tiny app, native on your Mac or PC. Pick the version for your machine; Windows comes as an installer or a portable ZIP.</p>
     <p class="download-version"><span>Version 1.0.0</span><span>Free and open source</span><span>MIT licence</span></p>
   </div>
 
@@ -651,8 +708,8 @@ def download_page():
       <h2 id="which-file-title">Which file do I need?</h2>
       <dl class="choose-list">
         <div><dt>Mac</dt><dd>Always the universal macOS DMG. One download covers Intel and Apple silicon; there is no separate Apple silicon build.</dd></div>
-        <div><dt>Windows on Intel or AMD</dt><dd>Use the x64 ZIP.</dd></div>
-        <div><dt>Windows on ARM</dt><dd>Use the ARM64 ZIP for a native build, or the x64 ZIP, which also runs under Windows emulation on ARM.</dd></div>
+        <div><dt>Windows on Intel or AMD</dt><dd>Use the x64 MSI for a standard install, or the x64 ZIP if you prefer a portable app.</dd></div>
+        <div><dt>Windows on ARM</dt><dd>Use the ARM64 MSI or ZIP for a native build. The x64 downloads also run under Windows emulation on ARM.</dd></div>
       </dl>
     </section>
 

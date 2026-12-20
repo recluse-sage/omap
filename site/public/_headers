@@ -24,6 +24,14 @@
   Cache-Control: public, max-age=31536000, immutable
 /images/*
   Cache-Control: public, max-age=86400
+/Omap-1.0.0-windows-x64.msi
+  Content-Type: application/x-msi
+  Content-Disposition: attachment; filename="Omap-1.0.0-windows-x64.msi"
+  Cache-Control: public, max-age=3600
+/Omap-1.0.0-windows-arm64.msi
+  Content-Type: application/x-msi
+  Content-Disposition: attachment; filename="Omap-1.0.0-windows-arm64.msi"
+  Cache-Control: public, max-age=3600
 /Omap-1.0.0-windows-*.zip
   Content-Type: application/zip
   Cache-Control: public, max-age=3600

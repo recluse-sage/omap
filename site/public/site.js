@@ -218,8 +218,8 @@
       link.setAttribute('download', 'Omap-1.0.0.dmg');
       if (label) label.textContent = 'Download for macOS';
     } else if (detectedOs === 'windows') {
-      link.setAttribute('href', '/Omap-1.0.0-windows-x64.zip');
-      link.setAttribute('download', 'Omap-1.0.0-windows-x64.zip');
+      link.setAttribute('href', '/Omap-1.0.0-windows-x64.msi');
+      link.setAttribute('download', 'Omap-1.0.0-windows-x64.msi');
       if (label) label.textContent = 'Download for Windows';
     } else {
       // Unknown, mobile, or Linux: open the chooser without the donation prompt.
