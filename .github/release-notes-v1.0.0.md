@@ -6,16 +6,16 @@ Omap shows you where your disk space went. One tiny native window holds a folder
 
 | Platform | Files | Requirements |
 | --- | --- | --- |
-| macOS | `Omap-1.0.0.dmg` (978 KB), `Omap-1.0.0-universal.zip` | macOS 10.11 or later, Intel or Apple silicon |
-| Windows x64 | `Omap-1.0.0-windows-x64.zip` | Windows 10 or Windows 11 |
-| Windows ARM64 | `Omap-1.0.0-windows-arm64.zip` | Windows 11 on ARM |
+| macOS | `Omap-1.0.0.dmg`, `Omap-1.0.0-universal.zip` | macOS 10.11 or later, Intel or Apple silicon |
+| Windows x64 | `Omap-1.0.0-windows-x64.msi`, `Omap-1.0.0-windows-x64.zip` | Windows 10 or Windows 11 |
+| Windows ARM64 | `Omap-1.0.0-windows-arm64.msi`, `Omap-1.0.0-windows-arm64.zip` | Windows 11 on ARM |
 
-The Windows ZIPs contain `Omap.exe` at the top level. The macOS universal ZIP contains `Omap.app`. Every download has a matching `.sha256` file in `sha256sum` format (`<hash>  <filename>`).
+The Windows ZIPs contain `Omap.exe` at the top level. The Windows MSIs install Omap for the current Windows account, with no admin prompt: `Omap.exe` and `LICENSE.txt` go under `%LOCALAPPDATA%\Programs\Omap`, with a Start Menu shortcut and an Apps & Features entry. The macOS universal ZIP contains `Omap.app`. Every download has a matching `.sha256` file in `sha256sum` format (`<hash>  <filename>`).
 
 ## First launch
 
 - **macOS:** the app is ad-hoc signed, not notarized. Right-click `Omap.app` and choose **Open**, then **Open** again.
-- **Windows:** the builds are new and unsigned, so SmartScreen may warn about an unrecognized app. There is no installer yet: unzip `Omap.exe` and run it from any folder.
+- **Windows:** the builds and MSIs are new and unsigned, so SmartScreen or Windows may warn about an unrecognized app. For the MSI, choose **More info**, then **Run anyway**, and follow the installer. For the portable ZIP, unzip `Omap.exe` and run it from any folder.
 
 ## Features
 
