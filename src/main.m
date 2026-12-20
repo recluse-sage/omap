@@ -129,6 +129,16 @@ static NSString *const OmapWebsiteURL = @"https://omap.selimabdulsalam.com";
     fileItem.submenu = fileMenu;
     [mainMenu addItem:fileItem];
 
+    // Go menu
+    NSMenuItem *goItem = [[NSMenuItem alloc] initWithTitle:@"Go" action:nil keyEquivalent:@""];
+    NSMenu *goMenu = [[NSMenu alloc] initWithTitle:@"Go"];
+    [self addItemToMenu:goMenu title:@"Back" action:@selector(navigateBack:) key:@"[" target:controller];
+    [self addItemToMenu:goMenu title:@"Forward" action:@selector(navigateForward:) key:@"]" target:controller];
+    NSString *upKey = [NSString stringWithFormat:@"%C", (unichar)NSUpArrowFunctionKey];
+    [self addItemToMenu:goMenu title:@"Enclosing Folder" action:@selector(navigateUp:) key:upKey target:controller];
+    goItem.submenu = goMenu;
+    [mainMenu addItem:goItem];
+
     // Window menu
     NSMenuItem *windowItem = [[NSMenuItem alloc] initWithTitle:@"Window" action:nil keyEquivalent:@""];
     NSMenu *windowMenu = [[NSMenu alloc] initWithTitle:@"Window"];

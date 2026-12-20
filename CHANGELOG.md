@@ -7,6 +7,8 @@ All notable changes to Omap are documented here. The format follows [Keep a Chan
 ### Added
 
 - Omap for Windows (Rust and Win32): portable x64 and ARM64 builds with the native folder tree, sortable details list, and colour-coded treemap, background scan with Stop, Reveal in Explorer, Move to Recycle Bin with confirmation, and a heart Support button plus F1 shortcut. Light and dark appearance follows Windows, with Per-Monitor V2 DPI awareness.
+- Folder navigation on macOS and Windows: Back, Forward and Up toolbar buttons with folder history, plus keyboard shortcuts (`Cmd+[`, `Cmd+]`, `Cmd+Up` on macOS; `Alt+Left`, `Alt+Right`, `Alt+Up` on Windows).
+- Horizontal percentage bars in the selectable list's `% of Parent` column for folders and files, on both macOS and Windows.
 - Per-user Windows MSI installers for x64 and ARM64 (WiX Toolset 5): no admin prompt, installs to `%LOCALAPPDATA%\Programs\Omap` with a Start Menu shortcut, `LICENSE.txt`, and an Apps & Features entry. CI builds both MSIs with SHA-256 checksums and smoke-tests the x64 install and uninstall.
 - Cross-platform download page with an OS-aware download button for macOS, Windows x64, and Windows ARM64. Windows leads with the MSI installer and offers the portable ZIP as an alternative.
 - Five Windows storage guides under `/blog`.

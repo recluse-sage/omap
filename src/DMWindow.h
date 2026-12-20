@@ -12,6 +12,9 @@
 - (void)stopScan:(id)sender;
 - (void)revealSelected:(id)sender;
 - (void)moveToTrash:(id)sender;
+- (void)navigateBack:(id)sender;
+- (void)navigateForward:(id)sender;
+- (void)navigateUp:(id)sender;
 
 - (BOOL)validateMenuItem:(NSMenuItem *)item;
 

@@ -29,7 +29,7 @@ Pick a folder, your Home folder or Local Disk (C:). Omap scans in the background
 
 | Platform | Needs | Get it |
 | :-- | :-- | :-- |
-| macOS | 10.11 El Capitan or later, Intel or Apple silicon | `Omap-1.0.0.dmg` (978 KB) or `Omap-1.0.0-universal.zip` |
+| macOS | 10.11 El Capitan or later, Intel or Apple silicon | `Omap-1.0.0.dmg` (984 KB) or `Omap-1.0.0-universal.zip` (658 KB) |
 | Windows x64 | Windows 10 or Windows 11 | `Omap-1.0.0-windows-x64.msi` (635 KB) or `Omap-1.0.0-windows-x64.zip` (328 KB, portable) |
 | Windows ARM64 | Windows 11 on ARM | `Omap-1.0.0-windows-arm64.msi` (610 KB) or `Omap-1.0.0-windows-arm64.zip` (311 KB, portable) |
 
@@ -45,7 +45,8 @@ xattr -dr com.apple.quarantine /Applications/Omap.app
 
 ## What it does
 
-- Folder tree, sortable details list (name, size, percent of parent, items) and a squarified treemap in one window.
+- Folder tree, sortable details list (name, size, percent of parent with a visual bar, items) and a squarified treemap in one window.
+- Back, Forward and Up folder navigation in the toolbar (Alt+Left, Alt+Right, Alt+Up on Windows; Cmd+[ , Cmd+] , Cmd+Up on macOS).
 - Background scanning with live progress and a **Stop** button that works.
 - **Reveal in Finder** on macOS and **Reveal in Explorer** on Windows.
 - **Move to Trash** on macOS and **Move to Recycle Bin** on Windows, with a confirmation first.

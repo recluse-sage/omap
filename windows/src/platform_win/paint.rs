@@ -555,6 +555,18 @@ pub enum BtnId {
     SystemDrive,
     /// Heart button: opens the Support Omap page in the default browser.
     Support,
+    /// Folder history navigation.
+    NavBack,
+    NavForward,
+    NavUp,
+}
+
+/// Folder history availability, shared by hit testing and painting.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct NavState {
+    pub can_back: bool,
+    pub can_forward: bool,
+    pub can_up: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
@@ -585,6 +597,7 @@ pub fn button_enabled(
     has_root: bool,
     has_selection: bool,
     stopping: bool,
+    nav: NavState,
 ) -> bool {
     match id {
         BtnId::ChooseFolder | BtnId::Support => true,
@@ -593,6 +606,9 @@ pub fn button_enabled(
         BtnId::Stop => phase == Phase::Scanning && !stopping,
         BtnId::Reveal => phase == Phase::Ready && has_tree,
         BtnId::Recycle => phase == Phase::Ready && has_tree && has_selection,
+        BtnId::NavBack => phase == Phase::Ready && nav.can_back,
+        BtnId::NavForward => phase == Phase::Ready && nav.can_forward,
+        BtnId::NavUp => phase == Phase::Ready && nav.can_up,
     }
 }
 
@@ -838,7 +854,14 @@ fn layout_ready(layout: &mut Layout) {
     let by = (tb_h - bh) / 2;
     let gap = p(6.0);
     let mut x = p(14.0) + p(24.0) + p(8.0) + p(56.0) + p(8.0);
-    for (id, wl) in [(BtnId::ChooseFolder, 124.0), (BtnId::Rescan, 94.0), (BtnId::Stop, 78.0)] {
+    // Compact icon-only folder history buttons.
+    let nav_sz = bh;
+    for id in [BtnId::NavBack, BtnId::NavForward, BtnId::NavUp] {
+        layout.toolbar_buttons.push(LayoutButton { id, rect: rect_xywh(x, by, nav_sz, bh) });
+        x += nav_sz + p(4.0);
+    }
+    x += p(2.0);
+    for (id, wl) in [(BtnId::ChooseFolder, 112.0), (BtnId::Rescan, 86.0), (BtnId::Stop, 68.0)] {
         let bw = p(wl);
         layout.toolbar_buttons.push(LayoutButton { id, rect: rect_xywh(x, by, bw, bh) });
         x += bw + gap;
@@ -849,7 +872,7 @@ fn layout_ready(layout: &mut Layout) {
     x += sep_gap;
     layout.toolbar_sep = RECT { left: x, top: p(10.0), right: x + sep_w, bottom: tb_h - p(10.0) };
     x += sep_w + sep_gap;
-    for (id, wl) in [(BtnId::Reveal, 92.0), (BtnId::Recycle, 102.0)] {
+    for (id, wl) in [(BtnId::Reveal, 82.0), (BtnId::Recycle, 88.0)] {
         let bw = p(wl);
         layout.toolbar_buttons.push(LayoutButton { id, rect: rect_xywh(x, by, bw, bh) });
         x += bw + gap;
@@ -903,7 +926,7 @@ fn layout_ready(layout: &mut Layout) {
     let x1 = (layout.table_header.right - pad_right).max(x0);
     let usable = (x1 - x0).max(0);
     let mut size_w = p(104.0);
-    let mut pct_w = p(102.0);
+    let mut pct_w = p(148.0);
     let mut items_w = p(74.0);
     let fixed = size_w + pct_w + items_w;
     let min_name = p(96.0).min(usable / 2);
@@ -1069,6 +1092,7 @@ pub struct PaintState<'a> {
     pub scan_elapsed_ms: u64,
     pub drive_label: Option<&'a str>,
     pub load_error: Option<&'a str>,
+    pub nav: NavState,
 }
 
 /// Paint the whole window into `target` using double buffering when possible.
@@ -1292,9 +1316,21 @@ fn draw_ready(g: &Gfx, st: &PaintState, layout: &Layout, tree: &ScanTree) {
         g.rect(layout.toolbar_sep, pal.border);
     }
     for b in &layout.toolbar_buttons {
-        let enabled = button_enabled(b.id, st.phase, st.tree.is_some(), true, st.selected_row.is_some(), st.scan_cancelling);
+        let enabled = button_enabled(
+            b.id,
+            st.phase,
+            st.tree.is_some(),
+            true,
+            st.selected_row.is_some(),
+            st.scan_cancelling,
+            st.nav,
+        );
         let hovered = st.hover == Hover::Button(b.id);
-        draw_button(g, st, b.id, toolbar_button_label(b.id), b.rect, enabled, hovered && enabled, false);
+        if matches!(b.id, BtnId::NavBack | BtnId::NavForward | BtnId::NavUp) {
+            draw_icon_button(g, st, b.id, b.rect, enabled, hovered && enabled);
+        } else {
+            draw_button(g, st, b.id, toolbar_button_label(b.id), b.rect, enabled, hovered && enabled, false);
+        }
     }
 
     draw_sidebar(g, st, layout, tree);
@@ -1312,6 +1348,9 @@ fn toolbar_button_label(id: BtnId) -> &'static str {
         BtnId::HomeFolder => "Home Folder",
         BtnId::SystemDrive => "Local Disk (C:)",
         BtnId::Support => "Support",
+        BtnId::NavBack => "Back",
+        BtnId::NavForward => "Forward",
+        BtnId::NavUp => "Up",
     }
 }
 
@@ -1355,6 +1394,27 @@ fn draw_button(g: &Gfx, st: &PaintState, id: BtnId, label: &str, r: RECT, enable
     let text_left = start + icon_sz + icon_gap;
     let tr = RECT { left: text_left, top: r.top, right: (r.right - edge).max(text_left), bottom: r.bottom };
     g.text(label, tr, font, fg, TF_LEFT | DT_END);
+}
+
+/// Compact icon-only toolbar button used by folder history navigation.
+fn draw_icon_button(g: &Gfx, st: &PaintState, id: BtnId, r: RECT, enabled: bool, hovered: bool) {
+    if rect_w(r) <= 0 || rect_h(r) <= 0 {
+        return;
+    }
+    let pal = st.palette;
+    let dpi = st.dpi;
+    let (bg, border, fg) = if !enabled {
+        (pal.button_disabled_bg, Some(pal.button_disabled_border), pal.disabled_fg)
+    } else if hovered {
+        (pal.button_hover, Some(pal.button_border), pal.text)
+    } else {
+        (pal.button_bg, Some(pal.button_border), pal.text)
+    };
+    g.round_rect(r, px(dpi, 8.0), Some(bg), border.map(|c| (c, 1)));
+    let icon_sz = px(dpi, 16.0);
+    let ix = r.left + (rect_w(r) - icon_sz) / 2;
+    let iy = r.top + (rect_h(r) - icon_sz) / 2;
+    draw_icon(g, id, ix, iy, icon_sz, fg);
 }
 
 /// Small icon-only heart button shown top-right on every screen.
@@ -1525,6 +1585,18 @@ fn draw_icon(g: &Gfx, id: BtnId, x: i32, y: i32, size: i32, color: u32) {
                 pts.push((8.0 + 6.6 * hx, 7.2 - 5.6 * hy));
             }
             ic.polyline(&pts);
+        }
+        BtnId::NavBack => {
+            ic.line(3.2, 8.0, 12.8, 8.0);
+            ic.polyline(&[(6.8, 4.4), (3.2, 8.0), (6.8, 11.6)]);
+        }
+        BtnId::NavForward => {
+            ic.line(3.2, 8.0, 12.8, 8.0);
+            ic.polyline(&[(9.2, 4.4), (12.8, 8.0), (9.2, 11.6)]);
+        }
+        BtnId::NavUp => {
+            ic.line(8.0, 12.8, 8.0, 3.2);
+            ic.polyline(&[(4.4, 6.8), (8.0, 3.2), (11.6, 6.8)]);
         }
     }
 }
@@ -1853,8 +1925,34 @@ fn draw_table_row(g: &Gfx, st: &PaintState, layout: &Layout, idx: usize, y: i32,
     let num_color = if selected { pal.text } else { pal.muted };
     let size_rect = RECT { left: cols.size.left, top: y, right: cols.size.right, bottom: y + row_h };
     g.text(&format_size(row.size), size_rect, f.normal, pal.text, TF_RIGHT | DT_END);
+
+    // Percentage visualiser: a slim bar to the left of the percentage text.
+    // Folder rows use the accent colour; files use the quieter file-edge tone.
     let pct_rect = RECT { left: cols.pct.left, top: y, right: cols.pct.right, bottom: y + row_h };
-    g.text(&format_percent(row.percent), pct_rect, f.normal, num_color, TF_RIGHT | DT_END);
+    let pct_text = format_percent(row.percent);
+    let pct_text_w = g.text_width(&pct_text, f.normal);
+    let bar_gap = px(dpi, 7.0);
+    let bar_left = pct_rect.left;
+    let bar_right = (pct_rect.right - pct_text_w - bar_gap).max(bar_left);
+    if bar_right - bar_left >= px(dpi, 8.0) {
+        let bar_h = px(dpi, 5.0).max(3);
+        let bar_top = y + (row_h - bar_h) / 2;
+        let radius = bar_h / 2;
+        let track = RECT { left: bar_left, top: bar_top, right: bar_right, bottom: bar_top + bar_h };
+        g.round_rect(track, radius, Some(pal.track), None);
+        let pct = if row.percent.is_finite() { row.percent.clamp(0.0, 100.0) } else { 0.0 };
+        let track_w = rect_w(track);
+        let mut fill_w = ((track_w as f64) * pct / 100.0).round() as i32;
+        if pct > 0.0 {
+            fill_w = fill_w.max(px(dpi, 2.0).max(1));
+        }
+        fill_w = fill_w.clamp(0, track_w);
+        if fill_w > 0 {
+            let fill = RECT { left: track.left, top: track.top, right: track.left + fill_w, bottom: track.bottom };
+            g.round_rect(fill, radius, Some(if row.is_dir { pal.accent } else { pal.file_edge }), None);
+        }
+    }
+    g.text(&pct_text, pct_rect, f.normal, num_color, TF_RIGHT | DT_END);
     let items_text = match row.items {
         Some(n) => format_count(n),
         None => "—".to_string(),

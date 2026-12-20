@@ -18,6 +18,11 @@ NSTextField *DMMakeLabel(NSFont *font, NSColor *color, NSTextAlignment alignment
            detailColor:(NSColor *)detailColor;
 @end
 
+/// Table cell that draws a horizontal percentage bar beside a right-aligned value.
+@interface DMPercentCellView : NSTableCellView
+- (void)configurePercent:(double)percent folder:(BOOL)folder;
+@end
+
 /// Empty state shown before the first scan completes.
 @interface DMWelcomeView : NSView
 @property (nonatomic, copy) void (^onChoose)(void);

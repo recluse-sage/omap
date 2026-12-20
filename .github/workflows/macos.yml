@@ -1,0 +1,41 @@
+name: macOS release assets
+
+on:
+  push:
+    paths:
+      - "src/**"
+      - "Resources/**"
+      - "tests/**"
+      - "Makefile"
+      - ".github/workflows/macos.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify committed macOS builds
+        run: |
+          set -euo pipefail
+          test -s site/public/Omap-1.0.0.dmg
+          test -s site/public/Omap-1.0.0-universal.zip
+
+      - name: Upload macOS builds and checksums to v1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum site/public/Omap-1.0.0.dmg site/public/Omap-1.0.0-universal.zip
+          cd site/public
+          sha256sum Omap-1.0.0.dmg > Omap-1.0.0.dmg.sha256
+          sha256sum Omap-1.0.0-universal.zip > Omap-1.0.0-universal.zip.sha256
+          gh release upload v1.0.0 \
+            Omap-1.0.0.dmg Omap-1.0.0.dmg.sha256 \
+            Omap-1.0.0-universal.zip Omap-1.0.0-universal.zip.sha256 \
+            --clobber

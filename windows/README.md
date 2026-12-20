@@ -13,12 +13,13 @@ Version 1.0.0. Windows x64 and ARM64 portable builds and per-user MSI installers
 - Pick a folder, scan Home, scan Local Disk (C:), or drag a folder onto the window.
 - Background scan with live file/byte progress and a working Stop button.
 - Sidebar folder tree with sizes and lazy expansion.
-- Sortable table of direct folders and files: **Name**, **Size**, **% of Parent**, **Items**. Click a column header to sort; ties fall back to name ascending.
+- Folder history: Back, Forward and Up toolbar buttons, wired to `Alt+Left`, `Alt+Right` and `Alt+Up`.
+- Sortable table of direct folders and files: **Name**, **Size**, **% of Parent** (with a horizontal percentage bar, accent for folders), **Items**. Click a column header to sort; ties fall back to name ascending.
 - Squarified treemap of the selected folder: up to 48 tiles plus a "smaller items" aggregate; click a tile to select its row, double-click to open a folder or reveal a file.
 - **Reveal in Explorer** (`Ctrl+Enter`) and **Move to Recycle Bin** (`Delete`) with confirmation. After a successful recycle, the in-memory sizes update without a rescan. Drive roots, system folders, the user profile root, and known folders themselves are protected from the Recycle action.
 - Light and dark appearance follows Windows. Per-Monitor V2 DPI aware.
 - **Support Omap**: the heart button in the top-right corner (shown on every screen) or `F1` opens Support Omap at `omap.selimabdulsalam.com/#support` in your default browser.
-- Keyboard shortcuts: `F1` support Omap, `Ctrl+O` choose folder, `F5` / `Ctrl+R` rescan, `Esc` stop, `Ctrl+Enter` reveal, `Delete` recycle, `Tab` switch sidebar/table focus, arrows/Home/End/PageUp/PageDown navigate, `Enter` opens a folder.
+- Keyboard shortcuts: `Alt+Left` back, `Alt+Right` forward, `Alt+Up` up a folder, `F1` support Omap, `Ctrl+O` choose folder, `F5` / `Ctrl+R` rescan, `Esc` stop, `Ctrl+Enter` reveal, `Delete` recycle, `Tab` switch sidebar/table focus, arrows/Home/End/PageUp/PageDown navigate, `Enter` opens a folder.
 - Single portable executable with no installer or runtime requirements. The Windows x64 and ARM64 MSIs install the same executable for the current account, with no admin prompt, plus a Start Menu shortcut and an Apps & Features entry.
 
 ## Requirements

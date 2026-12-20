@@ -1,4 +1,5 @@
 #import "DMWidgets.h"
+#import <math.h>
 
 static CGFloat DMTextHeight(NSFont *font) {
     return ceil(font.ascender - font.descender + font.leading) + 1;
@@ -100,6 +101,115 @@ NSTextField *DMMakeLabel(NSFont *font, NSColor *color, NSTextAlignment alignment
     CGFloat titleHeight = DMTextHeight(_titleLabel.font);
     CGFloat titleWidth = MAX(0, w - x - rightPad - (detailWidth > 0 ? detailWidth + 6 : 0));
     _titleLabel.frame = NSMakeRect(x, round((h - titleHeight) / 2), titleWidth, titleHeight);
+}
+
+@end
+
+#pragma mark - DMPercentCellView
+
+@implementation DMPercentCellView {
+    NSTextField *_percentLabel;
+    double _percent;
+    BOOL _folder;
+    BOOL _emphasized;
+}
+
+- (instancetype)initWithFrame:(NSRect)frameRect {
+    if ((self = [super initWithFrame:frameRect])) {
+        _percentLabel = DMMakeLabel([NSFont monospacedDigitSystemFontOfSize:12 weight:NSFontWeightRegular],
+                                    [NSColor secondaryLabelColor],
+                                    NSTextAlignmentRight);
+        [self addSubview:_percentLabel];
+        _percent = 0;
+        _folder = NO;
+        _emphasized = NO;
+    }
+    return self;
+}
+
+- (void)refreshEmphasis {
+    _emphasized = (self.backgroundStyle == NSBackgroundStyleEmphasized);
+}
+
+- (void)applyColors {
+    _percentLabel.textColor = _emphasized ? [NSColor alternateSelectedControlTextColor] : [NSColor secondaryLabelColor];
+}
+
+- (void)configurePercent:(double)percent folder:(BOOL)folder {
+    _percent = isfinite(percent) ? fmin(fmax(percent, 0.0), 100.0) : 0.0;
+    _folder = folder;
+    _percentLabel.stringValue = [NSString stringWithFormat:@"%.1f%%", _percent];
+    [self refreshEmphasis];
+    [self applyColors];
+    [self layoutContents];
+    [self setNeedsDisplay:YES];
+}
+
+- (void)setBackgroundStyle:(NSBackgroundStyle)backgroundStyle {
+    [super setBackgroundStyle:backgroundStyle];
+    [self refreshEmphasis];
+    [self applyColors];
+    [self setNeedsDisplay:YES];
+}
+
+- (void)setFrameSize:(NSSize)newSize {
+    [super setFrameSize:newSize];
+    [self layoutContents];
+    [self setNeedsDisplay:YES];
+}
+
+- (void)layoutContents {
+    CGFloat w = self.bounds.size.width;
+    CGFloat h = self.bounds.size.height;
+    if (w <= 0 || h <= 0) {
+        return;
+    }
+    CGFloat labelWidth = 48;
+    CGFloat labelHeight = DMTextHeight(_percentLabel.font);
+    _percentLabel.frame = NSMakeRect(w - labelWidth - 4, round((h - labelHeight) / 2), labelWidth, labelHeight);
+}
+
+- (void)drawRect:(NSRect)dirtyRect {
+    (void)dirtyRect;
+    CGFloat w = self.bounds.size.width;
+    CGFloat h = self.bounds.size.height;
+    if (w <= 0 || h <= 0) {
+        return;
+    }
+    CGFloat labelWidth = 48;
+    CGFloat barX = 5;
+    CGFloat barRight = w - labelWidth - 8;
+    CGFloat barWidth = barRight - barX;
+    if (barWidth < 4) {
+        return;
+    }
+    CGFloat barHeight = 5;
+    NSRect track = NSMakeRect(barX, round((h - barHeight) / 2), barWidth, barHeight);
+    NSBezierPath *trackPath = [NSBezierPath bezierPathWithRoundedRect:track xRadius:barHeight / 2 yRadius:barHeight / 2];
+    NSColor *trackColor = _emphasized
+        ? [NSColor colorWithCalibratedWhite:1 alpha:0.24]
+        : [NSColor colorWithCalibratedWhite:0.5 alpha:0.18];
+    [trackColor setFill];
+    [trackPath fill];
+
+    if (_percent > 0) {
+        CGFloat fillWidth = round(barWidth * _percent / 100.0);
+        fillWidth = fmin(fmax(fillWidth, 2), barWidth);
+        NSRect fillRect = NSMakeRect(barX, track.origin.y, fillWidth, barHeight);
+        NSBezierPath *fillPath = [NSBezierPath bezierPathWithRoundedRect:fillRect xRadius:barHeight / 2 yRadius:barHeight / 2];
+        NSColor *fillColor;
+        if (_emphasized) {
+            fillColor = [NSColor colorWithCalibratedWhite:1 alpha:(_folder ? 0.95 : 0.65)];
+        } else if (_folder) {
+            // Match the treemap's first tile so the visualiser stays on-brand
+            // regardless of the user's system accent colour.
+            fillColor = [NSColor colorWithSRGBRed:0.00 green:0.48 blue:1.00 alpha:1];
+        } else {
+            fillColor = [[NSColor secondaryLabelColor] colorWithAlphaComponent:0.55];
+        }
+        [fillColor setFill];
+        [fillPath fill];
+    }
 }
 
 @end

@@ -66,6 +66,7 @@ release: build test dmg
 	cp -R $(BUNDLE) $(DIST)/$(APP).app
 	ditto -c -k --keepParent $(DIST)/$(APP).app $(DIST)/$(APP)-$(VERSION)-universal.zip
 	rm -rf $(DIST)/$(APP).app
+	cp dist/$(APP)-$(VERSION)-universal.zip site/public/
 	cd $(DIST) && shasum -a 256 $(APP)-$(VERSION)-universal.zip > $(APP)-$(VERSION)-universal.zip.sha256
 	cd $(DIST) && shasum -a 256 $(APP)-$(VERSION).dmg > $(APP)-$(VERSION).dmg.sha256
 	@cat $(DIST)/$(APP)-$(VERSION)-universal.zip.sha256

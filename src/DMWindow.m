@@ -8,6 +8,51 @@ static NSString *const DMToolbarRescan = @"OmapRescan";
 static NSString *const DMToolbarStop = @"OmapStop";
 static NSString *const DMToolbarReveal = @"OmapReveal";
 static NSString *const DMToolbarTrash = @"OmapTrash";
+static NSString *const DMToolbarBack = @"OmapBack";
+static NSString *const DMToolbarForward = @"OmapForward";
+static NSString *const DMToolbarUp = @"OmapUp";
+
+typedef NS_ENUM(NSInteger, DMNavGlyph) {
+    DMNavGlyphBack,
+    DMNavGlyphForward,
+    DMNavGlyphUp,
+};
+
+static NSImage *DMNavTemplateImage(DMNavGlyph glyph) {
+    NSImage *image = [NSImage imageWithSize:NSMakeSize(16, 16)
+                                    flipped:YES
+                             drawingHandler:^BOOL(NSRect rect) {
+        (void)rect;
+        NSBezierPath *path = [NSBezierPath bezierPath];
+        path.lineWidth = 1.7;
+        path.lineCapStyle = NSLineCapStyleRound;
+        path.lineJoinStyle = NSLineJoinStyleRound;
+        if (glyph == DMNavGlyphBack) {
+            [path moveToPoint:NSMakePoint(13, 8)];
+            [path lineToPoint:NSMakePoint(3.4, 8)];
+            [path moveToPoint:NSMakePoint(6.8, 4.4)];
+            [path lineToPoint:NSMakePoint(3.2, 8)];
+            [path lineToPoint:NSMakePoint(6.8, 11.6)];
+        } else if (glyph == DMNavGlyphForward) {
+            [path moveToPoint:NSMakePoint(3, 8)];
+            [path lineToPoint:NSMakePoint(12.6, 8)];
+            [path moveToPoint:NSMakePoint(9.2, 4.4)];
+            [path lineToPoint:NSMakePoint(12.8, 8)];
+            [path lineToPoint:NSMakePoint(9.2, 11.6)];
+        } else {
+            [path moveToPoint:NSMakePoint(8, 13)];
+            [path lineToPoint:NSMakePoint(8, 3.4)];
+            [path moveToPoint:NSMakePoint(4.4, 6.8)];
+            [path lineToPoint:NSMakePoint(8, 3.2)];
+            [path lineToPoint:NSMakePoint(11.6, 6.8)];
+        }
+        [[NSColor blackColor] setStroke];
+        [path stroke];
+        return YES;
+    }];
+    image.template = YES;
+    return image;
+}
 
 static void DMPinEdges(NSView *child, NSView *parent) {
     child.translatesAutoresizingMaskIntoConstraints = NO;
@@ -61,6 +106,10 @@ static NSFont *DMNumericFont(void) {
 @property (nonatomic) NSTimeInterval lastScanDuration;
 @property (nonatomic) BOOL didPositionSplits;
 
+@property (nonatomic, strong) NSMutableArray<DMNode *> *history;
+@property (nonatomic) NSUInteger historyIndex;
+@property (nonatomic) BOOL navigatingHistory;
+
 @property (nonatomic, strong) DMStatusBarView *statusBar;
 @property (nonatomic, strong) DMWelcomeView *welcomeView;
 @property (nonatomic, strong) NSSplitView *outerSplit;
@@ -92,6 +141,8 @@ static NSFont *DMNumericFont(void) {
         _sortKey = @"size";
         _sortAscending = NO;
         _rows = @[];
+        _history = [NSMutableArray array];
+        _historyIndex = 0;
         [self setupUI];
         [window setFrameAutosaveName:@"OmapMainWindow"];
         if (![window setFrameUsingName:@"OmapMainWindow"]) {
@@ -220,8 +271,8 @@ static NSFont *DMNumericFont(void) {
     NSTableColumn *percentColumn = [[NSTableColumn alloc] initWithIdentifier:@"pct"];
     [[percentColumn headerCell] setStringValue:@"% of Parent"];
     [[percentColumn headerCell] setAlignment:NSTextAlignmentRight];
-    percentColumn.width = 88;
-    percentColumn.minWidth = 72;
+    percentColumn.width = 140;
+    percentColumn.minWidth = 112;
     percentColumn.resizingMask = NSTableColumnUserResizingMask;
     percentColumn.sortDescriptorPrototype = [NSSortDescriptor sortDescriptorWithKey:@"pct" ascending:NO];
     NSTableColumn *itemsColumn = [[NSTableColumn alloc] initWithIdentifier:@"items"];
@@ -416,6 +467,11 @@ static NSFont *DMNumericFont(void) {
     self.welcomeView.hidden = YES;
     self.outerSplit.hidden = NO;
 
+    [self.history removeAllObjects];
+    [self.history addObject:root];
+    self.historyIndex = 0;
+    self.navigatingHistory = NO;
+
     [self.outlineView reloadData];
     [self.outlineView expandItem:root];
     [self selectNode:root];
@@ -494,6 +550,53 @@ static NSFont *DMNumericFont(void) {
     self.progressTimer = nil;
     self.statusBar.leftLabel.stringValue = @"Stopping…";
     [self.scanner cancel];
+}
+
+- (void)navigateBack:(id)sender {
+    (void)sender;
+    if (self.scanning || self.historyIndex == 0) {
+        return;
+    }
+    NSUInteger pos = self.historyIndex;
+    while (pos > 0) {
+        pos -= 1;
+        DMNode *node = self.history[pos];
+        if ([self nodeIsAttachedToTree:node]) {
+            self.historyIndex = pos;
+            [self selectNode:node];
+            return;
+        }
+    }
+}
+
+- (void)navigateForward:(id)sender {
+    (void)sender;
+    if (self.scanning) {
+        return;
+    }
+    NSUInteger pos = self.historyIndex + 1;
+    while (pos < self.history.count) {
+        DMNode *node = self.history[pos];
+        if ([self nodeIsAttachedToTree:node]) {
+            self.historyIndex = pos;
+            [self selectNode:node];
+            return;
+        }
+        pos += 1;
+    }
+}
+
+- (void)navigateUp:(id)sender {
+    (void)sender;
+    if (self.scanning || !self.currentNode) {
+        return;
+    }
+    DMNode *parent = self.currentNode.parent;
+    if (!parent) {
+        return;
+    }
+    [self recordHistoryForNode:parent];
+    [self selectNode:parent];
 }
 
 - (void)revealSelected:(id)sender {
@@ -651,9 +754,58 @@ static NSFont *DMNumericFont(void) {
     [self.treemapView setItems:items];
 }
 
-- (void)displayNode:(DMNode *)node {
+- (void)recordHistoryForNode:(DMNode *)node {
     if (!node) {
         return;
+    }
+    DMNode *current = self.historyIndex < self.history.count ? self.history[self.historyIndex] : nil;
+    if (current == node && self.history.count > 0) {
+        return;
+    }
+    if (self.historyIndex + 1 < self.history.count) {
+        [self.history removeObjectsInRange:NSMakeRange(self.historyIndex + 1, self.history.count - self.historyIndex - 1)];
+    }
+    [self.history addObject:node];
+    if (self.history.count > 200) {
+        [self.history removeObjectAtIndex:0];
+    }
+    self.historyIndex = self.history.count - 1;
+}
+
+- (BOOL)nodeIsAttachedToTree:(DMNode *)node {
+    if (!node) {
+        return NO;
+    }
+    if (node == self.root) {
+        return YES;
+    }
+    DMNode *cursor = node;
+    for (NSUInteger guard = 0; guard < 100000; guard++) {
+        DMNode *parent = cursor.parent;
+        if (!parent) {
+            return NO;
+        }
+        if ([parent.children indexOfObjectIdenticalTo:cursor] == NSNotFound) {
+            return NO;
+        }
+        if (parent == self.root) {
+            return YES;
+        }
+        cursor = parent;
+    }
+    return NO;
+}
+
+- (void)displayNode:(DMNode *)node {
+    [self displayNode:node recordHistory:!self.navigatingHistory];
+}
+
+- (void)displayNode:(DMNode *)node recordHistory:(BOOL)recordHistory {
+    if (!node) {
+        return;
+    }
+    if (recordHistory) {
+        [self recordHistoryForNode:node];
     }
     self.currentNode = node;
     NSMutableArray *rows = [NSMutableArray arrayWithArray:node.children];
@@ -683,14 +835,21 @@ static NSFont *DMNumericFont(void) {
     if (!node) {
         return;
     }
+    BOOL wasNavigating = self.navigatingHistory;
+    self.navigatingHistory = YES;
     [self expandAncestorsOfNode:node];
     NSInteger row = [self.outlineView rowForItem:node];
     if (row >= 0 && self.outlineView.selectedRow != row) {
         [self.outlineView selectRowIndexes:[NSIndexSet indexSetWithIndex:(NSUInteger)row] byExtendingSelection:NO];
         [self.outlineView scrollRowToVisible:row];
+        if (self.currentNode != node) {
+            [self displayNode:node recordHistory:NO];
+        }
     } else {
-        [self displayNode:node];
+        [self displayNode:node recordHistory:NO];
     }
+    self.navigatingHistory = wasNavigating;
+    [self updateToolbarState];
 }
 
 - (void)activateRow:(NSInteger)rowIndex {
@@ -699,6 +858,7 @@ static NSFont *DMNumericFont(void) {
     }
     id row = self.rows[(NSUInteger)rowIndex];
     if ([row isKindOfClass:[DMNode class]]) {
+        [self recordHistoryForNode:(DMNode *)row];
         [self selectNode:(DMNode *)row];
     } else if ([row isKindOfClass:[DMFile class]]) {
         [[NSWorkspace sharedWorkspace] activateFileViewerSelectingURLs:@[[NSURL fileURLWithPath:[self pathOfRow:row]]]];
@@ -803,19 +963,14 @@ static NSFont *DMNumericFont(void) {
         return cell;
     }
     if ([identifier isEqualToString:@"pct"]) {
-        DMCellView *cell = (DMCellView *)[tableView makeViewWithIdentifier:@"PctCell" owner:self];
+        DMPercentCellView *cell = (DMPercentCellView *)[tableView makeViewWithIdentifier:@"PctCell" owner:self];
         if (!cell) {
-            cell = [[DMCellView alloc] initWithIcon:NO detail:NO alignment:NSTextAlignmentRight];
+            cell = [[DMPercentCellView alloc] initWithFrame:NSZeroRect];
             cell.identifier = @"PctCell";
-            cell.titleLabel.font = DMNumericFont();
         }
         double parentSize = (double)self.currentNode.size;
         double pct = parentSize > 0 ? (double)[self sizeOfRow:item] / parentSize * 100.0 : 0.0;
-        [cell configureTitle:[NSString stringWithFormat:@"%.1f%%", pct]
-                      detail:nil
-                       image:nil
-                  titleColor:[NSColor secondaryLabelColor]
-                 detailColor:nil];
+        [cell configurePercent:pct folder:[item isKindOfClass:[DMNode class]]];
         return cell;
     }
     if ([identifier isEqualToString:@"items"]) {
@@ -902,7 +1057,28 @@ static NSFont *DMNumericFont(void) {
     (void)toolbar;
     (void)flag;
     NSToolbarItem *item = [[NSToolbarItem alloc] initWithItemIdentifier:itemIdentifier];
-    if ([itemIdentifier isEqualToString:DMToolbarScan]) {
+    if ([itemIdentifier isEqualToString:DMToolbarBack]) {
+        item.label = @"Back";
+        item.paletteLabel = @"Back";
+        item.toolTip = @"Go back (⌘[)";
+        item.image = DMNavTemplateImage(DMNavGlyphBack);
+        item.target = self;
+        item.action = @selector(navigateBack:);
+    } else if ([itemIdentifier isEqualToString:DMToolbarForward]) {
+        item.label = @"Forward";
+        item.paletteLabel = @"Forward";
+        item.toolTip = @"Go forward (⌘])";
+        item.image = DMNavTemplateImage(DMNavGlyphForward);
+        item.target = self;
+        item.action = @selector(navigateForward:);
+    } else if ([itemIdentifier isEqualToString:DMToolbarUp]) {
+        item.label = @"Up";
+        item.paletteLabel = @"Enclosing Folder";
+        item.toolTip = @"Go to the enclosing folder (⌘↑)";
+        item.image = DMNavTemplateImage(DMNavGlyphUp);
+        item.target = self;
+        item.action = @selector(navigateUp:);
+    } else if ([itemIdentifier isEqualToString:DMToolbarScan]) {
         item.label = @"Scan Folder";
         item.paletteLabel = @"Scan Folder";
         item.toolTip = @"Choose a folder to scan (⌘O)";
@@ -943,7 +1119,7 @@ static NSFont *DMNumericFont(void) {
 
 - (NSArray<NSToolbarItemIdentifier> *)toolbarAllowedItemIdentifiers:(NSToolbar *)toolbar {
     (void)toolbar;
-    return @[DMToolbarScan, DMToolbarRescan, DMToolbarStop, NSToolbarFlexibleSpaceItemIdentifier, DMToolbarReveal, DMToolbarTrash];
+    return @[DMToolbarBack, DMToolbarForward, DMToolbarUp, DMToolbarScan, DMToolbarRescan, DMToolbarStop, NSToolbarFlexibleSpaceItemIdentifier, DMToolbarReveal, DMToolbarTrash];
 }
 
 - (NSArray<NSToolbarItemIdentifier> *)toolbarDefaultItemIdentifiers:(NSToolbar *)toolbar {
@@ -960,6 +1136,15 @@ static NSFont *DMNumericFont(void) {
 - (BOOL)isActionEnabled:(SEL)action {
     if (action == @selector(scanFolder:)) {
         return YES;
+    }
+    if (action == @selector(navigateBack:)) {
+        return !self.scanning && self.historyIndex > 0;
+    }
+    if (action == @selector(navigateForward:)) {
+        return !self.scanning && self.historyIndex + 1 < self.history.count;
+    }
+    if (action == @selector(navigateUp:)) {
+        return !self.scanning && self.currentNode.parent != nil;
     }
     if (action == @selector(rescan:)) {
         return !self.scanning && self.scanPath.length > 0;

@@ -19,7 +19,8 @@ The Windows ZIPs contain `Omap.exe` at the top level. The Windows MSIs install O
 
 ## Features
 
-- Folder tree, sortable details list (Name, Size, % of Parent, Items), and a colour-coded treemap in one window.
+- Folder tree, sortable details list (Name, Size, % of Parent with a visual bar, Items), and a colour-coded treemap in one window.
+- Back, Forward and Up navigation buttons in the toolbar (Alt+Left, Alt+Right, Alt+Up), plus the same history on macOS.
 - Background scan with live progress and a working Stop button.
 - Reveal in Finder on macOS and Reveal in Explorer on Windows.
 - Move to Trash on macOS and Move to Recycle Bin on Windows, with a confirmation first.

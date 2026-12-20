@@ -24,7 +24,7 @@ use windows::Win32::UI::HiDpi::{
 };
 use windows::Win32::UI::Input::KeyboardAndMouse::{
     GetKeyState, TrackMouseEvent, TME_LEAVE, TRACKMOUSEEVENT, VK_CONTROL, VK_DELETE, VK_DOWN, VK_END, VK_ESCAPE,
-    VK_F1, VK_F5, VK_HOME, VK_LEFT, VK_NEXT, VK_PRIOR, VK_RETURN, VK_RIGHT, VK_SPACE, VK_TAB, VK_UP,
+    VK_F1, VK_F5, VK_HOME, VK_LEFT, VK_MENU, VK_NEXT, VK_PRIOR, VK_RETURN, VK_RIGHT, VK_SPACE, VK_TAB, VK_UP,
 };
 use windows::Win32::UI::Shell::{DragAcceptFiles, DragFinish, DragQueryFileW, HDROP};
 use windows::Win32::UI::WindowsAndMessaging::{
@@ -51,7 +51,7 @@ use crate::core::view::{build_rows, sort_rows, Row, SortColumn, SortDir, SortSta
 use crate::platform_win::fs_win::WinFs;
 use crate::platform_win::paint::{
     self, compute_layout, compute_tiles, px, rect_contains, rect_h, rect_w, tree_chevron_zone, BtnId, Fonts, Hover,
-    Layout, LayoutInput, PaintState, Palette, Phase, TreeRow,
+    Layout, LayoutInput, NavState, PaintState, Palette, Phase, TreeRow,
 };
 use crate::platform_win::{shell, theme};
 
@@ -394,6 +394,8 @@ pub struct App {
     selected_row: Option<usize>,
     sidebar_scroll: i32,
     table_scroll: i32,
+    history: Vec<NodeId>,
+    history_index: usize,
     focus: FocusPane,
     error_msg: Option<String>,
     load_error: Option<String>,
@@ -439,6 +441,8 @@ impl App {
             selected_row: None,
             sidebar_scroll: 0,
             table_scroll: 0,
+            history: Vec::new(),
+            history_index: 0,
             focus: FocusPane::Table,
             error_msg: None,
             load_error: None,
@@ -503,6 +507,22 @@ impl App {
         compute_layout(&input)
     }
 
+    fn nav_state(&self) -> NavState {
+        let ready = self.effective_phase() == Phase::Ready && self.tree.is_some();
+        if !ready {
+            return NavState::default();
+        }
+        let can_back = self.history_index > 0;
+        let can_forward = self.history_index + 1 < self.history.len();
+        let can_up = self
+            .tree
+            .as_ref()
+            .and_then(|t| t.node(self.current_folder))
+            .and_then(|n| n.parent)
+            .is_some();
+        NavState { can_back, can_forward, can_up }
+    }
+
     fn btn_enabled(&self, id: BtnId) -> bool {
         let phase = self.effective_phase();
         paint::button_enabled(
@@ -512,6 +532,7 @@ impl App {
             self.root_path.is_some(),
             self.selected_row.is_some(),
             self.phase == Phase::Scanning && self.stop_requested,
+            self.nav_state(),
         )
     }
 
@@ -760,6 +781,7 @@ impl App {
             scan_elapsed_ms,
             drive_label: self.drive_label.as_deref(),
             load_error: self.load_error.as_deref(),
+            nav: self.nav_state(),
         };
         paint::paint(hdc, &state, &layout);
     }
@@ -864,6 +886,8 @@ impl App {
         self.current_folder = 0;
         self.sidebar_scroll = 0;
         self.table_scroll = 0;
+        self.history.clear();
+        self.history_index = 0;
         self.focus = FocusPane::Table;
         self.error_msg = None;
         self.load_error = None;
@@ -941,6 +965,8 @@ impl App {
         self.current_folder = 0;
         self.sidebar_scroll = 0;
         self.table_scroll = 0;
+        self.history.clear();
+        self.history_index = 0;
         self.load_error = None;
         self.hover = Hover::None;
         self.error_msg = error;
@@ -963,6 +989,9 @@ impl App {
         self.selected_row = None;
         self.sidebar_scroll = 0;
         self.table_scroll = 0;
+        self.history.clear();
+        self.history.push(root);
+        self.history_index = 0;
         self.hover = Hover::None;
         self.focus = FocusPane::Table;
         self.load_folder(root);
@@ -1005,15 +1034,107 @@ impl App {
         self.clamp_scrolls();
     }
 
-    fn select_folder(&mut self, id: NodeId) {
+    fn record_history(&mut self, id: NodeId) {
+        if self.history_index < self.history.len() && self.history[self.history_index] == id {
+            return;
+        }
+        if self.history_index + 1 < self.history.len() {
+            self.history.truncate(self.history_index + 1);
+        }
+        self.history.push(id);
+        if self.history.len() > 200 {
+            let drop = self.history.len() - 200;
+            self.history.drain(0..drop);
+        }
+        self.history_index = self.history.len() - 1;
+    }
+
+    fn history_node_attached(&self, id: NodeId) -> bool {
         let Some(tree) = self.tree.as_ref() else {
+            return false;
+        };
+        let mut cur = Some(id);
+        let mut guard = 0usize;
+        while let Some(node_id) = cur {
+            if node_id == tree.root {
+                return true;
+            }
+            cur = tree.node(node_id).and_then(|n| n.parent);
+            guard += 1;
+            if guard > MAX_TREE_ROWS {
+                break;
+            }
+        }
+        false
+    }
+
+    fn apply_history_folder(&mut self, id: NodeId) {
+        if self.history_node_attached(id) {
+            self.select_folder_inner(id, false);
+        }
+    }
+
+    fn navigate_back(&mut self) {
+        if self.effective_phase() != Phase::Ready || self.history_index == 0 {
+            return;
+        }
+        let mut pos = self.history_index;
+        while pos > 0 {
+            pos -= 1;
+            if let Some(&id) = self.history.get(pos) {
+                if self.history_node_attached(id) {
+                    self.history_index = pos;
+                    self.apply_history_folder(id);
+                    return;
+                }
+            }
+        }
+    }
+
+    fn navigate_forward(&mut self) {
+        if self.effective_phase() != Phase::Ready {
+            return;
+        }
+        let mut pos = self.history_index + 1;
+        while pos < self.history.len() {
+            let id = self.history[pos];
+            if self.history_node_attached(id) {
+                self.history_index = pos;
+                self.apply_history_folder(id);
+                return;
+            }
+            pos += 1;
+        }
+    }
+
+    fn navigate_up(&mut self) {
+        if self.effective_phase() != Phase::Ready {
+            return;
+        }
+        let Some(parent) = self
+            .tree
+            .as_ref()
+            .and_then(|t| t.node(self.current_folder))
+            .and_then(|n| n.parent)
+        else {
             return;
         };
-        let Some(node) = tree.node(id) else {
+        self.select_folder(parent);
+    }
+
+    fn select_folder(&mut self, id: NodeId) {
+        self.select_folder_inner(id, true);
+    }
+
+    fn select_folder_inner(&mut self, id: NodeId, record_history: bool) {
+        let Some(parent) = self.tree.as_ref().and_then(|t| t.node(id)).map(|n| n.parent) else {
             return;
         };
+        if record_history {
+            self.record_history(id);
+        }
         // Keep every ancestor expanded so the selected folder stays visible.
-        let mut cur = node.parent;
+        let mut cur = parent;
         let mut guard = 0usize;
         while let Some(pid) = cur {
             guard += 1;
@@ -1021,7 +1142,7 @@ impl App {
                 break;
             }
             self.expanded.insert(pid);
-            cur = tree.node(pid).and_then(|n| n.parent);
+            cur = self.tree.as_ref().and_then(|t| t.node(pid)).and_then(|n| n.parent);
         }
         let changed = self.current_folder != id;
         self.current_folder = id;
@@ -1494,6 +1615,9 @@ impl App {
                 Some(path) if path.is_dir() => self.start_scan(path),
                 _ => shell::error_box(self.hwnd, "Omap", "Couldn't find the system drive."),
             },
+            BtnId::NavBack => self.navigate_back(),
+            BtnId::NavForward => self.navigate_forward(),
+            BtnId::NavUp => self.navigate_up(),
             BtnId::Support => self.action_support(),
         }
     }
@@ -1660,6 +1784,21 @@ impl App {
 
     fn on_key_down(&mut self, vk: u16) {
         let ctrl = unsafe { GetKeyState(VK_CONTROL.0 as i32) < 0 };
+        let alt = unsafe { GetKeyState(VK_MENU.0 as i32) < 0 };
+        if alt && self.effective_phase() == Phase::Ready {
+            if vk == VK_LEFT.0 {
+                self.navigate_back();
+                return;
+            }
+            if vk == VK_RIGHT.0 {
+                self.navigate_forward();
+                return;
+            }
+            if vk == VK_UP.0 {
+                self.navigate_up();
+                return;
+            }
+        }
         if ctrl && vk == b'O' as u16 {
             self.action_choose_folder();
             return;
