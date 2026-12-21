@@ -17,6 +17,8 @@ Cloudflare Worker for `omap.selimabdulsalam.com`: serves the static site, proxie
 
 The Worker runs before HTML routes, official downloads, and `/api/*` only; CSS, JS, fonts and images stay asset-first to keep Worker request usage low.
 
+The site opens one combined post-download dialog for official downloads: OS-specific install and Gatekeeper/SmartScreen steps plus the existing optional support prompt. `site/public/site.js` handles the dialog; `site/public/index.html` and the generated download/guide pages carry the markup.
+
 Response contains `visits` (pageviews, uniqueVisitors, byDay, topRoutes, topSources, byPlatform), `downloads` (total, byDay, byFile, byFormat, byPlatform, bySource) and `health` (status, lastEventDay, lastReportAt). `uniqueVisitors` is the sum of daily unique visits in the window.
 
 The Oasis studio dashboard (`recluse-sage/studio`) reads it server-side through `/api/admin/omap-metrics?window=...`; its `OMAP_STATS_TOKEN` secret must match `STATS_TOKEN`.

@@ -317,6 +317,157 @@ NSTextField *DMMakeLabel(NSFont *font, NSColor *color, NSTextAlignment alignment
 @end
 
 // ---------------------------------------------------------------------------
+#pragma mark - DMScanningView
+
+@implementation DMScanningView {
+    NSImageView *_iconView;
+    NSTextField *_titleLabel;
+    NSTextField *_pathLabel;
+    NSTextField *_countsLabel;
+    NSTextField *_bytesLabel;
+    NSProgressIndicator *_progress;
+    NSButton *_stopButton;
+}
+
+- (instancetype)initWithFrame:(NSRect)frameRect {
+    if ((self = [super initWithFrame:frameRect])) {
+        _iconView = [[NSImageView alloc] initWithFrame:NSZeroRect];
+        _iconView.image = [NSApplication sharedApplication].applicationIconImage;
+        _iconView.imageScaling = NSImageScaleProportionallyUpOrDown;
+        [self addSubview:_iconView];
+
+        _titleLabel = DMMakeLabel([NSFont systemFontOfSize:26 weight:NSFontWeightSemibold],
+                                  [NSColor labelColor], NSTextAlignmentCenter);
+        _titleLabel.stringValue = @"Scanning…";
+        [self addSubview:_titleLabel];
+
+        _pathLabel = DMMakeLabel([NSFont systemFontOfSize:12], [NSColor secondaryLabelColor],
+                                 NSTextAlignmentCenter);
+        [[_pathLabel cell] setLineBreakMode:NSLineBreakByTruncatingMiddle];
+        [self addSubview:_pathLabel];
+
+        _countsLabel = DMMakeLabel([NSFont monospacedDigitSystemFontOfSize:13 weight:NSFontWeightMedium],
+                                   [NSColor labelColor], NSTextAlignmentCenter);
+        _countsLabel.stringValue = @"0 files";
+        [self addSubview:_countsLabel];
+
+        _bytesLabel = DMMakeLabel([NSFont systemFontOfSize:11], [NSColor tertiaryLabelColor],
+                                  NSTextAlignmentCenter);
+        _bytesLabel.stringValue = @"0 bytes scanned";
+        [self addSubview:_bytesLabel];
+
+        _progress = [[NSProgressIndicator alloc] initWithFrame:NSZeroRect];
+        [_progress setStyle:NSProgressIndicatorStyleBar];
+        [_progress setIndeterminate:YES];
+        [_progress setControlSize:NSControlSizeSmall];
+        [_progress setDisplayedWhenStopped:YES];
+        [self addSubview:_progress];
+
+        _stopButton = [[NSButton alloc] initWithFrame:NSZeroRect];
+        _stopButton.bezelStyle = NSBezelStyleRounded;
+        _stopButton.title = @"Stop";
+        _stopButton.font = [NSFont systemFontOfSize:13];
+        _stopButton.target = self;
+        _stopButton.action = @selector(stopPressed);
+        if (@available(macOS 10.14, *)) {
+            _stopButton.bezelColor = [NSColor controlAccentColor];
+        }
+        [self addSubview:_stopButton];
+
+        [self layoutContents];
+    }
+    return self;
+}
+
+- (void)startWithPath:(NSString *)displayPath fullPath:(NSString *)fullPath {
+    _titleLabel.stringValue = @"Scanning…";
+    _pathLabel.stringValue = displayPath ?: @"";
+    _pathLabel.toolTip = fullPath ?: displayPath;
+    _countsLabel.stringValue = @"0 files";
+    _bytesLabel.stringValue = @"0 bytes scanned";
+    _stopButton.enabled = YES;
+    [_progress startAnimation:nil];
+    [self setNeedsDisplay:YES];
+    [self layoutContents];
+}
+
+- (void)updateCounts:(NSString *)countsText bytesText:(NSString *)bytesText {
+    _countsLabel.stringValue = countsText ?: @"";
+    _bytesLabel.stringValue = bytesText ?: @"";
+}
+
+- (void)setStopping {
+    _titleLabel.stringValue = @"Stopping…";
+    _stopButton.enabled = NO;
+}
+
+- (void)stopAnimating {
+    [_progress stopAnimation:nil];
+    _stopButton.enabled = YES;
+}
+
+- (void)stopPressed {
+    if (self.onStop) {
+        self.onStop();
+    }
+}
+
+- (void)setFrameSize:(NSSize)newSize {
+    [super setFrameSize:newSize];
+    [self layoutContents];
+}
+
+- (void)layoutContents {
+    CGFloat w = self.bounds.size.width;
+    CGFloat h = self.bounds.size.height;
+    if (w <= 0 || h <= 0) {
+        return;
+    }
+    CGFloat maxWidth = MAX(220, MIN(520, w - 48));
+    CGFloat textX = round((w - maxWidth) / 2);
+    CGFloat iconSize = 76;
+    CGFloat titleH = DMTextHeight(_titleLabel.font);
+    CGFloat pathH = DMTextHeight(_pathLabel.font);
+    CGFloat countsH = DMTextHeight(_countsLabel.font);
+    CGFloat bytesH = DMTextHeight(_bytesLabel.font);
+    CGFloat barH = 8;
+    CGFloat buttonH = 30;
+    CGFloat total = iconSize + 14 + titleH + 4 + pathH + 22 + countsH + 2 + bytesH + 16 + barH + 20 + buttonH;
+
+    CGFloat y = round((h + total) / 2);
+    y -= iconSize;
+    _iconView.frame = NSMakeRect(round((w - iconSize) / 2), y, iconSize, iconSize);
+    y -= 14;
+    y -= titleH;
+    _titleLabel.frame = NSMakeRect(textX, y, maxWidth, titleH);
+    y -= 4;
+    y -= pathH;
+    _pathLabel.frame = NSMakeRect(textX, y, maxWidth, pathH);
+    y -= 22;
+    y -= countsH;
+    _countsLabel.frame = NSMakeRect(textX, y, maxWidth, countsH);
+    y -= 2;
+    y -= bytesH;
+    _bytesLabel.frame = NSMakeRect(textX, y, maxWidth, bytesH);
+    y -= 16;
+    CGFloat barW = MIN(300, MAX(160, w - 180));
+    y -= barH;
+    _progress.frame = NSMakeRect(round((w - barW) / 2), y, barW, barH);
+    y -= 20;
+    CGFloat buttonW = 104;
+    y -= buttonH;
+    _stopButton.frame = NSMakeRect(round((w - buttonW) / 2), y, buttonW, buttonH);
+}
+
+- (void)drawRect:(NSRect)dirtyRect {
+    (void)dirtyRect;
+    [[NSColor windowBackgroundColor] setFill];
+    NSRectFill(self.bounds);
+}
+
+@end
+
+// ---------------------------------------------------------------------------
 #pragma mark - DMStatusBarView
 
 @implementation DMStatusBarView {

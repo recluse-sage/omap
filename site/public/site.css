@@ -1110,6 +1110,45 @@ p { margin: 0; }
 .modal__actions .key { width: 100%; padding-inline: 14px; }
 .modal__actions.row .key { flex: 1 1 0; min-width: 0; }
 
+.modal-install {
+  margin: 12px 0 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.modal-install h3 {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 650;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.modal__step .modal-install ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--ink);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+.modal__step .modal-install li { margin: 0 0 .45rem; padding-left: .1rem; }
+.modal__step .modal-install li:last-child { margin-bottom: 0; }
+.modal__step .modal-install strong { color: var(--ink); font-weight: 650; }
+.modal__step .modal-install__note {
+  margin: .65rem 0 0;
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.45;
+}
+.modal__support {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.modal__support p { margin: 0 0 12px; color: var(--muted); }
+.modal__support strong { color: var(--ink); font-weight: 650; }
+.modal__support .modal__actions { margin-top: 0; }
+
 .field { margin-top: 14px; }
 .field label {
   display: block;

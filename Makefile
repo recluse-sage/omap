@@ -55,6 +55,8 @@ dmg: build
 	mkdir -p build/dmg
 	cp -R $(BUNDLE) build/dmg/$(APP).app
 	ln -s /Applications build/dmg/Applications
+	cp Resources/dmg.DS_Store build/dmg/.DS_Store
+	cp Resources/dmg-background.tiff build/dmg/.background.tiff
 	hdiutil create -volname "$(APP) $(VERSION)" -srcfolder build/dmg -ov -format UDZO $(DMG)
 	rm -rf build/dmg
 	cp $(DMG) site/public/$(APP)-$(VERSION).dmg

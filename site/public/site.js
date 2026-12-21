@@ -216,16 +216,19 @@
     if (detectedOs === 'mac') {
       link.setAttribute('href', '/Omap-1.0.0.dmg');
       link.setAttribute('download', 'Omap-1.0.0.dmg');
+      link.setAttribute('data-download-os', 'mac');
       if (label) label.textContent = 'Download for macOS';
     } else if (detectedOs === 'windows') {
       link.setAttribute('href', '/Omap-1.0.0-windows-x64.msi');
       link.setAttribute('download', 'Omap-1.0.0-windows-x64.msi');
+      link.setAttribute('data-download-os', 'windows');
       if (label) label.textContent = 'Download for Windows';
     } else {
       // Unknown, mobile, or Linux: open the chooser without the donation prompt.
       link.setAttribute('href', '/download');
       link.removeAttribute('download');
       link.removeAttribute('data-download');
+      link.removeAttribute('data-download-os');
       if (label) label.textContent = 'Choose your download';
     }
   });
@@ -303,12 +306,35 @@
     for (var i = 0; i < steps.length; i++) {
       steps[i].hidden = steps[i].getAttribute('data-step') !== name;
     }
-    var target = name === 'pay' ? amountInput : modal.querySelector('[data-step="' + name + '"] .key');
+    var labels = {
+      download: 'Omap download',
+      prompt: 'Support Omap',
+      pay: 'Make a donation',
+      done: 'Support Omap',
+    };
+    card.setAttribute('aria-label', labels[name] || 'Omap');
+    var target = name === 'pay'
+      ? amountInput
+      : (name === 'download' ? card : modal.querySelector('[data-step="' + name + '"] .key'));
     if (target) {
       window.setTimeout(function () {
         try { target.focus(); } catch (e) {}
       }, 30);
     }
+  }
+  function showInstallOs(os) {
+    var blocks = modal.querySelectorAll('[data-install-os]');
+    for (var i = 0; i < blocks.length; i++) {
+      blocks[i].hidden = blocks[i].getAttribute('data-install-os') !== os;
+    }
+  }
+  function downloadOsFor(link) {
+    var explicit = link.getAttribute('data-download-os');
+    if (explicit === 'mac' || explicit === 'windows') return explicit;
+    var href = link.getAttribute('href') || '';
+    if (/\.dmg$/i.test(href) || /universal\.zip$/i.test(href)) return 'mac';
+    if (/windows/i.test(href)) return 'windows';
+    return detectedOs === 'windows' ? 'windows' : 'mac';
   }
   function setBackgroundInert(on) {
     var children = doc.body.children;
@@ -319,8 +345,9 @@
       else el.removeAttribute('inert');
     }
   }
-  function openModal(step) {
-    var name = step === 'prompt' ? 'prompt' : 'pay';
+  function openModal(step, os) {
+    var name = step === 'download' ? 'download' : (step === 'pay' ? 'pay' : 'prompt');
+    if (name === 'download') showInstallOs(os === 'windows' ? 'windows' : 'mac');
     if (!modal.hidden && !closing) {
       showStep(name);
       return;
@@ -506,11 +533,15 @@
     });
   });
 
-  // Starting the DMG download also opens the donation prompt.
-  Array.prototype.forEach.call(doc.querySelectorAll('[data-download]'), function (link) {
-    link.addEventListener('click', function () {
+  // Starting an official download also opens the combined install and support prompt.
+  Array.prototype.forEach.call(doc.querySelectorAll('[data-download], a[download][href^="/Omap-"]'), function (link) {
+    link.addEventListener('click', function (event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+      var os = downloadOsFor(link);
       window.setTimeout(function () {
-        if (modal.hidden) openModal('prompt');
+        if (modal.hidden) openModal('download', os);
       }, 300);
     });
   });

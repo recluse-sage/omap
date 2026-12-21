@@ -236,6 +236,101 @@ du -sh ~/Library/* 2&gt;/dev/null | sort -h | tail -15</code></pre>
     </div>
   </div>
 </footer>
+<div class="modal" id="donate-modal" hidden>
+  <div class="modal__backdrop" data-donate-close></div>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-label="Omap download and support" tabindex="-1">
+    <button class="modal__x" type="button" data-donate-close aria-label="Close dialog">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+
+    <div class="modal__step" data-step="download" hidden>
+      <img class="modal__icon" src="/favicon.svg" width="56" height="56" alt="">
+      <h2>Download started</h2>
+      <p>Your download has started. Here is how to open Omap.</p>
+      <div class="modal-install" data-install-os="mac">
+        <h3>On macOS</h3>
+        <ol>
+          <li>Open the DMG and drag <strong>Omap</strong> to <strong>Applications</strong>.</li>
+          <li>Open Omap from Applications.</li>
+          <li>If macOS says it can’t verify Omap, click <strong>Done</strong>, open <strong>System Settings &rarr; Privacy &amp; Security</strong>, click <strong>Open Anyway</strong> next to Omap, and authenticate.</li>
+        </ol>
+        <p class="modal-install__note">On macOS 14 or earlier, Control-click Omap in Applications, choose Open, then click Open again.</p>
+      </div>
+      <div class="modal-install" data-install-os="windows" hidden>
+        <h3>On Windows</h3>
+        <ol>
+          <li>Open the downloaded MSI and follow the installer. For the portable ZIP, unzip it and run <strong>Omap.exe</strong>.</li>
+          <li>If Windows SmartScreen appears, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+        </ol>
+        <p class="modal-install__note">The MSI installs for your account only and needs no admin prompt.</p>
+      </div>
+      <div class="modal__support">
+        <p><strong>Omap is free and open source.</strong> If it saves you time, you can chip in to support its development.</p>
+        <div class="modal__actions">
+          <button class="key key--primary" type="button" data-go-pay>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>
+            <span>Donate</span>
+          </button>
+          <button class="key key--neutral" type="button" data-donate-close>Maybe later</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal__step" data-step="prompt" hidden>
+      <img class="modal__icon" src="/favicon.svg" width="56" height="56" alt="">
+      <h2>Enjoying Omap?</h2>
+      <p>Omap is free and open source. If it saved you time, would you like to support its development with a small donation?</p>
+      <div class="modal__actions">
+        <button class="key key--primary" type="button" data-go-pay>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>
+          <span>Donate</span>
+        </button>
+        <button class="key key--neutral" type="button" data-donate-close>Maybe later</button>
+      </div>
+    </div>
+
+    <form class="modal__step" data-step="pay" id="donate-form" novalidate hidden>
+      <img class="modal__icon modal__icon--sm" src="/favicon.svg" width="44" height="44" alt="">
+      <h2>Make a donation</h2>
+      <p>Choose an amount in US dollars. Payments are handled securely by Paystack, and your receipt will be emailed to you.</p>
+      <div class="field">
+        <label for="donate-amount">Amount (USD)</label>
+        <div class="input-wrap" id="amount-wrap">
+          <span class="input-prefix" aria-hidden="true">$</span>
+          <input id="donate-amount" name="amount" type="number" inputmode="numeric" min="2" max="500" step="1" value="5" autocomplete="off" aria-label="Amount in US dollars" aria-describedby="amount-hint">
+        </div>
+        <div class="presets" role="group" aria-label="Quick amounts">
+          <button class="preset" type="button" data-amount="2" aria-pressed="false">$2</button>
+          <button class="preset" type="button" data-amount="5" aria-pressed="true">$5</button>
+          <button class="preset" type="button" data-amount="10" aria-pressed="false">$10</button>
+          <button class="preset" type="button" data-amount="25" aria-pressed="false">$25</button>
+        </div>
+        <p class="hint" id="amount-hint">From $2 to $500.</p>
+      </div>
+      <div class="field">
+        <label for="donate-email">Email for receipt</label>
+        <div class="input-wrap" id="email-wrap">
+          <input id="donate-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Email for receipt" required>
+        </div>
+      </div>
+      <p class="status" id="donate-status" role="status" aria-live="polite"></p>
+      <div class="modal__actions row">
+        <button class="key key--primary" type="submit" id="donate-submit">Donate $5</button>
+        <button class="key key--neutral" type="button" data-donate-close>Not now</button>
+      </div>
+      <p class="modal__note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg><span>Payments are processed by Paystack. Omap never sees your card details.</span></p>
+    </form>
+
+    <div class="modal__step" data-step="done" hidden>
+      <span class="modal__done-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-check-circle"/></svg></span>
+      <h2>Thank you for your support.</h2>
+      <p id="done-text">Your donation is confirmed.</p>
+      <div class="modal__actions">
+        <button class="key key--primary" type="button" data-donate-close>Close</button>
+      </div>
+    </div>
+  </div>
+</div>
 <script src="/site.js" defer></script>
 </body>
 </html>

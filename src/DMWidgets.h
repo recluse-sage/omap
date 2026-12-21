@@ -29,6 +29,15 @@ NSTextField *DMMakeLabel(NSFont *font, NSColor *color, NSTextAlignment alignment
 @property (nonatomic, copy) void (^onHome)(void);
 @end
 
+/// Full main-area state shown while a folder is being scanned.
+@interface DMScanningView : NSView
+@property (nonatomic, copy) void (^onStop)(void);
+- (void)startWithPath:(NSString *)displayPath fullPath:(NSString *)fullPath;
+- (void)updateCounts:(NSString *)countsText bytesText:(NSString *)bytesText;
+- (void)setStopping;
+- (void)stopAnimating;
+@end
+
 /// Bottom status bar: spinner, progress text on the left, path on the right.
 @interface DMStatusBarView : NSView
 @property (nonatomic, strong) NSTextField *leftLabel;

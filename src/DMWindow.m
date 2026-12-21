@@ -112,6 +112,7 @@ static NSFont *DMNumericFont(void) {
 
 @property (nonatomic, strong) DMStatusBarView *statusBar;
 @property (nonatomic, strong) DMWelcomeView *welcomeView;
+@property (nonatomic, strong) DMScanningView *scanningView;
 @property (nonatomic, strong) NSSplitView *outerSplit;
 @property (nonatomic, strong) NSSplitView *rightSplit;
 @property (nonatomic, strong) NSVisualEffectView *sidebarEffect;
@@ -299,6 +300,14 @@ static NSFont *DMNumericFont(void) {
     [_outerSplit addArrangedSubview:_rightSplit];
     [root addSubview:_outerSplit];
 
+    _scanningView = [[DMScanningView alloc] initWithFrame:root.bounds];
+    _scanningView.translatesAutoresizingMaskIntoConstraints = NO;
+    _scanningView.hidden = YES;
+    _scanningView.onStop = ^{
+        [weakSelf stopScan:nil];
+    };
+    [root addSubview:_scanningView];
+
     [NSLayoutConstraint activateConstraints:@[
         [_statusBar.leadingAnchor constraintEqualToAnchor:root.leadingAnchor],
         [_statusBar.trailingAnchor constraintEqualToAnchor:root.trailingAnchor],
@@ -314,6 +323,11 @@ static NSFont *DMNumericFont(void) {
         [_outerSplit.leadingAnchor constraintEqualToAnchor:root.leadingAnchor],
         [_outerSplit.trailingAnchor constraintEqualToAnchor:root.trailingAnchor],
         [_outerSplit.bottomAnchor constraintEqualToAnchor:_statusBar.topAnchor],
+
+        [_scanningView.topAnchor constraintEqualToAnchor:root.topAnchor],
+        [_scanningView.leadingAnchor constraintEqualToAnchor:root.leadingAnchor],
+        [_scanningView.trailingAnchor constraintEqualToAnchor:root.trailingAnchor],
+        [_scanningView.bottomAnchor constraintEqualToAnchor:_statusBar.topAnchor],
 
         [_sidebarEffect.widthAnchor constraintGreaterThanOrEqualToConstant:170],
         [_tableScrollView.heightAnchor constraintGreaterThanOrEqualToConstant:100],
@@ -387,6 +401,11 @@ static NSFont *DMNumericFont(void) {
         [NSString stringWithFormat:@"Scanning… %@ files · %@",
                                    DMFormatCount(scanner.scannedFiles),
                                    DMFormatSize(scanner.scannedBytes)];
+    [self.scanningView updateCounts:[NSString stringWithFormat:@"%@ %@",
+                                                               DMFormatCount(scanner.scannedFiles),
+                                                               scanner.scannedFiles == 1 ? @"file" : @"files"]
+                           bytesText:[NSString stringWithFormat:@"%@ scanned",
+                                                                DMFormatSize(scanner.scannedBytes)]];
 }
 
 - (void)startScanAtPath:(NSString *)path {
@@ -416,6 +435,8 @@ static NSFont *DMNumericFont(void) {
     [self.statusBar setBusy:YES];
     self.statusBar.leftLabel.stringValue =
         [NSString stringWithFormat:@"Scanning %@…", DMAbbreviatePath(canonical)];
+    self.scanningView.hidden = NO;
+    [self.scanningView startWithPath:DMAbbreviatePath(canonical) fullPath:canonical];
     self.progressTimer = [NSTimer timerWithTimeInterval:0.1
                                                  target:self
                                                selector:@selector(progressTick:)
@@ -439,6 +460,8 @@ static NSFont *DMNumericFont(void) {
     self.scanner = nil;
     self.scanning = NO;
     [self.statusBar setBusy:NO];
+    [self.scanningView stopAnimating];
+    self.scanningView.hidden = YES;
 
     if (cancelled) {
         if (self.root) {
@@ -549,6 +572,7 @@ static NSFont *DMNumericFont(void) {
     [self.progressTimer invalidate];
     self.progressTimer = nil;
     self.statusBar.leftLabel.stringValue = @"Stopping…";
+    [self.scanningView setStopping];
     [self.scanner cancel];
 }
 

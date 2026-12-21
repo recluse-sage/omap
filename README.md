@@ -29,13 +29,13 @@ Pick a folder, your Home folder or Local Disk (C:). Omap scans in the background
 
 | Platform | Needs | Get it |
 | :-- | :-- | :-- |
-| macOS | 10.11 El Capitan or later, Intel or Apple silicon | `Omap-1.0.0.dmg` (984 KB) or `Omap-1.0.0-universal.zip` (658 KB) |
+| macOS | 10.11 El Capitan or later, Intel or Apple silicon | `Omap-1.0.0.dmg` (1.1 MB) or `Omap-1.0.0-universal.zip` (664 KB) |
 | Windows x64 | Windows 10 or Windows 11 | `Omap-1.0.0-windows-x64.msi` (635 KB) or `Omap-1.0.0-windows-x64.zip` (330 KB, portable) |
 | Windows ARM64 | Windows 11 on ARM | `Omap-1.0.0-windows-arm64.msi` (614 KB) or `Omap-1.0.0-windows-arm64.zip` (314 KB, portable) |
 
 Grab them from [omap.selimabdulsalam.com/download](https://omap.selimabdulsalam.com/download) or the [Releases](https://github.com/recluse-sage/omap/releases) page.
 
-**On macOS:** open the DMG and drag `Omap.app` into Applications. The build is ad-hoc signed, not notarized, so the first launch needs a right-click and **Open** (then **Open** again). Or clear the quarantine flag:
+**On macOS:** open the DMG and drag `Omap.app` into Applications. The build is ad-hoc signed, not notarized. On macOS 15 or later, open Omap from Applications; if macOS says it cannot verify the app, click **Done**, open **System Settings > Privacy & Security**, click **Open Anyway** next to Omap, and authenticate. On macOS 14 or earlier, Control-click `Omap.app` in Applications, choose **Open**, then click **Open** again. Or clear the quarantine flag on a copy you trust:
 
 ```sh
 xattr -dr com.apple.quarantine /Applications/Omap.app
@@ -47,7 +47,7 @@ xattr -dr com.apple.quarantine /Applications/Omap.app
 
 - Folder tree, sortable details list (name, size, percent of parent with a visual bar, items) and a squarified treemap in one window.
 - Back, Forward and Up folder navigation in the toolbar (Alt+Left, Alt+Right, Alt+Up on Windows; Cmd+[ , Cmd+] , Cmd+Up on macOS).
-- Background scanning with live progress and a **Stop** button that works.
+- Scanning state in the main window with the selected folder, live file and byte counts, and a working **Stop** button.
 - **Reveal in Finder** on macOS and **Reveal in Explorer** on Windows.
 - **Move to Trash** on macOS and **Move to Recycle Bin** on Windows, with a confirmation first.
 - Light and dark appearance follows the system.
