@@ -1,11 +1,11 @@
 <div align="center">
-  <img src="docs/readme/hero.jpg" alt="Omap: see where your disk space went" width="100%">
-  <h1>Omap</h1>
+  <img src="docs/readme/hero.jpg" alt="Omap Disk Analyzer: see where your disk space went" width="100%">
+  <h1>Omap Disk Analyzer</h1>
   <p><b>See where your disk space went.</b><br>
-  A tiny native disk usage viewer for macOS and Windows. Folder tree, sortable list and colour-coded treemap in one fast window.</p>
+  Omap Disk Analyzer (also known as OmapDisk) is a tiny native disk usage viewer for macOS and Windows. Folder tree, sortable list and colour-coded treemap in one fast window.</p>
   <p>
-    <a href="https://omap.selimabdulsalam.com/download"><img src="https://img.shields.io/badge/Download-free-31C65B?style=for-the-badge&labelColor=1B1B1F" alt="Download Omap"></a>
-    <a href="https://github.com/recluse-sage/omap/releases"><img src="https://img.shields.io/badge/Releases-macOS%20%2B%20Windows-2F7CF6?style=for-the-badge&labelColor=1B1B1F" alt="Omap releases"></a>
+    <a href="https://omap.selimabdulsalam.com/download"><img src="https://img.shields.io/badge/Download-free-31C65B?style=for-the-badge&labelColor=1B1B1F" alt="Download Omap Disk Analyzer"></a>
+    <a href="https://github.com/recluse-sage/omap/releases"><img src="https://img.shields.io/badge/Releases-macOS%20%2B%20Windows-2F7CF6?style=for-the-badge&labelColor=1B1B1F" alt="Omap Disk Analyzer releases"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-EF2D6E?style=for-the-badge&labelColor=1B1B1F" alt="MIT licence"></a>
   </p>
   <p><sub>About 1 MB on macOS. No Electron. No web view. No account.</sub></p>
@@ -13,17 +13,17 @@
 
 ## The short version
 
-Your drive fills up quietly. Omap shows you where it went without making you open five folders or install a second operating system inside your operating system.
+Your drive fills up quietly. Omap Disk Analyzer shows you where it went without making you open five folders or install a second operating system inside your operating system. OmapDisk is simply another name for Omap Disk Analyzer, not a separate app or website.
 
-Pick a folder, your Home folder or Local Disk (C:). Omap scans in the background, then shows the same data in three ways that actually help:
+Pick a folder, your Home folder or Local Disk (C:). Omap Disk Analyzer scans in the background, then shows the same data in three ways that actually help:
 
 - **Folder tree** on the left, so you can walk down into the thing that is actually large.
 - **Sortable list** of names, sizes, share of parent and item counts.
 - **Colour-coded treemap** at the bottom, where the biggest blocks are the biggest problems.
 
-![Omap on macOS](site/public/screenshot.png)
+![Omap Disk Analyzer on macOS](site/public/screenshot.png)
 
-*Omap on macOS. The Windows app has the same core features.*
+*Omap Disk Analyzer on macOS. The Windows app has the same core features.*
 
 ## Download
 
@@ -56,7 +56,7 @@ xattr -dr com.apple.quarantine /Applications/Omap.app
 
 ## Privacy
 
-The Omap apps have no analytics, telemetry, accounts or ads. They do not upload file names or sizes anywhere. Scans stay on your machine. The website counts aggregate, cookieless page views and downloads on its server; see the [privacy page](site/public/privacy.html) for how unique daily visits are estimated without storing raw IP addresses.
+The Omap Disk Analyzer apps have no analytics, telemetry, accounts or ads. They do not upload file names or sizes anywhere. Scans stay on your machine. The website counts aggregate, cookieless page views and downloads on its server; see the [privacy page](site/public/privacy.html) for how unique daily visits are estimated without storing raw IP addresses.
 
 On macOS, a normal scan skips Photos, Contacts, Mail, Messages, Safari, iCloud Drive and other apps' private data, so macOS does not ask for permission. If you pick one of those folders explicitly as the scan root, macOS may ask only then. On Windows, a normal user scan skips folders Windows denies access to. The [privacy page](site/public/privacy.html) has the longer version.
 

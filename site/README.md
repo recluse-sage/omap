@@ -1,6 +1,6 @@
-# Omap site Worker
+# Omap Disk Analyzer site Worker
 
-Cloudflare Worker for `omap.selimabdulsalam.com`: serves the static site, proxies checkout calls to `apex-contact`, counts aggregate visits/downloads, and exposes the private stats endpoint for the Oasis studio dashboard.
+Cloudflare Worker for `omap.selimabdulsalam.com`, the Omap Disk Analyzer (OmapDisk) site: serves the static site, proxies checkout calls to `apex-contact`, counts aggregate visits/downloads, and exposes the private stats endpoint for the Oasis studio dashboard.
 
 ## Analytics
 

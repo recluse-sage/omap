@@ -18,6 +18,7 @@ SRC_DIR = ROOT / "tools" / "blog"
 BASE = "https://omap.selimabdulsalam.com"
 DATE_ORIGINAL = "2026-12-19"
 DATE_NEW = "2026-12-20"
+DATE_UPDATED = "2026-12-22"
 AUTHOR = "Selim Abdulsalam"
 AUTHOR_URL = "https://selimabdulsalam.com"
 REPO_URL = "https://github.com/recluse-sage/omap"
@@ -34,14 +35,14 @@ DOWNLOAD_PATH = "/download"
 DOWNLOAD_URL = BASE + DOWNLOAD_PATH
 THEME_LIGHT = "#f4f3ef"
 THEME_DARK = "#0c0c0e"
-OG_ALT = "Omap app icon and a treemap window on a dark field with the words: See where your disk space went."
+OG_ALT = "Omap Disk Analyzer app icon and a treemap window on a dark field with the words: See where your disk space went."
 COVER_W = 1400
 COVER_H = 840
 
-BLOG_TITLE = "Mac and Windows Storage Guides | Omap"
-BLOG_DESC = "Practical guides to disk space on macOS and Windows: find large files, clear caches, understand System Data and reserved storage, and free up space."
-DOWNLOAD_TITLE = "Download Omap for macOS and Windows | Omap"
-DOWNLOAD_DESC = "Download Omap 1.0.0 for macOS (Intel and Apple silicon) or Windows (x64 and ARM64), with an MSI installer or portable ZIP. Tiny native disk space analyzer, free and open source."
+BLOG_TITLE = "Omap Disk Analyzer Guides | Mac and Windows Storage"
+BLOG_DESC = "Practical Mac and Windows storage guides from Omap Disk Analyzer (OmapDisk): find large files, clear caches, understand System Data and reserved storage, and free up space."
+DOWNLOAD_TITLE = "Download Omap Disk Analyzer (OmapDisk) for Mac and Windows"
+DOWNLOAD_DESC = "Download Omap Disk Analyzer (OmapDisk) 1.0.0 for macOS (Intel and Apple silicon) or Windows (x64 and ARM64), with an MSI installer or portable ZIP. Tiny native disk space analyzer, free and open source."
 
 # Runs before first paint: sets the colour scheme from the stored choice or
 # the system preference and keeps the browser chrome colour in step.
@@ -59,179 +60,179 @@ POSTS = [
     # --- macOS guides (published 2026-12-19, refreshed for the cross-platform site) ---
     {
         "slug": "mac-storage-full-where-space-went",
-        "title": "Mac Storage Full? How to Free Up Space on a Mac | Omap",
+        "title": "Mac Storage Full? How to Free Up Space on a Mac | OmapDisk",
         "h1": "Mac storage full? Where your space went and how to free it up",
         "desc": "Mac storage full or startup disk almost full? See where the space went on macOS, what is safe to clear, and how to free up storage space.",
         "tag": "Storage basics",
         "read": "7 min read",
         "date": DATE_ORIGINAL,
-        "modified": DATE_NEW,
+        "modified": DATE_UPDATED,
         "cover": "/images/blog/mac-storage-full-where-space-went.jpg",
         "cover_alt": "Cover illustration: a treemap of proportional blocks sized by disk usage, led by Photo Library at 1.21 GB, Client Work at 650 MB, Design Assets at 357 MB, and Archive at 199 MB.",
     },
     {
         "slug": "how-to-see-whats-taking-up-space-on-mac",
-        "title": "How to See What Is Taking Up Space on a Mac | Omap",
+        "title": "How to See What Is Taking Up Space on a Mac | OmapDisk",
         "desc": "See what is taking up space on a Mac: check Storage settings, sort folders in Finder, use Terminal, or scan a folder with a free visual disk map.",
         "tag": "How to",
         "read": "6 min read",
         "date": DATE_ORIGINAL,
-        "modified": DATE_NEW,
+        "modified": DATE_UPDATED,
         "cover": "/images/blog/how-to-see-whats-taking-up-space-on-mac.jpg",
-        "cover_alt": "Cover illustration: a sketch of the Omap window with its tree sidebar, sortable list, and treemap linked and labelled Tree, List, and Map.",
+        "cover_alt": "Cover illustration: a sketch of the Omap Disk Analyzer window with its tree sidebar, sortable list, and treemap linked and labelled Tree, List, and Map.",
     },
     {
         "slug": "free-daisydisk-alternatives-mac",
-        "title": "Free Mac Disk Space Analyzer and DaisyDisk Alternatives",
+        "title": "Free Mac Disk Space Analyzer and DaisyDisk Alternatives | OmapDisk",
         "h1": "Free Mac disk space analyzers and DaisyDisk alternatives, compared",
-        "desc": "Compare free Mac disk space analyzers: Omap, OmniDiskSweeper, GrandPerspective, and Finder, plus WinDirStat and WizTree for Windows.",
+        "desc": "Compare free Mac disk space analyzers: Omap Disk Analyzer (OmapDisk), OmniDiskSweeper, GrandPerspective, and Finder, plus WinDirStat and WizTree for Windows.",
         "tag": "Comparison",
         "read": "7 min read",
         "date": DATE_ORIGINAL,
-        "modified": DATE_NEW,
+        "modified": DATE_UPDATED,
         "cover": "/images/blog/free-daisydisk-alternatives-mac.jpg",
-        "cover_alt": "Cover illustration: four comparison tiles for Omap, OmniDiskSweeper, GrandPerspective, and Finder, with the Omap tile highlighted in cobalt.",
+        "cover_alt": "Cover illustration: four comparison tiles for Omap Disk Analyzer, OmniDiskSweeper, GrandPerspective, and Finder, with the Omap Disk Analyzer tile highlighted in cobalt.",
         "table_label": "Quick comparison of free Mac disk analyzers",
     },
     {
         "slug": "how-to-find-large-files-on-mac",
-        "title": "How to Find Large Files on a Mac Without Guessing | Omap",
+        "title": "How to Find Large Files on a Mac Without Guessing | OmapDisk",
         "desc": "Find large files on a Mac with Finder, Terminal, or a free disk map. See the largest files and folders, then check each one before you delete it.",
         "tag": "How to",
         "read": "5 min read",
         "date": DATE_ORIGINAL,
-        "modified": DATE_NEW,
+        "modified": DATE_UPDATED,
         "cover": "/images/blog/how-to-find-large-files-on-mac.jpg",
         "cover_alt": "Cover illustration: file size bars sorted largest first beside a terminal snippet searching for files over 500 MB.",
     },
     {
         "slug": "what-is-other-storage-on-mac",
-        "title": "Other or System Data on Mac: What It Is and How to Clear It",
+        "title": "Other or System Data on Mac: What It Is and How to Clear It | OmapDisk",
         "h1": "Other storage or System Data on a Mac: what it is and how to clear it",
         "desc": "What Other storage or System Data means in Mac storage settings, why it grows, and how to clear or reduce it safely without deleting the wrong files.",
         "tag": "Explainer",
         "read": "6 min read",
         "date": DATE_ORIGINAL,
-        "modified": DATE_NEW,
+        "modified": DATE_UPDATED,
         "cover": "/images/blog/what-is-other-storage-on-mac.jpg",
         "cover_alt": "Cover illustration: a storage bar with one segment labelled Other expanded into labelled blocks for Caches, Logs, Backups, and App Support.",
     },
     {
         "slug": "is-it-safe-to-delete-caches-on-mac",
-        "title": "Is It Safe to Clear Cache on a Mac? What You Can Delete",
+        "title": "Is It Safe to Clear Cache on a Mac? What You Can Delete | OmapDisk",
         "h1": "Is it safe to clear cache on a Mac? What you can safely delete",
         "desc": "Which Mac caches are safe to clear, how to clear user caches on a MacBook Air or Pro, and which files to leave alone in ~/Library/Caches.",
         "tag": "Cleanup",
         "read": "6 min read",
         "date": DATE_ORIGINAL,
-        "modified": DATE_NEW,
+        "modified": DATE_UPDATED,
         "cover": "/images/blog/is-it-safe-to-delete-caches-on-mac.jpg",
         "cover_alt": "Cover illustration: a stack of folders under ~/Library/Caches split into what is safe to clear and what to keep.",
     },
     {
         "slug": "mac-memory-cleaner-vs-disk-space",
-        "title": "Mac Memory Cleaner Apps Won't Fix a Full Disk | Omap",
+        "title": "Mac Memory Cleaner Apps Won't Fix a Full Disk | OmapDisk",
         "desc": "RAM and disk space are different. Why freeing memory will not create storage, how to tell a full disk from low memory, and what to check when a Mac feels slow.",
         "tag": "Explainer",
         "read": "5 min read",
         "date": DATE_ORIGINAL,
-        "modified": DATE_NEW,
+        "modified": DATE_UPDATED,
         "cover": "/images/blog/mac-memory-cleaner-vs-disk-space.jpg",
         "cover_alt": "Cover illustration: two separate panels labelled RAM and Disk, showing that memory and storage are different resources.",
     },
     {
         "slug": "free-space-on-small-ssd-mac",
-        "title": "How to Free Up Space on a MacBook Air or Pro (128 or 256 GB)",
+        "title": "How to Free Up Space on a MacBook Air or Pro (128 or 256 GB) | OmapDisk",
         "h1": "How to free up space on a 128 GB or 256 GB MacBook Air or Pro",
         "desc": "A practical routine for 128 GB and 256 GB MacBook Air and MacBook Pro models: find the hogs, clear safe files, move media off, and keep free space.",
         "tag": "Routine",
         "read": "7 min read",
         "date": DATE_ORIGINAL,
-        "modified": DATE_NEW,
+        "modified": DATE_UPDATED,
         "cover": "/images/blog/free-space-on-small-ssd-mac.jpg",
         "cover_alt": "Cover illustration: drive capacity bars for 128 GB and 256 GB Macs with a clearly marked block of free space kept aside.",
     },
     {
         "slug": "what-is-taking-up-space-in-library-folder-mac",
-        "title": "Mac Library Folder Taking Up Space? What to Keep and Delete",
+        "title": "Mac Library Folder Taking Up Space? What to Keep and Delete | OmapDisk",
         "desc": "A tour of the hidden ~/Library folder on a Mac: which folders get big, which caches and app data are safe to clear, and which to leave alone.",
         "tag": "Explainer",
         "read": "6 min read",
         "date": DATE_ORIGINAL,
-        "modified": DATE_NEW,
+        "modified": DATE_UPDATED,
         "cover": "/images/blog/what-is-taking-up-space-in-library-folder-mac.jpg",
         "cover_alt": "Cover illustration: a folder tree of the hidden ~/Library folder branching into Caches, Application Support, Containers, Group Containers, and Logs, with size bars.",
     },
     {
         "slug": "visual-disk-usage-treemap-mac",
-        "title": "Disk Usage Treemap on Mac: How to Read a Disk Space Map",
+        "title": "Disk Usage Treemap on Mac: How to Read a Disk Space Map | OmapDisk",
         "h1": "Disk usage treemap on a Mac: how to read a disk space map",
         "desc": "What a disk usage treemap shows on a Mac, how to read the blocks, and how a visual disk map helps you find large folders before you delete anything.",
         "tag": "How to",
         "read": "5 min read",
         "date": DATE_ORIGINAL,
-        "modified": DATE_NEW,
+        "modified": DATE_UPDATED,
         "cover": "/images/blog/visual-disk-usage-treemap-mac.jpg",
         "cover_alt": "Cover illustration: a close-up treemap with one selected block outlined and linked to its row, with the note that area equals disk usage.",
     },
     # --- Windows guides (published 2026-12-20) ---
     {
         "slug": "c-drive-full-windows-11",
-        "title": "C Drive Full on Windows 11? See What Is Using Space | Omap",
+        "title": "C Drive Full on Windows 11? See What Is Using Space | OmapDisk",
         "h1": "C drive full on Windows 11: what is taking up space and how to fix it",
         "desc": "Find out what is filling the C drive on Windows 11, what is safe to remove, and how to free space with Storage, Disk Cleanup, and Storage Sense.",
         "tag": "Windows",
         "read": "7 min read",
         "date": DATE_NEW,
-        "modified": DATE_NEW,
+        "modified": DATE_UPDATED,
         "cover": "/images/blog/c-drive-full-windows-11.jpg",
         "cover_alt": "Cover illustration: a full C: drive diagram with System and reserved, apps, and personal folder blocks, and a folder tree finding the biggest space users.",
     },
     {
         "slug": "free-up-disk-space-windows-11-safely",
-        "title": "How to Free Up Disk Space on Windows 11 Safely | Omap",
+        "title": "How to Free Up Disk Space on Windows 11 Safely | OmapDisk",
         "h1": "How to free up disk space on Windows 11 safely",
         "desc": "Free up disk space on Windows 11 without deleting the wrong files. Safe steps with Storage, Cleanup recommendations, Storage Sense, Disk Cleanup, and OneDrive.",
         "tag": "Windows",
         "read": "7 min read",
         "date": DATE_NEW,
-        "modified": DATE_NEW,
+        "modified": DATE_UPDATED,
         "cover": "/images/blog/free-up-disk-space-windows-11-safely.jpg",
         "cover_alt": "Cover illustration: a Windows 11 storage checklist showing temporary files, apps, Downloads, and OneDrive blocks being cleared safely.",
     },
     {
         "slug": "what-is-taking-up-space-on-my-pc-windows",
-        "title": "What Is Taking Up Space on My PC? How to See It on Windows",
+        "title": "What Is Taking Up Space on My PC? How to See It on Windows | OmapDisk",
         "h1": "What is taking up space on my PC? How to see it on Windows 11 and 10",
         "desc": "See what is taking up space on your PC in Windows 11 and 10. Use Storage settings, File Explorer, and a folder-size map to find large files and folders.",
         "tag": "Windows",
         "read": "6 min read",
         "date": DATE_NEW,
-        "modified": DATE_NEW,
+        "modified": DATE_UPDATED,
         "cover": "/images/blog/what-is-taking-up-space-on-my-pc-windows.jpg",
         "cover_alt": "Cover illustration: a Windows PC folder map with large blocks for Windows, apps, games, and media, shown as a tree, list, and treemap.",
     },
     {
         "slug": "system-reserved-storage-windows-11",
-        "title": "System and Reserved Storage on Windows 11: What It Is",
+        "title": "System and Reserved Storage on Windows 11: What It Is | OmapDisk",
         "h1": "System and reserved storage on Windows 11: what it is and how to reduce it",
         "desc": "Learn what System & reserved storage means on Windows 11, what is safe to reduce, and which system files you should never delete.",
         "tag": "Windows",
         "read": "6 min read",
         "date": DATE_NEW,
-        "modified": DATE_NEW,
+        "modified": DATE_UPDATED,
         "cover": "/images/blog/system-reserved-storage-windows-11.jpg",
         "cover_alt": "Cover illustration: a layered System and reserved storage stack showing Windows, reserved space, update files, and restore points, with a lock.",
     },
     {
         "slug": "disk-cleanup-vs-storage-sense-windows-11",
-        "title": "Disk Cleanup vs Storage Sense on Windows 11 | Omap",
+        "title": "Disk Cleanup vs Storage Sense on Windows 11 | OmapDisk",
         "h1": "Disk Cleanup vs Storage Sense on Windows 11: what each clears and what it misses",
         "desc": "Disk Cleanup vs Storage Sense on Windows 11: what each tool removes, when to use Clean up system files, and what both tools miss.",
         "tag": "Windows",
         "read": "6 min read",
         "date": DATE_NEW,
-        "modified": DATE_NEW,
+        "modified": DATE_UPDATED,
         "cover": "/images/blog/disk-cleanup-vs-storage-sense-windows-11.jpg",
         "cover_alt": "Cover illustration: a side-by-side comparison of Disk Cleanup as a manual tool and Storage Sense as an automatic tool on Windows 11.",
         "table_label": "Disk Cleanup and Storage Sense compared",
@@ -278,7 +279,7 @@ def icon(name, extra=""):
 
 DONATE_MODAL = """<div class="modal" id="donate-modal" hidden>
   <div class="modal__backdrop" data-donate-close></div>
-  <div class="modal__card" role="dialog" aria-modal="true" aria-label="Omap download and support" tabindex="-1">
+  <div class="modal__card" role="dialog" aria-modal="true" aria-label="Omap Disk Analyzer download and support" tabindex="-1">
     <button class="modal__x" type="button" data-donate-close aria-label="Close dialog">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>
     </button>
@@ -305,7 +306,7 @@ DONATE_MODAL = """<div class="modal" id="donate-modal" hidden>
         <p class="modal-install__note">The MSI installs for your account only and needs no admin prompt.</p>
       </div>
       <div class="modal__support">
-        <p><strong>Omap is free and open source.</strong> If it saves you time, you can chip in to support its development.</p>
+        <p><strong>Omap Disk Analyzer is free and open source.</strong> If it saves you time, you can chip in to support its development.</p>
         <div class="modal__actions">
           <button class="key key--primary" type="button" data-go-pay>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>
@@ -318,8 +319,8 @@ DONATE_MODAL = """<div class="modal" id="donate-modal" hidden>
 
     <div class="modal__step" data-step="prompt" hidden>
       <img class="modal__icon" src="/favicon.svg" width="56" height="56" alt="">
-      <h2>Enjoying Omap?</h2>
-      <p>Omap is free and open source. If it saved you time, would you like to support its development with a small donation?</p>
+      <h2>Enjoying Omap Disk Analyzer?</h2>
+      <p>Omap Disk Analyzer is free and open source. If it saved you time, would you like to support its development with a small donation?</p>
       <div class="modal__actions">
         <button class="key key--primary" type="button" data-go-pay>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>
@@ -358,7 +359,7 @@ DONATE_MODAL = """<div class="modal" id="donate-modal" hidden>
         <button class="key key--primary" type="submit" id="donate-submit">Donate $5</button>
         <button class="key key--neutral" type="button" data-donate-close>Not now</button>
       </div>
-      <p class="modal__note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg><span>Payments are processed by Paystack. Omap never sees your card details.</span></p>
+      <p class="modal__note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg><span>Payments are processed by Paystack. Omap Disk Analyzer never sees your card details.</span></p>
     </form>
 
     <div class="modal__step" data-step="done" hidden>
@@ -376,7 +377,7 @@ DONATE_MODAL = """<div class="modal" id="donate-modal" hidden>
 def heading(post):
     """Visible heading: the dedicated h1 when present, otherwise the title
     without the search suffix."""
-    return post.get("h1") or re.sub(r"\s*\|\s*Omap\s*$", "", post["title"])
+    return post.get("h1") or re.sub(r"\s*\|\s*OmapDisk\s*$", "", post["title"])
 
 
 def cover_picture(cover, alt, *, loading=None, fetchpriority=None):
@@ -415,14 +416,14 @@ def nav(current=None):
 
     return f"""<header class="site-header">
   <div class="wrap nav-in">
-    <a class="brand" href="/" aria-label="Omap home">
+    <a class="brand" href="/" aria-label="Omap Disk Analyzer home">
       <img src="/favicon.svg" width="27" height="27" alt="">
-      <span>Omap</span>
+      <span class="brand-lockup"><span class="brand-name">Omap</span><span class="brand-sub">Disk Analyzer</span></span>
     </a>
     <nav class="nav-menu" aria-label="Main">
       <a class="nav-item nav-item--home" href="/"{cur("home")}>{icon("home")}<span>Home</span></a>
       <a class="nav-item nav-item--guides" href="/blog"{cur("guides")} aria-label="Guides">{icon("book")}<span>Guides</span></a>
-      <a class="nav-item nav-item--download" href="/download"{cur("download")} aria-label="Download Omap">{icon("download")}<span>Download</span></a>
+      <a class="nav-item nav-item--download" href="/download"{cur("download")} aria-label="Download Omap Disk Analyzer">{icon("download")}<span>Download</span></a>
       <a class="nav-item hide-md" href="/#features">Features</a>
       <a class="nav-item hide-md" href="/#faq">FAQ</a>
       <a class="nav-item nav-item--support" href="/#support">Support</a>
@@ -448,11 +449,11 @@ def footer(current=""):
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-about">
-        <a class="brand" href="/" aria-label="Omap home">
+        <a class="brand" href="/" aria-label="Omap Disk Analyzer home">
           <img src="/favicon.svg" width="27" height="27" alt="">
-          <span>Omap</span>
+          <span class="brand-lockup"><span class="brand-name">Omap</span><span class="brand-sub">Disk Analyzer</span></span>
         </a>
-        <p>&copy; 2026 <a href="{AUTHOR_URL}" rel="noopener">{AUTHOR}</a>. Built natively for macOS and Windows. No cookies, no ads, no telemetry.</p>
+        <p>&copy; 2026 <a href="{AUTHOR_URL}" rel="noopener">{AUTHOR}</a>. Omap Disk Analyzer, also known as OmapDisk, is built natively for macOS and Windows. No cookies, no ads, no telemetry.</p>
       </div>
       <nav class="footer-keys" aria-label="Footer actions">
         <a class="key key--neutral key--sm" href="/"{cur("home")}>{icon("home")}<span>Home</span></a>
@@ -474,10 +475,10 @@ def footer(current=""):
 </footer>"""
 
 
-CTA = f"""<section class="article-cta panel" aria-label="Download Omap">
+CTA = f"""<section class="article-cta panel" aria-label="Download Omap Disk Analyzer">
   <h2>See what is actually using your disk.</h2>
-  <p>Omap is a tiny native disk analyzer for macOS and Windows: a folder tree, a sortable list, and a colour-coded treemap in one window. Free, open source, and under a megabyte.</p>
-  <a class="key key--paper key--lg" href="{DOWNLOAD_PATH}">{icon("download")}<span>Download Omap</span></a>
+  <p>Omap Disk Analyzer is a tiny native disk analyzer for macOS and Windows: a folder tree, a sortable list, and a colour-coded treemap in one window. Free, open source, and under a megabyte.</p>
+  <a class="key key--paper key--lg" href="{DOWNLOAD_PATH}">{icon("download")}<span>Download Omap Disk Analyzer</span></a>
   <p class="cta-fine">macOS 10.11+ or Windows 10/11 &middot; Intel, Apple silicon, x64 &amp; ARM64 &middot; MIT licence</p>
 </section>"""
 
@@ -504,6 +505,7 @@ def head(
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta name="author" content="{AUTHOR}">
+<meta name="application-name" content="Omap Disk Analyzer">
 <meta name="robots" content="index,follow">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="{THEME_LIGHT}">
@@ -516,7 +518,7 @@ def head(
 <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <meta property="og:type" content="{og_type}">
-<meta property="og:site_name" content="Omap">
+<meta property="og:site_name" content="Omap Disk Analyzer">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
@@ -747,7 +749,7 @@ def download_page():
     else:
         checksums = (
             '<p class="dl-checksum-note">File sizes and SHA-256 checksums are published with each release. '
-            f'<a href="{RELEASES_URL}" rel="noopener">See the Omap releases on GitHub</a> for the current builds.</p>'
+            f'<a href="{RELEASES_URL}" rel="noopener">See the Omap Disk Analyzer releases on GitHub</a> for the current builds.</p>'
         )
 
     ld = {
@@ -760,11 +762,12 @@ def download_page():
                 "name": DOWNLOAD_TITLE,
                 "description": DOWNLOAD_DESC,
                 "inLanguage": "en",
-                "isPartOf": {"@type": "WebSite", "@id": BASE + "/#website", "name": "Omap", "url": BASE + "/"},
+                "isPartOf": {"@type": "WebSite", "@id": BASE + "/#website", "name": "Omap Disk Analyzer", "url": BASE + "/"},
                 "about": {
                     "@type": "SoftwareApplication",
                     "@id": BASE + "/#app",
-                    "name": "Omap",
+                    "name": "Omap Disk Analyzer",
+                    "alternateName": ["OmapDisk", "Omap"],
                     "operatingSystem": "macOS 10.11 or later, Windows 10 or 11",
                     "applicationCategory": "UtilitiesApplication",
                     "softwareVersion": "1.0.0",
@@ -778,7 +781,7 @@ def download_page():
                 "@type": "BreadcrumbList",
                 "@id": DOWNLOAD_URL + "#breadcrumb",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "Omap", "item": BASE + "/"},
+                    {"@type": "ListItem", "position": 1, "name": "Omap Disk Analyzer", "item": BASE + "/"},
                     {"@type": "ListItem", "position": 2, "name": "Download", "item": DOWNLOAD_URL},
                 ],
             },
@@ -789,8 +792,8 @@ def download_page():
     page += nav("download")
     page += f"""<main id="main">
   <div class="wrap download-head">
-    <h1>Download Omap.</h1>
-    <p class="lede">Same tiny app, native on your Mac or PC. Pick the version for your machine; Windows comes as an installer or a portable ZIP.</p>
+    <h1>Download Omap Disk Analyzer.</h1>
+    <p class="lede">Omap Disk Analyzer, also known as OmapDisk, is the same tiny native app on your Mac or PC. Pick the version for your machine; Windows comes as an installer or a portable ZIP.</p>
     <p class="download-version"><span>Version 1.0.0</span><span>Free and open source</span><span>MIT licence</span></p>
   </div>
 
@@ -817,7 +820,7 @@ def download_page():
   </div>
 
   <section class="wrap download-help" aria-label="Support and source">
-    <a class="key key--neutral key--sm" href="/#support">{icon("heart")}<span>Support Omap</span></a>
+    <a class="key key--neutral key--sm" href="/#support">{icon("heart")}<span>Support Omap Disk Analyzer</span></a>
     <a class="key key--neutral key--sm" href="{REPO_URL}" rel="noopener">{icon("code")}<span>Source on GitHub</span></a>
   </section>
 </main>
@@ -837,9 +840,9 @@ def build():
         raise SystemExit("missing article bodies: " + ", ".join(missing_bodies))
 
     sitemap_urls = [
-        (BASE + "/", "weekly", "1.0", DATE_NEW),
-        (DOWNLOAD_URL, "weekly", "0.9", DATE_NEW),
-        (BASE + "/blog", "weekly", "0.8", DATE_NEW),
+        (BASE + "/", "weekly", "1.0", DATE_UPDATED),
+        (DOWNLOAD_URL, "weekly", "0.9", DATE_UPDATED),
+        (BASE + "/blog", "weekly", "0.8", DATE_UPDATED),
     ]
 
     for idx, post in enumerate(POSTS):
@@ -870,17 +873,17 @@ def build():
                     "author": {"@type": "Person", "name": AUTHOR, "url": AUTHOR_URL},
                     "publisher": {
                         "@type": "Organization",
-                        "name": "Omap",
+                        "name": "Omap Disk Analyzer",
                         "logo": {"@type": "ImageObject", "url": BASE + "/apple-touch-icon.png"},
                     },
                     "image": {"@type": "ImageObject", "url": cover_abs, "width": COVER_W, "height": COVER_H},
                     "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
-                    "isPartOf": {"@type": "Blog", "@id": BASE + "/blog#blog", "name": "Omap Guides"},
+                    "isPartOf": {"@type": "Blog", "@id": BASE + "/blog#blog", "name": "Omap Disk Analyzer Guides"},
                 },
                 {
                     "@type": "BreadcrumbList",
                     "itemListElement": [
-                        {"@type": "ListItem", "position": 1, "name": "Omap", "item": BASE + "/"},
+                        {"@type": "ListItem", "position": 1, "name": "Omap Disk Analyzer", "item": BASE + "/"},
                         {"@type": "ListItem", "position": 2, "name": "Guides", "item": BASE + "/blog"},
                         {"@type": "ListItem", "position": 3, "name": title_text, "item": canonical},
                     ],
@@ -980,11 +983,12 @@ def build():
         "@context": "https://schema.org",
         "@type": "Blog",
         "@id": BASE + "/blog#blog",
-        "name": "Omap Guides",
+        "name": "Omap Disk Analyzer Guides",
+        "alternateName": "OmapDisk Guides",
         "description": BLOG_DESC,
         "url": BASE + "/blog",
         "inLanguage": "en",
-        "publisher": {"@type": "Organization", "name": "Omap"},
+        "publisher": {"@type": "Organization", "name": "Omap Disk Analyzer"},
         "author": {"@type": "Person", "name": AUTHOR, "url": AUTHOR_URL},
         "blogPost": [
             {
@@ -1004,18 +1008,18 @@ def build():
     blog += f"""<main id="main">
   <div class="wrap page-head">
     <h1>Guides for a full disk.</h1>
-    <p class="lede">Plain answers for macOS and Windows: what is using the space, what is safe to clear, and how to keep it that way.</p>
+    <p class="lede">Plain answers from Omap Disk Analyzer for macOS and Windows: what is using the space, what is safe to clear, and how to keep it that way.</p>
   </div>
   <div class="wrap">
     <ul class="post-list" role="list">
 {chr(10).join(rows)}
     </ul>
-    <section class="index-cta panel" aria-label="Download Omap">
+    <section class="index-cta panel" aria-label="Download Omap Disk Analyzer">
       <div>
         <h2>Skip the guesswork.</h2>
-        <p>Omap shows every folder as a tree, a list, and a colour-coded map on macOS and Windows. Free and under a megabyte.</p>
+        <p>Omap Disk Analyzer shows every folder as a tree, a list, and a colour-coded map on macOS and Windows. Free and under a megabyte.</p>
       </div>
-      <a class="key key--paper key--lg" href="{DOWNLOAD_PATH}">{icon("download")}<span>Download Omap</span></a>
+      <a class="key key--paper key--lg" href="{DOWNLOAD_PATH}">{icon("download")}<span>Download Omap Disk Analyzer</span></a>
     </section>
   </div>
 </main>
@@ -1025,8 +1029,8 @@ def build():
 </html>
 """
     (PUBLIC / "blog.html").write_text(blog)
-    sitemap_urls.append((BASE + "/privacy", "yearly", "0.3", DATE_NEW))
-    sitemap_urls.append((BASE + "/terms", "yearly", "0.3", DATE_NEW))
+    sitemap_urls.append((BASE + "/privacy", "yearly", "0.3", DATE_UPDATED))
+    sitemap_urls.append((BASE + "/terms", "yearly", "0.3", DATE_UPDATED))
 
     (PUBLIC / "download.html").write_text(download_page())
 
