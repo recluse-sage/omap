@@ -36,7 +36,7 @@
 <meta property="article:published_time" content="2026-12-19">
 <meta property="article:modified_time" content="2026-12-22">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://omap.selimabdulsalam.com/blog/mac-memory-cleaner-vs-disk-space#article","headline":"Mac Memory Cleaner Apps Won't Fix a Full Disk","description":"RAM and disk space are different. Why freeing memory will not create storage, how to tell a full disk from low memory, and what to check when a Mac feels slow.","datePublished":"2026-12-19","dateModified":"2026-12-22","inLanguage":"en","wordCount":729,"articleSection":"Explainer","author":{"@type":"Person","name":"Selim Abdulsalam","url":"https://selimabdulsalam.com"},"publisher":{"@type":"Organization","name":"Omap Disk Analyzer","logo":{"@type":"ImageObject","url":"https://omap.selimabdulsalam.com/apple-touch-icon.png"}},"image":{"@type":"ImageObject","url":"https://omap.selimabdulsalam.com/images/blog/mac-memory-cleaner-vs-disk-space.jpg","width":1400,"height":840},"mainEntityOfPage":{"@type":"WebPage","@id":"https://omap.selimabdulsalam.com/blog/mac-memory-cleaner-vs-disk-space"},"isPartOf":{"@type":"Blog","@id":"https://omap.selimabdulsalam.com/blog#blog","name":"Omap Disk Analyzer Guides"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omap Disk Analyzer","item":"https://omap.selimabdulsalam.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://omap.selimabdulsalam.com/blog"},{"@type":"ListItem","position":3,"name":"Mac Memory Cleaner Apps Won't Fix a Full Disk","item":"https://omap.selimabdulsalam.com/blog/mac-memory-cleaner-vs-disk-space"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://omap.selimabdulsalam.com/blog/mac-memory-cleaner-vs-disk-space#article","headline":"Mac Memory Cleaner Apps Won't Fix a Full Disk","description":"RAM and disk space are different. Why freeing memory will not create storage, how to tell a full disk from low memory, and what to check when a Mac feels slow.","datePublished":"2026-12-19","dateModified":"2026-12-22","inLanguage":"en","wordCount":747,"articleSection":"Explainer","author":{"@type":"Person","name":"Selim Abdulsalam","url":"https://selimabdulsalam.com"},"publisher":{"@type":"Organization","name":"Omap Disk Analyzer","logo":{"@type":"ImageObject","url":"https://omap.selimabdulsalam.com/apple-touch-icon.png"}},"image":{"@type":"ImageObject","url":"https://omap.selimabdulsalam.com/images/blog/mac-memory-cleaner-vs-disk-space.jpg","width":1400,"height":840},"mainEntityOfPage":{"@type":"WebPage","@id":"https://omap.selimabdulsalam.com/blog/mac-memory-cleaner-vs-disk-space"},"isPartOf":{"@type":"Blog","@id":"https://omap.selimabdulsalam.com/blog#blog","name":"Omap Disk Analyzer Guides"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omap Disk Analyzer","item":"https://omap.selimabdulsalam.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://omap.selimabdulsalam.com/blog"},{"@type":"ListItem","position":3,"name":"Mac Memory Cleaner Apps Won't Fix a Full Disk","item":"https://omap.selimabdulsalam.com/blog/mac-memory-cleaner-vs-disk-space"}]}]}
 </script>
 </head>
 <body>
@@ -127,7 +127,7 @@
 
 <p>macOS manages memory on its own. It compresses inactive memory, caches recently used data, and uses swap when physical RAM runs short. A memory cleaner asks the system to purge inactive memory or release cached pages. The number that says "free memory" goes up for a while. Then macOS fills it again with the things it was caching, because that is how it keeps the machine responsive.</p>
 
-<p>Purging memory can even slow things down in the short term: apps and files that were sitting ready in RAM now have to be loaded again from disk. Apple has included memory management since OS X, and a third-party button does not improve the kernel's decisions.</p>
+<p>Purging memory can even slow things down in the short term: apps and files that were sitting ready in RAM now have to be loaded again from disk. macOS already manages memory automatically. A third-party cleaner can ask it to release cached memory now, but it does not improve how the system schedules memory.</p>
 
 <h2>Why a Mac feels slow for real</h2>
 
@@ -146,7 +146,7 @@
 
 <h2>How disk space gets mixed up with memory</h2>
 
-<p>When RAM is full, macOS uses swap. Swap files live on your startup disk, usually under <code>/private/var/vm</code>. If the disk is almost full, swap has less room to work and everything can slow down because the disk is busy reading and writing pages. On an older Mac with a nearly full SSD, a "slow memory" feeling can actually be a storage problem.</p>
+<p>When RAM is full, macOS uses swap. Swap files live on your startup disk, in <code>/System/Volumes/VM</code> on recent macOS versions (older versions used <code>/private/var/vm</code>). If the disk is almost full, swap has less room to work and everything can slow down because the disk is busy reading and writing pages. On an older Mac with a nearly full SSD, a "slow memory" feeling can actually be a storage problem.</p>
 
 <p>You can check with Terminal:</p>
 
@@ -159,7 +159,7 @@
 <ol>
   <li><strong>Check memory pressure.</strong> If it is green, RAM is probably not your bottleneck.</li>
   <li><strong>Close heavy apps and tabs</strong> when you are done with them.</li>
-  <li><strong>Restart the Mac</strong> occasionally. It clears memory fragmentation and temporary files.</li>
+  <li><strong>Restart the Mac</strong> occasionally. It clears temporary files and gives apps a fresh start.</li>
   <li><strong>Update macOS and apps</strong> to pick up bug fixes and leaks.</li>
   <li><strong>Free disk space</strong> if Storage shows less than about 10 to 15 percent free. A full SSD slows swap and file operations.</li>
   <li><strong>Check Login Items</strong> under System Settings and remove helpers you do not need starting at boot.</li>

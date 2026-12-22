@@ -20,7 +20,7 @@
 
 <p>Storage Sense is off by default. Once enabled, it runs at low disk space and cleans temporary files. It can also remove Recycle Bin items that are older than the period you choose.</p>
 
-<p>Both optional rules need care. The Downloads rule permanently deletes files older than the selected period unless you set it to Never. Cloud content is opt-in only: on Windows 11 22H2 and later, OneDrive files become online-only after 30 days by default when enabled, not deleted, and Always keep on this device files are exempt. Storage Sense manages only the system drive, usually C:, and runs only when you are signed in and online for more than 10 minutes. Windows.old is not handled by Storage Sense; use <strong>Settings &gt; System &gt; Storage &gt; Temporary files &gt; Previous Windows installation(s)</strong>. See <a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/manage-drive-space-with-storage-sense">Manage drive space with Storage Sense</a>.</p>
+<p>Both optional rules need care. The Downloads rule deletes files that have not been opened for longer than the selected period; set it to Never if you want Downloads left alone. Cloud content is not touched unless Storage Sense is configured to manage it. On Windows 11 22H2 and later, that cloud rule defaults to making inactive OneDrive files online-only after 30 days, not deleting them, and Always keep on this device files are exempt. Storage Sense manages only the system drive, usually C:, and runs only when you are signed in and online for more than 10 minutes. Windows.old is not handled by Storage Sense; use <strong>Settings &gt; System &gt; Storage &gt; Temporary files &gt; Previous Windows installation(s)</strong>. See <a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/manage-drive-space-with-storage-sense">Manage drive space with Storage Sense</a>.</p>
 
 <h2>Side by side</h2>
 
@@ -33,7 +33,7 @@
     <tr><td>Drive coverage</td><td>Limited categories on non-system drives</td><td>System drive (usually C:) only</td></tr>
     <tr><td>Temporary files and caches</td><td>Yes</td><td>Yes</td></tr>
     <tr><td>Recycle Bin</td><td>Yes</td><td>Yes, after the chosen period</td></tr>
-    <tr><td>Downloads folder</td><td>No</td><td>Opt-in only; deletes permanently</td></tr>
+    <tr><td>Downloads folder</td><td>No</td><td>Opt-in only; deletes by age</td></tr>
     <tr><td>OneDrive and cloud content</td><td>No</td><td>Opt-in only; makes files online-only</td></tr>
     <tr><td>Deeper system cleanup</td><td>Yes, via Clean up system files</td><td>No</td></tr>
     <tr><td>Large personal files and apps</td><td>No</td><td>No</td></tr>
@@ -49,7 +49,7 @@
 <h2>A simple routine that does not overclean</h2>
 
 <ol>
-  <li>Turn on Storage Sense with conservative Download and cloud settings, or set Downloads to Never and leave cloud content alone.</li>
+  <li>Turn on Storage Sense with conservative Download and cloud settings, or set Downloads and cloud content to Never if you do not want those rules.</li>
   <li>Run Storage Sense now when free space gets low.</li>
   <li>After a feature update, run Disk Cleanup &gt; Clean up system files or Cleanup recommendations and check Previous Windows installation(s). Remove it only if you do not need to roll back.</li>
   <li>Every so often, check large folders with a map. <a href="/download">Omap Disk Analyzer</a> is a free native disk analyzer for Windows and macOS with a folder tree, a sortable list, and a colour-coded treemap. It is a viewer, not a cleaner. Its Move to Recycle Bin action is only for files you have verified, and space is freed only after you empty the Recycle Bin.</li>

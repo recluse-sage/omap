@@ -2,7 +2,7 @@
 
 <h2>1. Check the built-in storage view</h2>
 
-<p>Open the Apple menu and go to <strong>System Settings &gt; General &gt; Storage</strong>. On older versions of macOS this is inside <strong>System Preferences &gt; Storage</strong>. Wait for the bar and the category list to finish loading. You will see a rough breakdown of what is using space.</p>
+<p>On macOS Ventura or later, open the Apple menu and go to <strong>System Settings &gt; General &gt; Storage</strong>. On earlier versions, open the Apple menu and choose <strong>About This Mac &gt; Storage</strong>. Wait for the bar and the category list to finish loading. You will see a rough breakdown of what is using space.</p>
 
 <p>It is a good first check because it needs nothing extra. It is also fairly blunt. The categories are estimated, System Data is a mixed bag, and clicking through each recommendation gets tedious. Use it as a map of the neighbourhood, then go look at the streets yourself.</p>
 
@@ -30,9 +30,9 @@ du -sh ~/Library/* 2&gt;/dev/null | sort -h | tail -15</code></pre>
 <ol>
   <li>Download the DMG from <a href="/Omap-1.0.0.dmg" download="Omap-1.0.0.dmg">omap.selimabdulsalam.com</a>, open it, and drag Omap to Applications.</li>
   <li>Open Omap and choose a folder. You can start with your Home folder, Downloads, or Applications. Drag and drop works too.</li>
-  <li>Let the scan finish. You can keep using the window and press Stop at any time.</li>
+  <li>Let the scan finish. You can press Stop at any time if you change your mind.</li>
   <li>Read the result. The left side is the folder tree. The top right is a sortable list of the selected folder's contents with Name, Size, % of Parent, and Items. The bottom right is a treemap where every folder or file is a block sized by the space it really uses.</li>
-  <li>Click a block to select its matching row. Double-click a folder in the list or tree to open it. Select an item and press <strong>Command+Return</strong> to reveal it in Finder, or <strong>Command+Delete</strong> to move it to the Trash after a confirmation.</li>
+  <li>Click a block to select its matching row. Double-click a folder in the list, or select it in the tree, to open it. Select an item and press <strong>Command+Return</strong> to reveal it in Finder, or <strong>Command+Delete</strong> to move it to the Trash after a confirmation.</li>
 </ol>
 
 <p>Sizes are allocated bytes, the space items take on disk, with decimal units like Finder. Symlinks are ignored, hard links are counted once, and hidden files are included. During normal scans, Omap skips personal system folders such as Photos libraries, Contacts, Calendars, Reminders, Notes, Mail, Messages, Safari, and iCloud Drive so macOS does not pop up permission prompts. If you deliberately choose one of those folders, it will scan it and macOS may ask for access then.</p>

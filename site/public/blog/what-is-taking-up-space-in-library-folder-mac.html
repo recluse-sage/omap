@@ -36,7 +36,7 @@
 <meta property="article:published_time" content="2026-12-19">
 <meta property="article:modified_time" content="2026-12-22">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://omap.selimabdulsalam.com/blog/what-is-taking-up-space-in-library-folder-mac#article","headline":"Mac Library Folder Taking Up Space? What to Keep and Delete","description":"A tour of the hidden ~/Library folder on a Mac: which folders get big, which caches and app data are safe to clear, and which to leave alone.","datePublished":"2026-12-19","dateModified":"2026-12-22","inLanguage":"en","wordCount":878,"articleSection":"Explainer","author":{"@type":"Person","name":"Selim Abdulsalam","url":"https://selimabdulsalam.com"},"publisher":{"@type":"Organization","name":"Omap Disk Analyzer","logo":{"@type":"ImageObject","url":"https://omap.selimabdulsalam.com/apple-touch-icon.png"}},"image":{"@type":"ImageObject","url":"https://omap.selimabdulsalam.com/images/blog/what-is-taking-up-space-in-library-folder-mac.jpg","width":1400,"height":840},"mainEntityOfPage":{"@type":"WebPage","@id":"https://omap.selimabdulsalam.com/blog/what-is-taking-up-space-in-library-folder-mac"},"isPartOf":{"@type":"Blog","@id":"https://omap.selimabdulsalam.com/blog#blog","name":"Omap Disk Analyzer Guides"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omap Disk Analyzer","item":"https://omap.selimabdulsalam.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://omap.selimabdulsalam.com/blog"},{"@type":"ListItem","position":3,"name":"Mac Library Folder Taking Up Space? What to Keep and Delete","item":"https://omap.selimabdulsalam.com/blog/what-is-taking-up-space-in-library-folder-mac"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://omap.selimabdulsalam.com/blog/what-is-taking-up-space-in-library-folder-mac#article","headline":"Mac Library Folder Taking Up Space? What to Keep and Delete","description":"A tour of the hidden ~/Library folder on a Mac: which folders get big, which caches and app data are safe to clear, and which to leave alone.","datePublished":"2026-12-19","dateModified":"2026-12-22","inLanguage":"en","wordCount":883,"articleSection":"Explainer","author":{"@type":"Person","name":"Selim Abdulsalam","url":"https://selimabdulsalam.com"},"publisher":{"@type":"Organization","name":"Omap Disk Analyzer","logo":{"@type":"ImageObject","url":"https://omap.selimabdulsalam.com/apple-touch-icon.png"}},"image":{"@type":"ImageObject","url":"https://omap.selimabdulsalam.com/images/blog/what-is-taking-up-space-in-library-folder-mac.jpg","width":1400,"height":840},"mainEntityOfPage":{"@type":"WebPage","@id":"https://omap.selimabdulsalam.com/blog/what-is-taking-up-space-in-library-folder-mac"},"isPartOf":{"@type":"Blog","@id":"https://omap.selimabdulsalam.com/blog#blog","name":"Omap Disk Analyzer Guides"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omap Disk Analyzer","item":"https://omap.selimabdulsalam.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://omap.selimabdulsalam.com/blog"},{"@type":"ListItem","position":3,"name":"Mac Library Folder Taking Up Space? What to Keep and Delete","item":"https://omap.selimabdulsalam.com/blog/what-is-taking-up-space-in-library-folder-mac"}]}]}
 </script>
 </head>
 <body>
@@ -127,7 +127,7 @@
 
 <h3>Application Support</h3>
 
-<p>Apps store settings, databases, downloaded assets, and sometimes project files here. Lightroom catalogues, Steam games, chat histories, and creative app data often live under meaningful folder names. If one folder is huge, open the app's own settings or support pages for the safe way to move or clear its data. Do not delete the whole folder at once.</p>
+<p>Apps store settings, databases, downloaded assets, and sometimes project files here. Some folders have recognisable names, such as Steam's downloaded games; others use long bundle identifiers. If one folder is huge, open the app's own settings or support pages for the safe way to move or clear its data. Do not delete the whole folder at once.</p>
 
 <h3>Caches</h3>
 
@@ -143,7 +143,7 @@
 
 <h3>Developer</h3>
 
-<p>If you install Xcode command line tools or Xcode, this folder grows quickly. Big items include old device support files, simulator runtimes, and build caches. Xcode can remove simulators and caches from its own settings. Tools like Homebrew, npm, and Gradle also keep caches in the home folder, often outside Library.</p>
+<p>If you install Xcode command line tools or Xcode, this folder grows quickly. Big items include old device support files, simulator runtimes, and build caches. Xcode can remove simulators and caches from its own settings. Homebrew keeps its cache in <code>~/Library/Caches/Homebrew</code>, while tools such as npm and Gradle keep caches in your home folder outside Library.</p>
 
 <h3>Application Support/MobileSync</h3>
 

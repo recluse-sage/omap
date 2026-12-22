@@ -6,7 +6,7 @@
   <li><code>~/Library/Caches</code> holds per-user caches for apps you run. This is the one you can reasonably inspect.</li>
   <li><code>/Library/Caches</code> holds caches shared by all users on the Mac.</li>
   <li><code>/System/Library/Caches</code> is managed by macOS. Leave it alone.</li>
-  <li>Individual apps also keep caches inside their own data folders. Browser cache, for example, is usually inside the browser's profile folder under Application Support, not only in the top-level Caches folder.</li>
+  <li>Individual apps also keep caches inside their own data folders. Browsers are a common example: a browser's cache can sit inside its profile under Application Support, inside a sandboxed container, or elsewhere, not only in the top-level Caches folder.</li>
 </ul>
 
 <p>There is a difference between a cache and real data. The photos you saved, the notes you typed, and your login cookies are not caches. Clearing browser cookies signs you out of sites; clearing cookies is not the same as clearing cache. Be careful with folders whose names you do not recognise.</p>
@@ -62,7 +62,7 @@
 
 <h3>Does clearing cache on a Mac clear Safari or Chrome?</h3>
 
-<p>Not through <code>~/Library/Caches</code> alone. Safari and Chrome keep caches inside their own profile folders, so the browser's privacy or history settings are the reliable place to clear cached images and files. Clearing a browser cache does not remove cookies or sign you out; clearing cookies is a separate action.</p>
+<p>Not through <code>~/Library/Caches</code> alone. Safari and Chrome keep caches inside their own profile or sandbox folders, so the browser's privacy or history settings are the reliable place to clear cached images and files. Clearing a browser cache does not remove cookies or sign you out; clearing cookies is a separate action.</p>
 
 <h3>Which Library caches should I leave alone?</h3>
 

@@ -2,7 +2,7 @@
 
 <h2>What System &amp; reserved means in Storage</h2>
 
-<p>Open <strong>Settings &gt; System &gt; Storage &gt; Show more categories &gt; System &amp; reserved</strong>. It is a category, not a folder. It includes System files and Reserved storage; many PCs also show the page file, hibernation file, and System Restore usage here. Your own breakdown is the source of truth.</p>
+<p>Open <strong>Settings &gt; System &gt; Storage</strong> and look at <strong>System &amp; reserved</strong>; if it is not visible, select <strong>Show more categories</strong> first. It is a category, not a folder. It includes System files and Reserved storage; many PCs also show the page file, hibernation file, and System Restore usage here. Your own breakdown is the source of truth.</p>
 
 <h2>What reserved storage is and is not</h2>
 
@@ -28,11 +28,11 @@
 
 <h3>4. Review System Restore</h3>
 
-<p>Search Start for <strong>Create a restore point</strong>, open System Protection, select your system drive, and choose <strong>Configure</strong>. Lower the maximum disk usage, or delete existing restore points if losing them is acceptable. This needs administrator approval. Consider a fresh restore point afterward. See <a href="https://support.microsoft.com/en-us/windows/experience/backup-recovery/system-protection">System Protection</a>.</p>
+<p>Search Start for <strong>Create a restore point</strong>, open System Protection, select your system drive, and choose <strong>Configure</strong>. If System Protection is off, you can turn it on here. Lower the maximum disk usage, or delete existing restore points if losing them is acceptable. This needs administrator approval. Consider a fresh restore point afterward. See <a href="https://support.microsoft.com/en-us/windows/experience/backup-recovery/system-protection">System Protection</a>.</p>
 
 <h3>5. Turn off hibernation only if unused</h3>
 
-<p>Open an elevated Command Prompt and run <code>powercfg.exe /hibernate off</code>. Hibernation and hybrid sleep stop working, and fast startup also relies on the hibernation file. With hybrid sleep on, Microsoft warns power loss can lose data while hibernation is unavailable. Re-enable with <code>powercfg.exe /hibernate on</code>. See <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/disable-and-re-enable-hibernation">how to disable and re-enable hibernation</a>.</p>
+<p>Open an elevated Command Prompt and run <code>powercfg.exe /hibernate off</code>. Hibernation stops working, and hybrid sleep and fast startup become unavailable too. Microsoft warns that you can lose data if a power loss occurs while hybrid sleep is turned on. Re-enable with <code>powercfg.exe /hibernate on</code>. See <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/disable-and-re-enable-hibernation">how to disable and re-enable hibernation</a>.</p>
 
 <h3>6. Leave the page file system-managed</h3>
 

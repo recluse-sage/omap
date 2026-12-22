@@ -4,7 +4,7 @@
 
 <h2>Start with the storage panel Apple already made</h2>
 
-<p>Click the Apple menu, open <strong>System Settings</strong> (or <strong>System Preferences</strong> on older macOS versions), then go to <strong>General &gt; Storage</strong>. Give it a minute to finish calculating. You will get categories such as Applications, Photos, Mail, Trash, and System Data.</p>
+<p>On macOS Ventura or later, open the Apple menu, choose <strong>System Settings</strong>, then go to <strong>General &gt; Storage</strong>. On earlier versions, open the Apple menu and choose <strong>About This Mac &gt; Storage</strong>. Give it a minute to finish calculating. You will get categories such as Applications, Photos, Mail, Trash, and System Data.</p>
 
 <p>Those categories are a useful summary, not a precise report. System Data changes meaning between macOS releases, and it can include caches, logs, app support files, device backups, and more. It is a place to start asking questions, not an answer by itself. If one category looks huge, open it and see what it offers to manage or remove.</p>
 
@@ -13,10 +13,10 @@
 <p>These are the folders that show up again and again on full Macs:</p>
 
 <ul>
-  <li><strong>Photos Library.</strong> Your photos and videos live in <code>~/Pictures/Photos Library.photoslibrary</code>. Manage this from the Photos app rather than digging inside the package in Finder. Old screenshots, burst photos, and 4K video add up quickly.</li>
-  <li><strong>iPhone and iPad backups.</strong> Backups usually sit in <code>~/Library/Application Support/MobileSync/Backup</code>. You can see them in Finder when a device is connected or in the Manage Backups section of Finder and the old iTunes tools. Old backups from phones you no longer own are worth a look.</li>
+  <li><strong>Photos Library.</strong> Your photos and videos usually live in the default library at <code>~/Pictures/Photos Library.photoslibrary</code>, though the library can be moved or renamed. Manage this from the Photos app rather than digging inside the package in Finder. Old screenshots, burst photos, and 4K video add up quickly.</li>
+  <li><strong>iPhone and iPad backups.</strong> Backups usually sit in <code>~/Library/Application Support/MobileSync/Backup</code>. You can manage them in Finder when a device is connected, or in iTunes on older versions of macOS. Old backups from phones you no longer own are worth a look.</li>
   <li><strong>Caches and app data.</strong> Apps keep working copies under <code>~/Library/Caches</code> and data under <code>~/Library/Application Support</code>. Browser caches and video or music caches are common offenders.</li>
-  <li><strong>Chat media.</strong> Apps such as Telegram and WhatsApp keep photos, videos, and voice notes inside group containers under <code>~/Library/Group Containers</code>. Their own storage settings are the safest place to clear old media.</li>
+  <li><strong>Chat media.</strong> Apps such as Telegram and WhatsApp often keep photos, videos, and voice notes inside group containers under <code>~/Library/Group Containers</code>. Their own storage settings are the safest place to clear old media.</li>
   <li><strong>Videos and project files.</strong> Movies, screen recordings, Final Cut libraries, iMovie libraries, and raw camera files are large by design. Check <code>~/Movies</code>, <code>~/Desktop</code>, and <code>~/Downloads</code>.</li>
   <li><strong>Developer leftovers.</strong> If you write code, Xcode DerivedData, old simulators, package caches, and virtual machines can swallow tens of gigabytes without showing up clearly anywhere.</li>
   <li><strong>Downloads and disk images.</strong> That video export, installer DMG, or zip you needed once may still be sitting in <code>~/Downloads</code>.</li>
@@ -66,6 +66,6 @@ du -sh ~/Library/Application\ Support/* 2&gt;/dev/null | sort -h | tail -10</cod
 
 <h3>How do I free up space on Macintosh HD?</h3>
 
-<p>Macintosh HD is the name macOS gives your startup disk, so freeing space on it is the same job as freeing space anywhere else on the Mac. Work through the cleanup order above: empty the Trash, clear old downloads and videos, review Photos and device backups, use chat apps' own storage settings, then remove apps you no longer open.</p>
+<p>Macintosh HD is the default name macOS gives your startup disk, so freeing space on it is the same job as freeing space anywhere else on the Mac. Work through the cleanup order above: empty the Trash, clear old downloads and videos, review Photos and device backups, use chat apps' own storage settings, then remove apps you no longer open.</p>
 
 <p>For more help, see the routine for 128 GB and 256 GB Macs in <a href="/blog/free-space-on-small-ssd-mac">freeing space on a small SSD Mac</a>, the explanation of <a href="/blog/what-is-other-storage-on-mac">Other and System Data</a>, and the guide to <a href="/blog/is-it-safe-to-delete-caches-on-mac">deleting caches on a Mac safely</a>.</p>
